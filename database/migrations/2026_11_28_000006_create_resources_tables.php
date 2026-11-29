@@ -19,7 +19,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-
         Schema::create('resources', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('resource_group_id');
