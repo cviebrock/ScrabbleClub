@@ -14,12 +14,14 @@ return new class extends Migration
         Schema::create('bingos', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            $table->unsignedBigInteger('player_id');
+            $table->foreignId('player_id');
             $table->string('word', 15);
-            $table->unsignedSmallInteger('score');
+            $table->unsignedSmallInteger('score')->nullable();
             $table->boolean('is_valid');
             $table->timestamps();
+
             $table->foreign('player_id')->references('id')->on('players');
+            $table->index(['date']);
         });
     }
 

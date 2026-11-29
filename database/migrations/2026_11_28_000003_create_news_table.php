@@ -16,11 +16,13 @@ return new class extends Migration
             $table->date('date');
             $table->string('title', 255);
             $table->text('body');
-            $table->unsignedBigInteger('author_id');
-            $table->foreign('author_id')->references('id')->on('users');
+            $table->foreignId('author_id');
             $table->boolean('is_active');
-            $table->string('fb_album');
+            $table->string('fb_album')->nullable();
             $table->timestamps();
+
+            $table->foreign('author_id')->references('id')->on('users');
+            $table->index(['date', 'is_active']);
         });
     }
 

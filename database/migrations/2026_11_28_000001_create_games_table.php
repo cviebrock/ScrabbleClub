@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('games', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            $table->unsignedBigInteger('player_id');
-            $table->unsignedBigInteger('opponent_id');
+            $table->foreignId('player_id');
+            $table->foreignId('opponent_id');
             $table->unsignedSmallInteger('player_score');
             $table->unsignedSmallInteger('opponent_score');
             $table->smallInteger('spread');
-            $table->unsignedBigInteger('matching_game_id');
+            $table->foreignId('matching_game_id')->nullable();
             $table->timestamps();
 
             $table->foreign('player_id')->references('id')->on('players');

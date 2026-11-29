@@ -17,19 +17,22 @@ return new class extends Migration
             $table->integer('sort_order');
             $table->boolean('is_private');
             $table->timestamps();
+
+            $table->index(['sort_order']);
         });
 
         Schema::create('resources', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('resource_group_id');
             $table->string('title');
-            $table->string('description');
+            $table->text('description');
             $table->string('url');
             $table->integer('sort_order');
             $table->boolean('is_active');
             $table->timestamps();
 
             $table->foreign('resource_group_id')->references('id')->on('resource_groups');
+            $table->index(['sort_order', 'is_active']);
         });
     }
 

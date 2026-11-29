@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('ratings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('player_id');
-            $table->date('date');
-            $table->unsignedSmallInteger('starting_rating');
-            $table->unsignedSmallInteger('games_played');
-            $table->decimal('games_won', 5, 2);
-            $table->unsignedSmallInteger('total_opponents_ratings');
-            $table->unsignedSmallInteger('k_factor');
-            $table->decimal('expected_wins', 5, 2);
-            $table->unsignedSmallInteger('performance_rating');
-            $table->unsignedSmallInteger('ending_rating');
+            $table->foreignId('player_id');
+            $table->date('date')->nullable();
+            $table->unsignedSmallInteger('starting_rating')->nullable();
+            $table->unsignedSmallInteger('games_played')->nullable();
+            $table->decimal('games_won', 5, 2)->nullable();
+            $table->unsignedSmallInteger('total_opponents_ratings')->nullable();
+            $table->unsignedSmallInteger('k_factor')->nullable();
+            $table->decimal('expected_wins', 5, 2)->nullable();
+            $table->unsignedSmallInteger('performance_rating')->nullable();
+            $table->unsignedSmallInteger('ending_rating')->nullable();
             $table->timestamps();
 
             $table->foreign('player_id')->references('id')->on('players');

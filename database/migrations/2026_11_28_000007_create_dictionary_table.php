@@ -12,18 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('word_lists', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+            $table->string('id')->primary()->unique();
         });
 
         Schema::create('words', function (Blueprint $table) {
-            $table->unsignedBigInteger('word_list_id');
+            $table->id();
+            $table->string('word_list_id');
             $table->string('word', 16);
             $table->string('alphagram', 16);
             $table->unsignedInteger('playability')->nullable();
             $table->timestamps();
 
             $table->foreign('word_list_id')->references('id')->on('word_lists');
+            $table->unique(['word_list_id', 'word']);
         });
     }
 

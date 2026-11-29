@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pages', function (Blueprint $table) {
             $table->id();
-            $table->string('uri', 255);
+            $table->string('uri', 255)->unique();
             $table->string('title', 255);
             $table->text('body');
             $table->timestamps();

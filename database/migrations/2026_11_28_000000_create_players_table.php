@@ -15,9 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('firstname');
             $table->string('lastname');
-            $table->string('quick_entry')->nullable();
-            $table->string('email')->unique();
+            $table->string('email')->nullable()->unique();
             $table->timestamps();
+
+            $table->index(['lastname','firstname']);
         });
     }
 
