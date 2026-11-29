@@ -26,10 +26,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# PHP CS Fixer configuration
-/.php-cs-fixer.cache
-/.php-cs-fixer.php
-
 # Temp DB files
 *.sql
 *.sql.bz2
