@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->nullable()->unique();
             $table->timestamps();
 
-            $table->index(['lastname','firstname']);
+            $table->index(['lastname', 'firstname']);
         });
     }
 
