@@ -15,6 +15,7 @@ class HomePageTest extends TestCase
         $response->assertSee(config('app.name'));
         $response->assertSee('Log in');
         $response->assertSee('Find a Game');
-        $response->assertSee('All rights reserved.');
+        $response->assertSee('Scrabble Club Portal Software');
+        $response->assertSee('SCRABBLE® is a registered trademark of HASBRO, Inc.');
     }
 }
