@@ -2,7 +2,7 @@
 
 <header class="sticky top-0 z-50 overflow-x-clip bg-gray-700" x-data="{ mobileOpen: false }">
     <nav class="flex w-full items-center gap-6 px-4 py-3 sm:px-6" aria-label="Main">
-        <a href="{{ route('home') }}" class="text-xl font-light tracking-tight nav-link">{{ config('app.name') }}</a>
+        <a href="{{ route('home') }}" class="text-xl font-light tracking-tight nav-link">{{ config('scrabble.club_name') }}</a>
 
         <ul class="hidden flex-1 items-center gap-1 md:flex">
             @foreach ($menus as $label => $items)
@@ -26,7 +26,7 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="translate-x-0 opacity-100"
          x-transition:leave-end="translate-x-full opacity-0"
-         class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-gray-500 border-gray-200 px-4 pb-4 shadow-lg sm:px-6 md:hidden">
+         class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-gray-500 border-gray-200 px-4 pb-4 shadow-md sm:px-6 md:hidden">
         @foreach ($menus as $label => $items)
             <div class="py-2">
                 <p class="px-2 py-1 text-sm font-semibold uppercase tracking-wide text-gray-50">{{ $label }}</p>
