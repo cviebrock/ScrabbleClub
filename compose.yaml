@@ -65,6 +65,35 @@ services:
                 - ping
             retries: 3
             timeout: 5s
+    mysql-legacy:
+        # Throwaway copy of the old (Laravel 3) MySQL database, used only to read data
+        # for `app:import-legacy`. Start with: docker compose --profile legacy up -d mysql-legacy
+        # Every start re-imports database/legacy/legacy.sql (data lives in tmpfs).
+        image: 'mysql:5.7'
+        # mysql:5.7 has no arm64 image; run it under emulation on Apple Silicon.
+        platform: linux/amd64
+        profiles:
+            - legacy
+        ports:
+            - '${FORWARD_LEGACY_DB_PORT:-53306}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: '${LEGACY_DB_PASSWORD:-secret}'
+            MYSQL_DATABASE: '${LEGACY_DB_DATABASE:-scrabbleclub}'
+            MYSQL_ALLOW_EMPTY_PASSWORD: 'no'
+        command: ['--sql-mode=NO_ENGINE_SUBSTITUTION']
+        volumes:
+            - './database/legacy:/docker-entrypoint-initdb.d:ro'
+        tmpfs:
+            - /var/lib/mysql
+        networks:
+            - sail
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent && mysql -uroot -p"$$MYSQL_ROOT_PASSWORD" -e "SELECT 1 FROM $$MYSQL_DATABASE.players LIMIT 1" >/dev/null 2>&1'
+            interval: 5s
+            timeout: 5s
+            retries: 60
 networks:
     sail:
         driver: bridge
