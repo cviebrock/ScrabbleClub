@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('word_lists', function (Blueprint $table) {
             $table->string('id')->primary()->unique();
+            $table->date('effective_date')->nullable();
         });
 
         Schema::create('words', function (Blueprint $table) {
@@ -25,6 +26,7 @@ return new class extends Migration
 
             $table->foreign('word_list_id')->references('id')->on('word_lists');
             $table->unique(['word_list_id', 'word']);
+            $table->index(['word_list_id', 'alphagram']);
         });
     }
 

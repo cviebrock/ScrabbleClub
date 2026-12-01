@@ -25,6 +25,11 @@ return new class extends Migration
             $table->foreign('player_id')->references('id')->on('players');
             $table->foreign('opponent_id')->references('id')->on('players');
             $table->foreign('matching_game_id')->references('id')->on('games');
+
+            $table->index('date');
+            $table->index(['player_id', 'date']);
+            $table->index('opponent_id');
+            $table->index('matching_game_id');
         });
     }
 

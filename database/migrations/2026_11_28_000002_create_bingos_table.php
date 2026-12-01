@@ -22,6 +22,7 @@ return new class extends Migration
 
             $table->foreign('player_id')->references('id')->on('players');
             $table->index(['date']);
+            $table->index('player_id');
         });
     }
 
