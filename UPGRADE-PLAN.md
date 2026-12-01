@@ -8,6 +8,34 @@ It is written so it can be executed phase by phase (one PR per phase).
 
 ---
 
+## Progress and next steps
+
+*Last updated 2026-11-30. Read this first when resuming.*
+
+**Done (committed unless noted)**
+- CI: `.github/workflows/ci.yml`, `phpstan.neon` (level 6); Larastan and ECharts installed.
+- Migrations edited in place: indexes on `games`/`bingos`/`ratings`/`words`; `word_lists.effective_date` (nullable date); `news.date` and `ratings.date` are plain `date`. Any existing DB needs `migrate:fresh`.
+- `import.sql` (local, gitignored) now also creates Gregg Bigourdin as user 73.
+- `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7`, `linux/amd64`); the dump lives at `database/legacy/legacy.sql` (gitignored; re-imported on every container start); `LEGACY_DB_*` vars in `.env.example` (not yet in `.env`). Verified: loads 134 players, 29,752 games, 26,667 bingos, 163,734 validwords.
+- Nothing else: no models, controllers or views yet. The `legacy` DB connection in `config/database.php` is not added yet (phase 2).
+
+**Next**: phase 0 leftovers (strict-model/lazy-loading checks in `AppServiceProvider`, `pint.json` only if needed), then phase 1 (Foundation, section 11). One PR per phase.
+
+**Still needed from the user**
+- Word lists: the three `effective_date` values (`wow24`, `nwl2018`, `nwl2020`) and the full `nwl2018`/`nwl2020` word files. Needed before phase 2's data migration (and by phase 7 for bingo validation).
+- For rehearsals/cutover: a fresher dump at `database/legacy/legacy.sql`, or access to the live MySQL container (host, port, database, user, password).
+- The old site's `storage/uploads/` directory (about 20 `file://` resources).
+- Privacy policy text for the footer link (or confirm a placeholder), and reconciliation of meeting time (home page says 6:15, About says 6:30) and the About contact list.
+- Production mailer (password reset) and hosting/DNS details (phase 8).
+
+**Working agreements**
+- Run everything through Sail (`vendor/bin/sail ...`, Docker must be running); follow `CLAUDE.md` and the skills in `.claude/skills`; run Pint (`vendor/bin/sail bin pint --dirty --format agent`), narrow tests and PHPStan before finishing a phase.
+- The user prefers questions over assumptions. Ask before adding dependencies beyond Larastan and ECharts. Approved already: new `app/Actions`, `app/Support`, `app/Queries`; minimal base-layout/navigation edits (section 3).
+- Do not rebuild the base layout; pages inherit it. Only the `users` table authenticates (admins); `players` holds player info only.
+- Local-only files that must stay as they are: `import.sql`, `scrabbleclub-20261128-data-only.sql` (project root), `database/legacy/legacy.sql`.
+
+---
+
 ## 0. Decisions
 
 ### Made (by you)
@@ -60,7 +88,7 @@ Charts needed: player rating history (line), club attendance (sparkline), letter
 
 **`master`** (old): Laravel 3, MySQL/MyISAM, Bootstrap 2 + jQuery plugins (tablesorter, quickselect, Highcharts, fancybox), Facebook SDK, no tests. Fat controllers, raw MySQL SQL, `Player` doubles as the auth user.
 
-**Data:** `import.sql` (gitignored, Postgres, one transaction, ids preserved, sequences reset) holds ~134 players, ~25k games, ~27k bingos, ratings, news, pages, resources, 3 word lists and ~164k words. Use `scrabbleclub-20261128*.sql` (MySQL dumps) as the source for rehearsals; see section 13 for the repeatable importer.
+**Data:** `import.sql` (gitignored, Postgres, one transaction, ids preserved, sequences reset) holds ~134 players, ~30k games, ~27k bingos, ratings, news, pages, resources, 3 word lists and ~164k words. Use `scrabbleclub-20261128*.sql` (MySQL dumps) as the source for rehearsals; see section 13 for the repeatable importer.
 
 ---
 
@@ -316,7 +344,7 @@ The existing `import.sql` is a one-off, hand-converted Postgres script: it canno
 
 - Always **read from a MySQL connection named `legacy`** (`config/database.php`, env `LEGACY_DB_HOST/PORT/DATABASE/USERNAME/PASSWORD`; unset in production after cutover). Charset `utf8mb4`: the old tables are `latin1` (really cp1252, so `®` and en dashes are present) and MySQL converts on read.
 - **Live Docker instance**: point `LEGACY_DB_HOST` at it (e.g. `host.docker.internal` + its published port; `extra_hosts` is already in `compose.yaml`, or join its Docker network).
-- **Dump file**: load it into a throwaway MySQL container, then use the same connection. Add a `mysql-legacy` service to `compose.yaml` under `profiles: [legacy]` (`mysql:8.0`, `--sql-mode=` empty so `0000-00-00` dates load). Runbook: `docker compose --profile legacy up -d mysql-legacy`, then `docker compose exec -T mysql-legacy mysql -uroot -p… scrabbleclub < dump.sql`. Verify `pdo_mysql` exists in the Sail image when building this phase.
+- **Dump file** (implemented): the `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7` to match production's 5.7.42, forced to `linux/amd64` because 5.7 has no arm64 image) imports every `*.sql` in `database/legacy/` on boot. Put the dump at `database/legacy/legacy.sql` (gitignored, so it never gets committed). Data lives in tmpfs, so **each (re)start re-imports the dump**: replace the file and run `docker compose --profile legacy up -d --force-recreate mysql-legacy`. Reachable from Sail as host `mysql-legacy`, port 3306 (from the Mac on `localhost:53306`); credentials come from the `LEGACY_DB_*` variables in `.env.example`. Read the data with `--default-character-set=utf8mb4`, otherwise `®` shows as a replacement character in a terminal. `pdo_mysql` in the Sail image is still to be verified when the command is built.
 - Why not parse the dump in PHP or convert it to Postgres SQL: MySQL dumps use MySQL-only syntax, escapes, and zero dates; letting a real MySQL read them is the least fragile route.
 - Code layout (`app/Support/LegacyImport/`): `LegacySource` interface (returns iterables of row arrays per old table), `MySqlLegacySource`, one importer per target table, a `Transformer` per table (pure, unit-tested), and `ImportReport`. `app/Console/Commands/ImportLegacyData.php` wires them. Tests use an in-memory `LegacySource`, so CI needs no MySQL.
 
