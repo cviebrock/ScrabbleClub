@@ -32,11 +32,12 @@ class Home_Controller extends Base_Controller {
 
 	public function get_index()
 	{
-
-		$homepage = Cache::sear('page.home', function() {
+		$homepage = Cache::remember('page.home', function() {
 			$homepage = Page::load('home');
 			return $homepage->render;
-		}, 86400 );
+		}, 1440 );
+
+		Asset::container('head')->add('ml', 'js/mailerlite.js');
 
 		$news = News::where('active','=',true)
 			->order_by('date','desc')
@@ -95,11 +96,13 @@ class Home_Controller extends Base_Controller {
 		}
 
 		$this->layout->with('title', 'Home')
+      ->with('canonical','')
 			->nest('content', 'home.index', array(
 				'homepage' => $homepage,
 				'date'     => $date,
 				'sidebar'  => $sidebar,
 				'news'     => $news,
+				'showMailingListButton' => true
 			))
 			->nest('fb', 'partials.facebook', array(
 				'fb' => Config::get('facebook')
@@ -129,6 +132,7 @@ class Home_Controller extends Base_Controller {
 		}
 
 		$this->layout->with('title', 'Login')
+      ->with('canonical','login')
 			->nest('content', 'home.login', array(
 					'auth' => $auth,
 			));
@@ -179,6 +183,11 @@ class Home_Controller extends Base_Controller {
 
 		if ( $resource = Resource::find($id) ) {
 			if ( $resource->is_file() && $resource->localfile==$localfile && $resource->filename==$filename) {
+
+        if (!$resource->active) {
+          Return Response::error('410');
+        }
+
 				return Response::download( path('uploads').$resource->localfile, $resource->filename, array(
 					'Content-Type' => File::mime(File::extension($resource->filename)),
 				));
@@ -186,6 +195,13 @@ class Home_Controller extends Base_Controller {
 
 		}
 		return Response::error('404');
+	}
+
+	public function get_privacy()
+	{
+		$this->layout->with('title', 'Privacy Policy')
+      ->with('canonical','privacy')
+			->nest('content', 'home.privacy');
 	}
 
 

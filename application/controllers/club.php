@@ -3,10 +3,8 @@
 class Club_Controller extends Base_Controller {
 
 
-	public function get_index()
+	public function get_index($year = null)
 	{
-
-		$year = Input::get('year',null);
 
 		$overall = array();
 
@@ -153,7 +151,13 @@ class Club_Controller extends Base_Controller {
 
 		Asset::add('highcharts', 'js/highcharts/highcharts.js', 'jquery');
 
+    $canonical = 'club';
+    if ($year) {
+      $canonical .= '/' . $year;
+    }
+
 		$this->layout->with('title', 'Club Statistics')
+      ->with('canonical', $canonical)
 			->nest('content', 'club.index', array(
 				'year'        => $year,
 				'overall'     => $overall,
@@ -172,20 +176,10 @@ class Club_Controller extends Base_Controller {
 
 	}
 
-
 	public function get_summary($date)
 	{
 
-		$temp = DB::query('SELECT
-			DISTINCT(date) as date
-			FROM games
-			ORDER BY date DESC
-		');
-
-		$all_dates = array();
-		foreach($temp as $v) {
-			$all_dates[$v->date] = format_date($v->date);
-		}
+		$all_dates = all_game_dates();
 
 		$temp = DB::query('SELECT
 			COUNT(g.id)/2 AS total_games,
@@ -231,6 +225,7 @@ class Club_Controller extends Base_Controller {
 		Asset::add('tablesorter', 'js/jquery.tablesorter.min.js', 'jquery');
 
 		$this->layout->with('title', 'Game Night Summary'.TITLE_DELIM.$date)
+      ->with('canonical', '/club/summary/'.$date)
 			->nest('content', 'club.summary', array(
 				'date'      => $date,
 				'all_dates' => $all_dates,

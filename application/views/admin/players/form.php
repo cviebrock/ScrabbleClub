@@ -28,6 +28,23 @@ echo Form::field('email', 'email', 'Email Address',
 	array('error' => $player->error('email'))
 );
 
+if ($mode === 'new') {
+  echo Form::field('number', 'initial_rating', 'Initial Rating',
+	  array($player->initial_rating, array('class'=>'span1')),
+	  array('error' => $player->error('initial_rating'))
+  );
+} else {
+  echo Form::field('text', 'initial_rating', 'Initial Rating',
+	  array('Inital ratings can not be changed', array('class'=>'span4','disabled'=>'disabled'))
+  );
+}
+?>
+
+<h2>NASPA Information</h2>
+<p>Optional information about the player's NASPA membership.</p>
+
+<?php
+
 $naspa = array(
 	'naspa_profile_search_key_given'   => $player->firstname,
 	'naspa_profile_search_key_surname' => $player->lastname,
@@ -40,7 +57,7 @@ echo Form::field('text', 'naspa_id', 'NASPA ID',
 	array($player->naspa_id, array('class'=>'span2')),
 	array(
 		'post_field' => ' ' . HTML::link(
-			'http://scrabbleplayers.org/cgi-bin/members.pl?' . http_build_query($naspa),
+			'https://scrabbleplayers.org/cgi-bin/members.pl?' . http_build_query($naspa),
 			'Lookup',
 			array('class'=>'btn btn-small', 'id'=>'naspa_lookup', 'target'=>'blank')
 		),

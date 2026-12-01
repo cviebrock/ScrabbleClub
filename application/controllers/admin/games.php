@@ -72,6 +72,11 @@ class Admin_Games_Controller extends Base_Controller {
 
 		$matched_games = $unmatched_games = $seen = array();
 
+if (count($temp)==0) {
+    return Redirect::to_action('admin.games@index')
+        ->with('success', 'No games exist on "' . format_date($date) . '".');
+}
+
 
 $x = array_pluck($temp,'id');
 $games = index_array( Game::with(array('player','opponent'))->where_in('id', $x )->get() );
@@ -236,9 +241,44 @@ $games = index_array( Game::with(array('player','opponent'))->where_in('id', $x 
 		Session::put('last_date', $game->date);
 
 		$game->save();
+
+    $match = Game::find($game->matching_game);
+
+    if (Input::get('update_match')==='update') {
+      try {
+        $match->date = $game->date;
+        $match->player_id = $game->opponent_id;
+        $match->player_score = $game->opponent_score;
+		    $match->opponent_id = $game->player_id;
+		    $match->opponent_score = $game->player_score;
+        $match->matching_game = $game->id;
+        $match->save();
+
+  			return Redirect::to_action('admin.games@bydate', array($game->date) )
+	  			->with('success', 'Game and matching game edited.');
+      } catch ( Exception $e ) {
+  			return Redirect::to_action('admin.games@edit', array($game->id) )
+	  			->with('warning', 'Game edited, but error updating matching game ('.$e->getMessage().').');
+      }
+    } elseif (Input::get('update_match')==='unmatch') {
+      try {
+        $game->matching_game = 0;
+        $game->save();
+        $match->matching_game = 0;
+        $match->save();
+
+  			return Redirect::to_action('admin.games@bydate', array($game->date) )
+	  			->with('success', 'Game editied and unmatched.');
+      } catch ( Exception $e ) {
+  			return Redirect::to_action('admin.games@edit', array($game->id) )
+	  			->with('warning', 'Game edited, but error unmatching ('.$e->getMessage().').');
+      }
+    }
+
+
 		if ($game->match_game()) {
 			return Redirect::to_action('admin.games@bydate', array($game->date) )
-				->with('success', 'Game edited and matched.');
+				->with('success', 'Game edited and auto-matched.');
 		} else {
 			return Redirect::to_action('admin.games@edit', array($game->id) )
 				->with('success', 'Game edited.');
@@ -439,6 +479,38 @@ $games = index_array( Game::with(array('player','opponent'))->where_in('id', $x 
 				'ratings' => $ratings,
 			));
 
+	}
+
+	public function get_clear_ratings($date)
+	{
+
+		$latestDate = Rating::order_by('date', 'DESC')
+				->first();
+
+		Asset::add('tablesorter', 'js/jquery.tablesorter.min.js', 'jquery');
+
+		$this->layout->with('title', 'Clear Ratings')
+			->nest('content', 'admin.games.clear_ratings', array(
+				'date' => $date,
+				'latest_date' => $latestDate->date,
+			));
+
+	}
+
+	public function post_clear_ratings($date)
+	{
+
+		if ( !Input::get('confirm') ) {
+			return Redirect::to_action('admin.games@clear_ratings', array($date))
+				->with('warning', 'Ratings not cleared &mdash; confirmation not checked.');
+		}
+
+		// first remove all ratings on or after this date
+
+		Rating::where('date','>=',$date)->delete();
+
+		return Redirect::to_action('admin.games@index')
+			->with('success', 'Ratings cleared.');
 	}
 
 }

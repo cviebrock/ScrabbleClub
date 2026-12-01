@@ -26,6 +26,7 @@ class Player extends BaseModel {
 		'lastname'     => 'required|max:64',
 		'email'        => 'email|unique:players|max:64',
 		'naspa_rating' => 'integer',
+		'initial_rating' => 'integer',
 	);
 
 
@@ -51,13 +52,13 @@ class Player extends BaseModel {
 			$r = array_pop($ratings);
 			return $r->ending_rating;
 		}
-		return 1200;
+		return Config::get('scrabble.initial_rating');
 	}
 
 	public function rating_before_date($date)
 	{
 		$ratings = $this->ratings;
-		$r = 1200;
+		$r = Config::get('scrabble.initial_rating');
 
 		if (count($ratings)) {
 			foreach($ratings as $rating) {
@@ -94,6 +95,12 @@ class Player extends BaseModel {
 	public function games_lost() {
 		return $this->complete_games()->where('spread','<',0);
 	}
+
+  public function last_game()  {
+		return $this->games()->where('matching_game','!=',0)
+      ->order_by('date', 'DESC')
+      ->limit(1);
+  }
 
 	public function kfactor($date) {
 		$games = $this->complete_games()
