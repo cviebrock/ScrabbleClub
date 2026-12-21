@@ -12,10 +12,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (app()->isLocal()) {
+            User::factory()->create([
+                'name' => 'Test Admin',
+                'email' => 'admin@example.com',
+            ]);
+        }
 
         $this->call([
             PageSeeder::class,
