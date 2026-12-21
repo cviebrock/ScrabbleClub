@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\GameFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * Each game is stored twice, once from each player's point of view, and the two rows
+ * point at each other through `matching_game_id`.
+ */
+#[Fillable(['date', 'player_id', 'opponent_id', 'player_score', 'opponent_score', 'matching_game_id'])]
+class Game extends Model
+{
+    /** @use HasFactory<GameFactory> */
+    use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::saving(function (Game $game): void {
+            $game->spread = $game->player_score - $game->opponent_score;
+        });
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+            'player_score' => 'integer',
+            'opponent_score' => 'integer',
+            'spread' => 'integer',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Player, $this>
+     */
+    public function player(): BelongsTo
+    {
+        return $this->belongsTo(Player::class);
+    }
+
+    /**
+     * @return BelongsTo<Player, $this>
+     */
+    public function opponent(): BelongsTo
+    {
+        return $this->belongsTo(Player::class, 'opponent_id');
+    }
+
+    /**
+     * @return BelongsTo<Game, $this>
+     */
+    public function matchingGame(): BelongsTo
+    {
+        return $this->belongsTo(Game::class, 'matching_game_id');
+    }
+
+    /**
+     * @param  Builder<Game>  $query
+     */
+    #[Scope]
+    protected function inYear(Builder $query, int $year): void
+    {
+        $query->whereYear('date', $year);
+    }
+
+    /**
+     * Games that have both rows entered (the opponent's perspective exists).
+     *
+     * @param  Builder<Game>  $query
+     */
+    #[Scope]
+    protected function complete(Builder $query): void
+    {
+        $query->whereNotNull('matching_game_id');
+    }
+}

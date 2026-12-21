@@ -2,10 +2,41 @@
 
 @php
     $menus = [
-        'Play' => ['Find a Game', 'Upcoming Events', 'Tournaments', 'Casual Nights', 'Online Play'],
-        'Community' => ['Members', 'News', 'Forum', 'Photo Gallery'],
-        'Resources' => ['Rules', 'Word Lists', 'Strategy Guides', 'Dictionary Lookup', 'FAQ'],
+        'About' => [
+            ['About the Club', 'about'],
+            ['News Archive', 'news.index'],
+        ],
+        'Statistics' => [
+            ['Club Statistics', 'club'],
+            ['Players', 'players.index'],
+            ['Bingos', 'bingos.index'],
+        ],
+        'Resources' => [
+            ['Resources & Links', 'resources.index'],
+            ['Word Lists', 'word-lists.index'],
+        ],
     ];
+
+    if (auth()->check()) {
+        $menus['Administration'] = [
+            ['Players', 'admin.players.index'],
+            ['Games', 'admin.games.index'],
+            ['News', 'admin.news.index'],
+            ['Bingos', 'admin.bingos.index'],
+            ['Resources', 'admin.resources.index'],
+            ['Housekeeping', 'admin.housekeeping'],
+        ];
+    }
+
+    // Only link to pages that exist, so the menu fills out as each phase of the port lands.
+    $menus = collect($menus)
+        ->map(fn (array $items) => collect($items)
+            ->filter(fn (array $item) => Route::has($item[1]))
+            ->map(fn (array $item) => ['label' => $item[0], 'href' => route($item[1])])
+            ->values()
+            ->all())
+        ->filter()
+        ->all();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -21,6 +52,8 @@
 <x-navigation :menus="$menus" />
 
 <main class="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:px-6">
+    <x-flash />
+
     {{ $slot }}
 </main>
 
@@ -35,7 +68,7 @@
                 </span>
             </p>
             <p class="md:text-right">
-                <a href="#">Privacy Policy</a>
+                <a href="{{ route('pages.show', 'privacy') }}">Privacy Policy</a>
             </p>
         </div>
 

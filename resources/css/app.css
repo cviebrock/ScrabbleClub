@@ -24,6 +24,28 @@
 
 }
 
+@layer components {
+    /* Styles for Markdown rendered from administrator-written content. */
+    .markdown {
+        @apply space-y-4;
+    }
+    .markdown h2 {
+        @apply mt-8 text-2xl font-semibold;
+    }
+    .markdown h3 {
+        @apply mt-6 text-xl font-semibold;
+    }
+    .markdown ul {
+        @apply list-disc space-y-1 pl-6;
+    }
+    .markdown ol {
+        @apply list-decimal space-y-1 pl-6;
+    }
+    .markdown blockquote {
+        @apply border-l-4 border-gray-300 pl-4 text-gray-600;
+    }
+}
+
 [x-cloak] {
     display: none !important;
 }

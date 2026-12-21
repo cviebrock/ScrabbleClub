@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\RatingFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * One row per player per rated night. The Elo calculation itself lives in an action.
+ *
+ * @property-read int $delta
+ */
+#[Fillable([
+    'player_id', 'date', 'starting_rating', 'games_played', 'games_won', 'total_opponents_ratings',
+    'k_factor', 'expected_wins', 'performance_rating', 'ending_rating',
+])]
+class Rating extends Model
+{
+    /** @use HasFactory<RatingFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+            'games_won' => 'decimal:2',
+            'expected_wins' => 'decimal:2',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Player, $this>
+     */
+    public function player(): BelongsTo
+    {
+        return $this->belongsTo(Player::class);
+    }
+
+    /**
+     * @return Attribute<int, never>
+     */
+    protected function delta(): Attribute
+    {
+        return Attribute::get(fn (): int => (int) $this->ending_rating - (int) $this->starting_rating);
+    }
+}

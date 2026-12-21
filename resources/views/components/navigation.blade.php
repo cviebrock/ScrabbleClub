@@ -10,7 +10,23 @@
             @endforeach
         </ul>
 
-        <a href="#" class="ml-auto hidden rounded px-3 py-2 text-sm font-medium nav-link md:inline-block">Log in</a>
+        @auth
+            <div class="ml-auto hidden items-center gap-1 md:flex">
+                @if (Route::has('account.edit'))
+                    <a href="{{ route('account.edit') }}" class="rounded px-3 py-2 text-sm font-medium nav-link">Account</a>
+                @endif
+                @if (Route::has('logout'))
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="rounded px-3 py-2 text-sm font-medium nav-link">Log out</button>
+                    </form>
+                @endif
+            </div>
+        @else
+            @if (Route::has('login'))
+                <a href="{{ route('login') }}" class="ml-auto hidden rounded px-3 py-2 text-sm font-medium nav-link md:inline-block">Log in</a>
+            @endif
+        @endauth
 
         <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen" aria-controls="mobile-menu" aria-label="Toggle menu"
                 class="ml-auto rounded p-2 hover:bg-gray-600 text-gray-300 hover:text-gray-50 md:hidden">
@@ -32,13 +48,27 @@
                 <p class="px-2 py-1 text-sm font-semibold uppercase tracking-wide text-gray-50">{{ $label }}</p>
                 <ul class="border-b border-gray-400 py-1">
                     @foreach ($items as $item)
-                        <li><a href="#" class="block rounded px-4 py-2 text-sm no-underline text-gray-300 hover:bg-sky-600 hover:text-sky-50">{{ $item }}</a></li>
+                        <li><a href="{{ $item['href'] }}" class="block rounded px-4 py-2 text-sm no-underline text-gray-300 hover:bg-sky-600 hover:text-sky-50">{{ $item['label'] }}</a></li>
                     @endforeach
                 </ul>
             </div>
         @endforeach
         <div>
-            <a href="#" class="block rounded px-2 py-2 text-sm font-semibold no-underline text-gray-50 hover:bg-sky-600 hover:text-sky-50">Log in</a>
+            @auth
+                @if (Route::has('account.edit'))
+                    <a href="{{ route('account.edit') }}" class="block rounded px-2 py-2 text-sm font-semibold no-underline text-gray-50 hover:bg-sky-600 hover:text-sky-50">Account</a>
+                @endif
+                @if (Route::has('logout'))
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="block w-full rounded px-2 py-2 text-left text-sm font-semibold text-gray-50 hover:bg-sky-600 hover:text-sky-50">Log out</button>
+                    </form>
+                @endif
+            @else
+                @if (Route::has('login'))
+                    <a href="{{ route('login') }}" class="block rounded px-2 py-2 text-sm font-semibold no-underline text-gray-50 hover:bg-sky-600 hover:text-sky-50">Log in</a>
+                @endif
+            @endauth
         </div>
     </div>
 </header>

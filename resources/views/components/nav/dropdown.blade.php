@@ -9,7 +9,7 @@
     <ul x-show="open" x-cloak x-transition.origin.top.left
         class="absolute left-0 top-full z-20 mt-1 w-56 rounded-md border border-gray-200 bg-gray-100 py-1 shadow-lg">
         @foreach ($items as $item)
-            <li><a href="#" class="block px-4 py-2 text-sm sub-nav-link">{{ $item }}</a></li>
+            <li><a href="{{ $item['href'] }}" class="block px-4 py-2 text-sm sub-nav-link">{{ $item['label'] }}</a></li>
         @endforeach
     </ul>
 </li>
