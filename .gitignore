@@ -29,3 +29,6 @@ Thumbs.db
 # Temp DB files
 *.sql
 *.sql.bz2
+
+# Local migration inputs (word lists, old uploads)
+/upgrade-data/

@@ -21,7 +21,6 @@ return new class extends Migration
             $table->string('word_list_id');
             $table->string('word', 16);
             $table->string('alphagram', 16);
-            $table->unsignedInteger('playability')->nullable();
             $table->timestamps();
 
             $table->foreign('word_list_id')->references('id')->on('word_lists');

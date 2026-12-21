@@ -19,14 +19,14 @@ It is written so it can be executed phase by phase (one PR per phase).
 - `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7`, `linux/amd64`); the dump lives at `database/legacy/legacy.sql` (gitignored; re-imported on every container start); `LEGACY_DB_*` vars in `.env.example` (not yet in `.env`). Verified: loads 134 players, 29,752 games, 26,667 bingos, 163,734 validwords.
 - Nothing else: no models, controllers or views yet. The `legacy` DB connection in `config/database.php` is not added yet (phase 2).
 
-**Next**: phase 0 leftovers (strict-model/lazy-loading checks in `AppServiceProvider`, `pint.json` only if needed), then phase 1 (Foundation, section 11). One PR per phase.
+**Phase 0 is done** (2026-12-21: `Model::shouldBeStrict()` outside production; Pint, tests and PHPStan pass; no `pint.json` needed; `pint --dirty` does not work in the Sail container because it has no git, run plain `pint`). **Next**: phase 1 (Foundation, section 11). One PR per phase.
 
 **Still needed from the user**
-- Word lists: the three `effective_date` values (`wow24`, `nwl2018`, `nwl2020`) and the full `nwl2018`/`nwl2020` word files. Needed before phase 2's data migration (and by phase 7 for bingo validation).
-- For rehearsals/cutover: a fresher dump at `database/legacy/legacy.sql`, or access to the live MySQL container (host, port, database, user, password).
-- The old site's `storage/uploads/` directory (about 20 `file://` resources).
-- Privacy policy text for the footer link (or confirm a placeholder), and reconciliation of meeting time (home page says 6:15, About says 6:30) and the About contact list.
-- Production mailer (password reset) and hosting/DNS details (phase 8).
+- ~~Word lists~~ **Received (2026-12-21):** files in `upgrade-data/` (gitignored: `nwl2018.txt` 192,111 words, `nwl2020.txt` 191,852, `wow24.txt` 195,382; wow24 has CRLF line endings and uppercase, the nwl files are lowercase LF; the importer normalises both). Effective dates: `nwl2018` 2019-03-01, `nwl2020` 2021-01-06, `wow24` 2024-01-01. `wow24.txt` is a superset of the legacy `wow24` rows (163,701 legacy + 31,682 new).
+- For the cutover: the real migration is a script (`app:import-legacy`, section 13) run against a live MySQL container holding the latest data; `database/legacy/legacy.sql` is for development and tests only. Container host/port/credentials are needed only at that point.
+- ~~Old uploads~~ **Received:** `upgrade-data/uploads/` (20 files, gitignored); pass it as `--uploads=upgrade-data/uploads`.
+- ~~Privacy policy, meeting time, contacts~~ **Decided (2026-12-21):** privacy page is a placeholder for now; meeting time is **6:15 – 10:00**; About contacts are **Julie Kading** (204-257-4742, jkading@shaw.ca) and **Blair Rutter** (204-298-6961, blairrutter@shaw.ca). Use these in the `home`/`about` page rows.
+- Nothing for hosting/DNS: the plan only documents the deploy (13.6 and phase 8); the user performs it. The production mailer is just an `.env` setting to name in the runbook.
 
 **Working agreements**
 - Run everything through Sail (`vendor/bin/sail ...`, Docker must be running); follow `CLAUDE.md` and the skills in `.claude/skills`; run Pint (`vendor/bin/sail bin pint --dirty --format agent`), narrow tests and PHPStan before finishing a phase.
@@ -147,10 +147,10 @@ Because the migrations were edited in place, any database that already ran them 
 
 - `word_lists.effective_date` says from which date a list is in force. `bingos.is_valid` is computed when a bingo is saved (and re-computed if its `word` or `date` is edited): valid iff the word exists in the list in effect on `bingos.date`.
 - The **stems page** uses `WordList::current()` by default (optionally `?list=`).
-- **Playability** for a bingo comes from the same list: for bulk queries join `words` on `words.word = bingos.word AND words.word_list_id = (SELECT id FROM word_lists WHERE effective_date <= bingos.date ORDER BY effective_date DESC LIMIT 1)` (tiny table; `words (word_list_id, word)` is already unique-indexed). Encapsulate in a `Bingo` query scope.
+- **Playability is dropped** (decision 2026-12-21: no data source for the new lists and nobody knows how the old numbers were generated). Remove the `words.playability` column (done in the migration), the Playability column from the bingo listings (bingos index, club index/summary, player pages, `partials/bingo_listing`), and the "order by playability" sorts on the player bingo pages (sort by date/word instead). The legacy importer ignores `validwords.playability`.
 - **Decision: each list is a complete dictionary, duplicated per list.** Words are added and removed between editions, so layering lists would need complicated rules; instead every `word_list` holds its full set of words in `words` (about 164k rows per list). No layering code anywhere.
-- The old `validwords` table only holds the base list (`wow24`, 163,701 words) plus 11 (`nwl2018`) and 22 (`nwl2020`) leftover words. The full `nwl2018` and `nwl2020` dictionaries must be **loaded from word-list files** with a new `app:import-words {list} {file}` command (one word per line, optional `word playability`; upserts on `(word_list_id, word)`, computes `alphagram`, creates the `word_lists` row if missing, `--effective=YYYY-MM-DD` sets/updates the date). The legacy importer imports only `wow24` from `validwords` (`--words`), not the two stub lists, which the full files supersede.
-- **TODO (you):** supply the full `nwl2018` / `nwl2020` files and the three `effective_date` values; you will have the dates before the data migration (phase 2) starts. The column stays nullable (a list with no date is simply ignored). Until they are set `effective_date` is NULL, nothing in import or CI depends on it, and: the legacy import only needs dates if it finds bingos with `NULL` validity (none in the 2026-11-28 dump); new-bingo validation (phase 7) and stems/playability by date need them. Set them with `app:import-words {list} --effective=...` (no file needed to just set a date) or a seeder/migration. Playability is only known for `wow24`; other lists leave it `NULL` (shown as "-").
+- The old `validwords` table only holds the base list (`wow24`, 163,701 words) plus 11 (`nwl2018`) and 22 (`nwl2020`) leftover words. The full `nwl2018` and `nwl2020` dictionaries are **loaded from word-list files** with a new `app:import-words {list} {file}` command (one word per line, any case, CRLF or LF; upserts on `(word_list_id, word)`, lower-cases, computes `alphagram`, creates the `word_lists` row if missing, `--effective=YYYY-MM-DD` sets/updates the date). The legacy importer imports only `wow24` from `validwords` (`--words`), not the two stub lists, which the full files supersede; the `wow24.txt` file then tops it up.
+- **Supplied (2026-12-21):** the word files are in `upgrade-data/` and the dates are `nwl2018` = 2019-03-01, `nwl2020` = 2021-01-06, `wow24` = 2024-01-01 (set via `app:import-words --effective=`, or a seeder). The column stays nullable (a list with no date is simply ignored).
 
 ## 3. Base layout & navigation
 
@@ -266,7 +266,7 @@ Groups and resources with `sort_order` and up/down moves (swap `sort_order` in a
 Public list/show; admin CRUD with Markdown preview. `fb_album` is read nowhere (kept as data). Date format `d-M-Y` helper becomes `$date->format(...)` / a `Carbon` macro; delete `format_date`.
 
 ### 5.9 Pages / About
-`pages` already stores Markdown (`home`). Move the hard-coded About copy into a `pages` row (`about`), editable from Housekeeping, so the meeting time/contact list is not code. (Old Home page says 6:15 and About says 6:30; content owner to reconcile.) Privacy policy: new `pages` row `privacy`.
+`pages` already stores Markdown (`home`). Move the hard-coded About copy into a `pages` row (`about`), editable from Housekeeping, so the meeting time/contact list is not code. (Meeting time is settled: 6:15 – 10:00; contacts Julie Kading and Blair Rutter, see Progress section.) Privacy policy: new `pages` row `privacy`.
 
 ### 5.10 Word lists
 Stem pages: for each letter A-Z, `Word::where('word_list_id', WordList::current()->id)->where('alphagram', alphagram($stem.$letter))`. Single query with `whereIn('alphagram', …)` grouped in PHP. `Word::alphagram()` helper (sorted letters) replaces `alphabetize_word`. Add `app:words:import` later if lists need refreshing (old `alphagram` task is obsolete: alphagrams are imported).
@@ -304,7 +304,7 @@ Test the parts with logic and risk; skip trivial CRUD:
 
 ## 11. Phases (one PR each)
 
-0. **Tooling** (largely done: CI, Larastan, `phpstan.neon`, ECharts, indexes): remaining: `pint.json` if needed, and `preventLazyLoading` / strict mode in `AppServiceProvider`.
+0. **Tooling** (done): CI, Larastan, `phpstan.neon`, ECharts, indexes, strict models in `AppServiceProvider`.
 1. **Foundation**: models/factories/seeders, nav + flash + shared components (section 3), error pages, `Page` + `pages.show`, About/Privacy pages.
 2. **Legacy import** (section 13): `legacy` connection, importer classes, `app:import-legacy` and `app:import-words` commands, optional `mysql-legacy` compose service, fixtures + tests. Built early so every later phase develops against real data and the cutover can be rehearsed repeatedly.
 3. **Auth**: login/logout/reset/account, `app:create-admin`, admin route group + empty admin dashboard redirect, tests.
