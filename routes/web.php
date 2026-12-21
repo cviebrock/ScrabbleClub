@@ -3,14 +3,34 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\NewPasswordController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PasswordResetLinkController;
+use App\Http\Controllers\ResourceController;
+use App\Http\Controllers\ResourceDownloadController;
+use App\Http\Controllers\WordListController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{news}/{slug?}', [NewsController::class, 'show'])->whereNumber('news')->name('news.show');
+
+Route::get('/resources', [ResourceController::class, 'index'])->name('resources.index');
+Route::get('/resources/{resource}/download', ResourceDownloadController::class)->whereNumber('resource')->name('resources.download');
+
+Route::get('/wordlists', [WordListController::class, 'index'])->name('word-lists.index');
+Route::get('/wordlists/stem/{stem}', [WordListController::class, 'stem'])->where('stem', '[A-Za-z]{5,7}')->name('word-lists.stem');
+
+// Addresses used by the old site.
+Route::permanentRedirect('/about/resources', '/resources');
+Route::permanentRedirect('/logout', '/');
+Route::get('/download/{resource}/{token}/{name}', [LegacyRedirectController::class, 'download'])
+    ->whereNumber('resource')->where('name', '.*');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

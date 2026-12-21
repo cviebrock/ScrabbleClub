@@ -87,6 +87,14 @@ class News extends Model
         });
     }
 
+    /**
+     * Whether the body has more than the two paragraphs shown in the summary.
+     */
+    public function hasMoreThanSummary(): bool
+    {
+        return count(preg_split('/\R{2,}/', trim($this->body)) ?: []) > 2;
+    }
+
     private static function renderMarkdown(string $markdown): HtmlString
     {
         return new HtmlString(Str::markdown($markdown, ['html_input' => 'allow']));
