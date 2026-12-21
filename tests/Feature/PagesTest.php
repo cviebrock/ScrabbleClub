@@ -52,4 +52,15 @@ class PagesTest extends TestCase
         $this->assertFalse(Cache::has('page.home'));
         $this->assertSame('After', Page::home()->title);
     }
+
+    public function test_the_home_page_survives_a_cache_store_that_serialises(): void
+    {
+        config(['cache.default' => 'database']);
+        Page::factory()->home()->create(['title' => 'Cached']);
+
+        Page::home();
+
+        $this->assertSame('Cached', Page::home()->title);
+        $this->get(route('home'))->assertOk()->assertSee('Cached');
+    }
 }

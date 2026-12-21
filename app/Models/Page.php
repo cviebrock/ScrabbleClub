@@ -30,12 +30,18 @@ class Page extends Model
         static::deleted(fn () => Cache::forget(self::HOME_CACHE_KEY));
     }
 
+    /**
+     * The home page. Only its attributes are cached, because the cache does not store objects.
+     */
     public static function home(): ?self
     {
-        return Cache::rememberForever(
+        /** @var array<string, mixed>|null $attributes */
+        $attributes = Cache::rememberForever(
             self::HOME_CACHE_KEY,
-            fn (): ?self => self::query()->where('uri', 'home')->first(),
+            fn (): ?array => self::query()->where('uri', 'home')->first()?->getAttributes(),
         );
+
+        return $attributes === null ? null : (new self)->newFromBuilder($attributes);
     }
 
     /**
