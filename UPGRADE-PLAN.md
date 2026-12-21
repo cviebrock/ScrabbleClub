@@ -2,7 +2,7 @@
 
 This document is the working plan for porting the Scrabble Club site from the
 Laravel 3 application on `master` to the Laravel 13 application on `main`.
-It is written so it can be executed phase by phase (one PR per phase).
+It is written so it can be executed phase by phase (one commit series per phase, all on `main`).
 
 > Status: **approved, execution not started.** Done so far: CI files ([section 12](#12-ci-pipeline)), Larastan and ECharts installed, indexes added to the migrations, Gregg added to `import.sql`. No application code has been written yet. Remaining decisions are listed under "Open" in section 0. Section 13 covers the repeatable MySQL → Postgres import used at cutover.
 
@@ -19,7 +19,7 @@ It is written so it can be executed phase by phase (one PR per phase).
 - `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7`, `linux/amd64`); the dump lives at `database/legacy/legacy.sql` (gitignored; re-imported on every container start); `LEGACY_DB_*` vars in `.env.example` (not yet in `.env`). Verified: loads 134 players, 29,752 games, 26,667 bingos, 163,734 validwords.
 - Nothing else: no models, controllers or views yet. The `legacy` DB connection in `config/database.php` is not added yet (phase 2).
 
-**Phases 0 and 1 are done** (branch `phase-1-foundation`, 2026-12-21; Pint, PHPStan and 23 tests pass; `pint --dirty` does not work in the Sail container because it has no git, run plain `pint`). Phase 1 built: the ten models + factories + dev seeders, nav/flash/page-header components, error pages, `Page` + `pages.show`, About/Privacy via `PageSeeder`. **Deliberately left for later phases:** `Player::kFactorOn`, `Game::swapPlayers` and the Elo action (phase 7); computing `Bingo.is_valid` on save (the `Bingo::determineValidity()` helper exists; hook it into the admin/entry actions in phases 6/7 so factories and the importer are not forced to have dated word lists); the `year-picker`, `confirm-delete`, `form/*`, `stat-table`, `game-table` components (built in the phase that first uses each). **Gotchas:** the nav hides any menu item whose route does not exist yet (`Route::has`), so each phase lights up its own entries; Pint's `phpdoc_types` lower-cases an unqualified `Resource` in docblocks, so `App\Models\Resource` is written fully qualified there; `DatabaseSeeder` must not use `WithoutModelEvents` (models rely on `saving`/`saved` hooks); in production run `php artisan db:seed --class=PageSeeder` once (it only creates missing pages) to get `about` and `privacy`. **Next**: phase 2 (legacy import).
+**Phases 0, 1 and 2 are done** (on `main`, 2026-12-21; Pint, PHPStan and 23 tests pass; `pint --dirty` does not work in the Sail container because it has no git, run plain `pint`). Phase 1 built: the ten models + factories + dev seeders, nav/flash/page-header components, error pages, `Page` + `pages.show`, About/Privacy via `PageSeeder`. **Deliberately left for later phases:** `Player::kFactorOn`, `Game::swapPlayers` and the Elo action (phase 7); computing `Bingo.is_valid` on save (the `Bingo::determineValidity()` helper exists; hook it into the admin/entry actions in phases 6/7 so factories and the importer are not forced to have dated word lists); the `year-picker`, `confirm-delete`, `form/*`, `stat-table`, `game-table` components (built in the phase that first uses each). **Gotchas:** the nav hides any menu item whose route does not exist yet (`Route::has`), so each phase lights up its own entries; Pint's `phpdoc_types` lower-cases an unqualified `Resource` in docblocks, so `App\Models\Resource` is written fully qualified there; `DatabaseSeeder` must not use `WithoutModelEvents` (models rely on `saving`/`saved` hooks); in production run `php artisan db:seed --class=PageSeeder` once (it only creates missing pages) to get `about` and `privacy`.  **Phase 2 built:** `legacy` connection, `app/Support/LegacyImport/*` (source, transformer, importer, report), `app:import-legacy` and `app:import-words`. Verified against `legacy.sql`: 134 players, 29,752 games (2 repairs: game 25950 spread, game 20430 re-paired), 26,667 bingos (2,094 invalid, same as MySQL), 57 news, 7,900 ratings (1 expected skip, player 146), 20 uploads copied, 579,346 words; the dev DB was rebuilt with `migrate:fresh` + this import. `app:import-legacy --dry-run` is safe to run any time. **Next**: phase 3 (auth).
 
 **Still needed from the user**
 - ~~Word lists~~ **Received (2026-12-21):** files in `upgrade-data/` (gitignored: `nwl2018.txt` 192,111 words, `nwl2020.txt` 191,852, `wow24.txt` 195,382; wow24 has CRLF line endings and uppercase, the nwl files are lowercase LF; the importer normalises both). Effective dates: `nwl2018` 2019-03-01, `nwl2020` 2021-01-06, `wow24` 2024-01-01. `wow24.txt` is a superset of the legacy `wow24` rows (163,701 legacy + 31,682 new).
@@ -302,11 +302,11 @@ Test the parts with logic and risk; skip trivial CRUD:
 - Factories with states: `Game::matched()`, `Bingo::phoney()`, `News::inactive()`, `Resource::file()/link()`, `ResourceGroup::private()`.
 - Tests run on Postgres (same as Sail/CI) via `RefreshDatabase`.
 
-## 11. Phases (one PR each)
+## 11. Phases (all committed straight to `main`)
 
 0. **Tooling** (done): CI, Larastan, `phpstan.neon`, ECharts, indexes, strict models in `AppServiceProvider`.
 1. **Foundation** (done): models/factories/seeders, nav + flash + shared components (section 3), error pages, `Page` + `pages.show`, About/Privacy pages.
-2. **Legacy import** (section 13): `legacy` connection, importer classes, `app:import-legacy` and `app:import-words` commands, optional `mysql-legacy` compose service, fixtures + tests. Built early so every later phase develops against real data and the cutover can be rehearsed repeatedly.
+2. **Legacy import** (done, section 13): `legacy` connection, importer classes, `app:import-legacy` and `app:import-words` commands, optional `mysql-legacy` compose service, fixtures + tests. Built early so every later phase develops against real data and the cutover can be rehearsed repeatedly.
 3. **Auth**: login/logout/reset/account, `app:create-admin`, admin route group + empty admin dashboard redirect, tests.
 4. **Public read-only**: Home, News, Resources + downloads, Word lists, About.
 5. **Statistics**: Players (index/show/sub-pages/versus), Club, Game-night summary, Bingo statistics, ECharts setup (`resources/js/charts/*`, one Blade `<x-chart>` component), year picker.
@@ -344,7 +344,7 @@ The existing `import.sql` is a one-off, hand-converted Postgres script: it canno
 
 - Always **read from a MySQL connection named `legacy`** (`config/database.php`, env `LEGACY_DB_HOST/PORT/DATABASE/USERNAME/PASSWORD`; unset in production after cutover). Charset `utf8mb4`: the old tables are `latin1` (really cp1252, so `®` and en dashes are present) and MySQL converts on read.
 - **Live Docker instance**: point `LEGACY_DB_HOST` at it (e.g. `host.docker.internal` + its published port; `extra_hosts` is already in `compose.yaml`, or join its Docker network).
-- **Dump file** (implemented): the `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7` to match production's 5.7.42, forced to `linux/amd64` because 5.7 has no arm64 image) imports every `*.sql` in `database/legacy/` on boot. Put the dump at `database/legacy/legacy.sql` (gitignored, so it never gets committed). Data lives in tmpfs, so **each (re)start re-imports the dump**: replace the file and run `docker compose --profile legacy up -d --force-recreate mysql-legacy`. Reachable from Sail as host `mysql-legacy`, port 3306 (from the Mac on `localhost:53306`); credentials come from the `LEGACY_DB_*` variables in `.env.example`. Read the data with `--default-character-set=utf8mb4`, otherwise `®` shows as a replacement character in a terminal. `pdo_mysql` in the Sail image is still to be verified when the command is built.
+- **Dump file** (implemented): the `mysql-legacy` service in `compose.yaml` (profile `legacy`, `mysql:5.7` to match production's 5.7.42, forced to `linux/amd64` because 5.7 has no arm64 image) imports every `*.sql` in `database/legacy/` on boot. Put the dump at `database/legacy/legacy.sql` (gitignored, so it never gets committed). Data lives in tmpfs, so **each (re)start re-imports the dump**: replace the file and run `docker compose --profile legacy up -d --force-recreate mysql-legacy`. Reachable from Sail as host `mysql-legacy`, port 3306 (from the Mac on `localhost:53306`); credentials come from the `LEGACY_DB_*` variables in `.env.example`. Read the data with `--default-character-set=utf8mb4`, otherwise `®` shows as a replacement character in a terminal. `pdo_mysql` is present in the Sail image (verified).
 - Why not parse the dump in PHP or convert it to Postgres SQL: MySQL dumps use MySQL-only syntax, escapes, and zero dates; letting a real MySQL read them is the least fragile route.
 - Code layout (`app/Support/LegacyImport/`): `LegacySource` interface (returns iterables of row arrays per old table), `MySqlLegacySource`, one importer per target table, a `Transformer` per table (pure, unit-tested), and `ImportReport`. `app/Console/Commands/ImportLegacyData.php` wires them. Tests use an in-memory `LegacySource`, so CI needs no MySQL.
 
@@ -357,8 +357,7 @@ The existing `import.sql` is a one-off, hand-converted Postgres script: it canno
 | `--dry-run` | Do everything inside the transaction, print the report, roll back. |
 | `--force` | Skip the "this will wipe players/games/bingos/ratings/news/pages/resources" prompt. |
 | `--admins=20,29,39,73,88` | Old player ids to create as admin `users` (default from `config/scrabble.php`). News authors are always created (FK). |
-| `--words` | Also (re)import `wow24` from `validwords` (skipped by default if `words` is non-empty; ~164k static rows). Other lists are loaded with `app:import-words`. |
-| `--uploads=/path/to/old/storage/uploads` | Copy referenced upload files into `storage/app/private/resources/` and verify each `file://` resource has its file. |
+| `--uploads=/path/to/old/storage/uploads` | Copy referenced upload files into `storage/app/private/resources/<token>`; fail if a `file://` resource has no file (checked in `--dry-run` too). |
 | `--source=legacy` | Connection name (default `legacy`). |
 
 Behaviour:
@@ -380,7 +379,7 @@ Behaviour:
 | `ratings` | `kfactor` → `k_factor`, `total_opp_ratings` → `total_opponents_ratings`; `date` is already a date (zero date → `NULL`); skip rows whose player is missing (the known case: player 146). |
 | `resourcegroups` → `resource_groups` | `title` → `name`, `private` → `is_private`. |
 | `resources` | `resourcegroup_id` → `resource_group_id`, `active` → `is_active`, NULL description → `''`; `file://token/name` URLs kept as-is (5.7). |
-| `validwords` → `words` / `word_lists` | `wordlist` → `word_list_id` (creates `word_lists` rows as needed; the live dump holds `wow24`, `nwl2018`, `nwl2020`) and imports **only `wow24`** by default (`--word-list=` to choose others; the stub nwl lists are superseded by `app:import-words`); `effective_date` is left as is, to be set via `app:import-words --effective=` (13.2); recompute `alphagram` if blank; de-duplicate on (list, word). |
+| `validwords` → *(not imported)* | Superseded by `app:import-words` and the word files in `upgrade-data/` (they are supersets of the old `wow24` list, and playability is dropped). |
 
 ### 13.4 Verification and report
 
@@ -403,7 +402,7 @@ After loading, the command prints a table and fails on any unexplained differenc
 2. Announce a freeze: no game entry on the old site (put it in maintenance mode, or just agree a window; it is a weekly club, so Friday-Wednesday is quiet).
 3. Make the final source available: take a new dump into `mysql-legacy`, or point `LEGACY_DB_*` at the live MySQL.
 4. Copy the old `storage/uploads/` directory somewhere readable.
-5. On the target environment: `php artisan migrate --force` (empty DB), then `php artisan app:import-legacy --force --admins=20,29,39,73,88 --uploads=… [--words]`.
+5. On the target environment: `php artisan migrate --force` (empty DB), then `php artisan app:import-legacy --force --admins=20,29,39,73,88 --uploads=…`, then load the word lists: `app:import-words nwl2018 upgrade-data/nwl2018.txt --effective=2019-03-01`, likewise `nwl2020` (2021-01-06) and `wow24` (2024-01-01). Do the words **before** the import if any old bingo has a `NULL` validity.
 6. Check the report is clean; `app:create-admin` (or the reset flow) to give each admin a password; review the home page copy.
 7. Smoke test: home, players, a player page and chart, club stats, bingo stats, a news item, a resource download, login, enter and delete a test game (then remove it), recalculate the latest night's ratings.
 8. Switch DNS; keep the old site read-only for a week; unset `LEGACY_DB_*`; archive `master`.

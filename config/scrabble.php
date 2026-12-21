@@ -25,4 +25,9 @@ return [
      * The initial rating assigned to new players.
      */
     'initial_rating' => env('SCRABBLE_INITIAL_RATING', 1000),
+
+    /*
+     * Old player ids that become administrator users when the legacy data is imported.
+     */
+    'legacy_admin_player_ids' => [20, 29, 39, 73, 88],
 ];

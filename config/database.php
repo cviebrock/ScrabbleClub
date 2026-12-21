@@ -64,6 +64,24 @@ return [
             ]) : [],
         ],
 
+        /*
+         * The old Laravel 3 MySQL database, read by `app:import-legacy`. Only used during
+         * the migration; unset the LEGACY_DB_* variables once the old site is retired.
+         * The old tables are latin1, which MySQL converts to utf8mb4 when reading.
+         */
+        'legacy' => [
+            'driver' => 'mysql',
+            'host' => env('LEGACY_DB_HOST', 'mysql-legacy'),
+            'port' => env('LEGACY_DB_PORT', '3306'),
+            'database' => env('LEGACY_DB_DATABASE', 'scrabbleclub'),
+            'username' => env('LEGACY_DB_USERNAME', 'root'),
+            'password' => env('LEGACY_DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
