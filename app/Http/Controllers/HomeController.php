@@ -12,7 +12,7 @@ class HomeController extends Controller
     {
         return view('home', [
             'page' => Page::home(),
-            'news' => News::query()->active()->with('author')->latest('date')->latest('id')->limit(3)->get(),
+            'news' => News::query()->active()->latest('date')->latest('id')->limit(3)->get(),
         ]);
     }
 }

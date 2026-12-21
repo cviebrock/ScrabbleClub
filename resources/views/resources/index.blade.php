@@ -5,9 +5,6 @@
         <section class="mb-8">
             <h2 class="mb-2 text-2xl font-semibold">
                 {{ $group->name }}
-                @if ($group->is_private)
-                    <span class="ml-2 rounded bg-gray-200 px-2 py-0.5 text-xs font-normal text-gray-600">Private</span>
-                @endif
             </h2>
 
             <ul class="list-disc space-y-3 pl-6">

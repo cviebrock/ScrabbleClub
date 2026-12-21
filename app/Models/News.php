@@ -12,6 +12,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use League\CommonMark\Environment\Environment;
+use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Node\Block\Document;
+use League\CommonMark\Node\Block\Paragraph;
+use League\CommonMark\Node\Node;
+use League\CommonMark\Parser\MarkdownParser;
+use League\CommonMark\Renderer\HtmlRenderer;
 
 /**
  * @property-read string $slug
@@ -74,25 +81,70 @@ class News extends Model
     }
 
     /**
-     * The first two paragraphs of the body.
+     * The plain paragraphs the body opens with (at most two), for the archive and home page.
+     * It stops at the first block that is not a paragraph, such as a heading or a list, so a
+     * body that opens with a heading has an empty summary.
      *
      * @return Attribute<HtmlString, never>
      */
     protected function summaryHtml(): Attribute
     {
         return Attribute::get(function (): HtmlString {
-            $paragraphs = preg_split('/\R{2,}/', trim($this->body)) ?: [];
+            $html = '';
 
-            return self::renderMarkdown(implode("\n\n", array_slice($paragraphs, 0, 2)));
+            foreach ($this->summaryBlocks() as $block) {
+                $html .= self::htmlRenderer()->renderNodes([$block]);
+            }
+
+            return new HtmlString($html);
         });
     }
 
     /**
-     * Whether the body has more than the two paragraphs shown in the summary.
+     * Whether the full article has anything that the summary does not show.
      */
     public function hasMoreThanSummary(): bool
     {
-        return count(preg_split('/\R{2,}/', trim($this->body)) ?: []) > 2;
+        $total = 0;
+
+        foreach (self::parseMarkdown($this->body)->children() as $child) {
+            $total++;
+        }
+
+        return $total > count($this->summaryBlocks());
+    }
+
+    /**
+     * @return list<Node>
+     */
+    private function summaryBlocks(): array
+    {
+        $blocks = [];
+
+        foreach (self::parseMarkdown($this->body)->children() as $child) {
+            if (! $child instanceof Paragraph || count($blocks) === 2) {
+                break;
+            }
+
+            $blocks[] = $child;
+        }
+
+        return $blocks;
+    }
+
+    private static function parseMarkdown(string $markdown): Document
+    {
+        return (new MarkdownParser(self::environment()))->parse($markdown);
+    }
+
+    private static function htmlRenderer(): HtmlRenderer
+    {
+        return new HtmlRenderer(self::environment());
+    }
+
+    private static function environment(): Environment
+    {
+        return (new Environment(['html_input' => 'allow']))->addExtension(new CommonMarkCoreExtension);
     }
 
     private static function renderMarkdown(string $markdown): HtmlString

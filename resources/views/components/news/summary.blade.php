@@ -6,13 +6,15 @@
     </{{ $heading }}>
 
     <p class="text-sm text-gray-500">
-        {{ $news->date->format('d-M-Y') }} | {{ $news->author->name }}
+        {{ $news->date->format('d-M-Y') }}
         @unless ($news->is_active)
             | <span class="font-semibold text-red-600">Inactive</span>
         @endunless
     </p>
 
-    <div class="markdown">{{ $news->summary_html }}</div>
+    @if ($news->summary_html->isNotEmpty())
+        <div class="markdown">{{ $news->summary_html }}</div>
+    @endif
 
     @if ($news->hasMoreThanSummary())
         <p><a href="{{ route('news.show', [$news, $news->slug]) }}">Read more…</a></p>

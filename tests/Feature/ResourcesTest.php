@@ -28,12 +28,12 @@ class ResourcesTest extends TestCase
             ->assertDontSee('Retired');
     }
 
-    public function test_private_groups_are_only_listed_to_administrators(): void
+    public function test_private_groups_are_hidden_from_the_page_even_for_administrators(): void
     {
-        ResourceGroup::factory()->private()->create(['name' => 'Committee Minutes']);
+        ResourceGroup::factory()->private()->create(['name' => 'Private Downloads']);
 
-        $this->get(route('resources.index'))->assertDontSee('Committee Minutes');
-        $this->actingAs(User::factory()->create())->get(route('resources.index'))->assertSee('Committee Minutes');
+        $this->get(route('resources.index'))->assertDontSee('Private Downloads');
+        $this->actingAs(User::factory()->create())->get(route('resources.index'))->assertDontSee('Private Downloads');
     }
 
     public function test_a_public_file_downloads_with_its_original_name(): void
@@ -47,15 +47,14 @@ class ResourcesTest extends TestCase
             ->assertDownload('Rankings.pdf');
     }
 
-    public function test_private_files_need_a_login(): void
+    public function test_files_in_private_groups_can_still_be_downloaded_by_anyone_with_the_address(): void
     {
         Storage::fake('local');
         $group = ResourceGroup::factory()->private()->create();
-        $resource = Resource::factory()->for($group)->create(['url' => 'file://abc123/Minutes.pdf']);
-        Storage::disk('local')->put('resources/abc123', 'secret');
+        $resource = Resource::factory()->for($group)->create(['url' => 'file://abc123/Picture.png']);
+        Storage::disk('local')->put('resources/abc123', 'image');
 
-        $this->get(route('resources.download', $resource))->assertRedirect(route('login'));
-        $this->actingAs(User::factory()->create())->get(route('resources.download', $resource))->assertOk()->assertDownload('Minutes.pdf');
+        $this->get(route('resources.download', $resource))->assertOk()->assertDownload('Picture.png');
     }
 
     public function test_downloads_of_links_inactive_resources_and_missing_files_are_not_found(): void

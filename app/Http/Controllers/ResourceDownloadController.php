@@ -3,22 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Resource;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ResourceDownloadController extends Controller
 {
     /**
-     * Files in private groups need a login; guests are sent to the login page and brought back.
+     * Anyone with the address can download an active file, including files in private groups
+     * (a private group is only hidden from the resources page).
      */
-    public function __invoke(Resource $resource): StreamedResponse|RedirectResponse
+    public function __invoke(Resource $resource): StreamedResponse
     {
         abort_unless($resource->is_active && $resource->isFile(), 404);
-
-        if ($resource->resourceGroup->is_private && auth()->guest()) {
-            return redirect()->guest(route('login'));
-        }
 
         $disk = Storage::disk('local');
 

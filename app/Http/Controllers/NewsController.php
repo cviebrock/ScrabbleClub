@@ -11,7 +11,7 @@ class NewsController extends Controller
     public function index(): View
     {
         return view('news.index', [
-            'news' => News::query()->active()->with('author')->latest('date')->latest('id')->paginate(5),
+            'news' => News::query()->active()->latest('date')->latest('id')->paginate(5),
         ]);
     }
 

@@ -8,12 +8,13 @@ use Illuminate\Contracts\View\View;
 class ResourceController extends Controller
 {
     /**
-     * Private groups are listed for logged-in administrators only.
+     * Private groups are never listed (they hold files that are linked from elsewhere, such as
+     * images in news items); only their administration pages show them.
      */
     public function index(): View
     {
         $groups = ResourceGroup::query()
-            ->when(auth()->guest(), fn ($query) => $query->public())
+            ->public()
             ->ordered()
             ->with(['resources' => fn ($query) => $query->active()])
             ->get();

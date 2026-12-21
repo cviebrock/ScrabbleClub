@@ -63,15 +63,37 @@ class NewsTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('news.show', [$news, $news->slug]))->assertOk()->assertSee('Inactive');
     }
 
-    public function test_long_items_link_to_the_full_article(): void
+    public function test_summaries_show_up_to_two_leading_paragraphs_and_stop_at_other_blocks(): void
     {
-        $news = News::factory()->create(['body' => "One.\n\nTwo.\n\nThree is hidden in the summary."]);
+        $plain = News::factory()->create(['body' => "One.\n\nTwo.\n\nThree is hidden."]);
         $short = News::factory()->create(['body' => "One.\n\nTwo."]);
+        $heading = News::factory()->create(['body' => "## Location\n\nA paragraph after the heading."]);
+        $stopsEarly = News::factory()->create(['body' => "Intro.\n\n- a list\n- of things\n\nAfter the list."]);
+
+        $this->assertStringContainsString('Two.', (string) $plain->summary_html);
+        $this->assertStringNotContainsString('Three', (string) $plain->summary_html);
+        $this->assertTrue($plain->hasMoreThanSummary());
+        $this->assertFalse($short->hasMoreThanSummary());
+
+        $this->assertSame('', (string) $heading->summary_html);
+        $this->assertTrue($heading->hasMoreThanSummary());
+
+        $this->assertStringContainsString('Intro.', (string) $stopsEarly->summary_html);
+        $this->assertStringNotContainsString('a list', (string) $stopsEarly->summary_html);
+        $this->assertTrue($stopsEarly->hasMoreThanSummary());
+    }
+
+    public function test_listings_do_not_show_the_author_or_an_empty_summary_but_the_item_does(): void
+    {
+        $author = User::factory()->create(['name' => 'Jo Author']);
+        $news = News::factory()->create(['title' => 'Tournament', 'body' => "## Location\n\nSomewhere.", 'author_id' => $author->id]);
 
         $this->get(route('news.index'))
+            ->assertSee('Tournament')
             ->assertSee('Read more…', false)
-            ->assertDontSee('Three is hidden');
-        $this->assertTrue($news->hasMoreThanSummary());
-        $this->assertFalse($short->hasMoreThanSummary());
+            ->assertDontSee('Jo Author')
+            ->assertDontSee('Somewhere.');
+        $this->get(route('home'))->assertDontSee('Jo Author');
+        $this->get(route('news.show', [$news, $news->slug]))->assertSee('Jo Author')->assertSee('Somewhere.');
     }
 }
