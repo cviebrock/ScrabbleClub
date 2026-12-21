@@ -298,7 +298,7 @@ Eager load (`with('player','opponent')`), `Model::preventLazyLoading(! app()->is
 ## 10. Testing (pragmatic)
 Test the parts with logic and risk; skip trivial CRUD:
 - Unit: `ParseBingoList`, `RatingCalculator`, `BingoAnalysis`, `Word::alphagram`, k-factor.
-- Feature: game entry + auto-matching + spread, delete game nulls partner, rating recalculation (golden data), auth + route protection, news visibility (inactive/guest), resources download (private vs public), each public page returns 200 with factory data, old-URL redirects.
+- Feature: game entry + auto-matching + spread, delete game nulls partner, rating recalculation (golden data), auth + route protection, news visibility (inactive/guest), resources download (files in private groups stay public), each public page returns 200 with factory data, old-URL redirects.
 - Factories with states: `Game::matched()`, `Bingo::phoney()`, `News::inactive()`, `Resource::file()/link()`, `ResourceGroup::private()`.
 - Tests run on Postgres (same as Sail/CI) via `RefreshDatabase`.
 
