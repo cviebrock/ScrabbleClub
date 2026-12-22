@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
 use Database\Factories\RatingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -23,6 +24,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Rating extends Model
 {
     /** @use HasFactory<RatingFactory> */
+    use FiltersByYear;
+
     use HasFactory;
 
     /**

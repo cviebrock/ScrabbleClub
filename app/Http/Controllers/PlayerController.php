@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StatisticsRequest;
 use App\Models\Player;
+use App\Models\Rating;
 use App\Queries\PlayerProfile;
 use App\Queries\PlayerStatistics;
 use Illuminate\Contracts\View\View;
@@ -59,8 +60,8 @@ class PlayerController extends Controller
             'ratings'     => $ratings,
             'ratingChart' => [
                 'points' => $ratings->map(fn ($rating): array => [$rating->date->toDateString(), $rating->ending_rating, $rating->performance_rating])->all(),
-                'min'    => $request->year() ? "{$request->year()}-01-01" : null,
-                'max'    => $request->year() ? "{$request->year()}-12-31" : null,
+                'min'    => $request->year() ? Rating::yearBounds($request->year())[0] : null,
+                'max'    => $request->year() ? Rating::yearBounds($request->year())[1] : null,
             ],
             'currentRating' => $player->currentRating(),
             'opponents'     => Player::query()->whereKeyNot($player->id)->alphabetical()->get(['id', 'firstname', 'lastname']),

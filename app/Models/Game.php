@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
 use Database\Factories\GameFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -22,6 +23,8 @@ use Illuminate\Support\Facades\DB;
 class Game extends Model
 {
     /** @use HasFactory<GameFactory> */
+    use FiltersByYear;
+
     use HasFactory;
 
     protected static function booted(): void
@@ -83,15 +86,6 @@ class Game extends Model
             $match?->delete();
             $this->delete();
         });
-    }
-
-    /**
-     * @param  Builder<Game>  $query
-     */
-    #[Scope]
-    protected function inYear(Builder $query, int $year): void
-    {
-        $query->whereBetween('date', ["{$year}-01-01", "{$year}-12-31"]);
     }
 
     /**

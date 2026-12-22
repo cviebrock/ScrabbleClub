@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
-use Illuminate\Database\Eloquent\Attributes\Scope;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -21,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class GameResult extends Model
 {
+    use FiltersByYear;
+
     public $timestamps = false;
 
     protected static function booted(): void
@@ -59,14 +60,5 @@ class GameResult extends Model
     public function loser(): BelongsTo
     {
         return $this->belongsTo(Player::class, 'loser_id');
-    }
-
-    /**
-     * @param  Builder<GameResult>  $query
-     */
-    #[Scope]
-    protected function inYear(Builder $query, int $year): void
-    {
-        $query->whereBetween('date', ["{$year}-01-01", "{$year}-12-31"]);
     }
 }

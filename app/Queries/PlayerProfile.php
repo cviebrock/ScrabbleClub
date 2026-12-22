@@ -82,7 +82,7 @@ class PlayerProfile
     {
         return Rating::query()
             ->where('player_id', $this->player->id)
-            ->when($this->year, fn (Builder $query) => $query->whereBetween('date', ["{$this->year}-01-01", "{$this->year}-12-31"]))
+            ->when($this->year, fn (Builder $query) => $query->inYear($this->year))
             ->orderBy('date')
             ->get();
     }
@@ -120,6 +120,6 @@ class PlayerProfile
     {
         return Bingo::query()
             ->where('player_id', $this->player->id)
-            ->when($this->year, fn (Builder $query) => $query->whereBetween('date', ["{$this->year}-01-01", "{$this->year}-12-31"]));
+            ->when($this->year, fn (Builder $query) => $query->inYear($this->year));
     }
 }

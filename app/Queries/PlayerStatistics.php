@@ -2,6 +2,7 @@
 
 namespace App\Queries;
 
+use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
 use Illuminate\Support\Collection;
@@ -17,7 +18,7 @@ class PlayerStatistics
      */
     public function forYear(int $year): Collection
     {
-        $range = ["{$year}-01-01", "{$year}-12-31"];
+        $range = Game::yearBounds($year);
 
         $players = DB::table('players as p')
             ->join('games as g', 'g.player_id', '=', 'p.id')
@@ -38,8 +39,9 @@ class PlayerStatistics
             ')
             ->get();
 
-        $bingos = DB::table('bingos')
-            ->whereBetween('date', $range)
+        $bingos = Bingo::query()
+            ->inYear($year)
+            ->toBase()
             ->groupBy('player_id')
             ->selectRaw('player_id, count(*) as played, count(*) filter (where not is_valid) as phonies')
             ->get()

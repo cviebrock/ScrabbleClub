@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bingo;
 use App\Models\Page;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +31,7 @@ class HousekeepingController extends Controller
 
         $bingos = fn () => DB::table('bingos')
             ->join('players', 'players.id', '=', 'bingos.player_id')
-            ->when($year, fn ($query) => $query->whereRaw('extract(year from bingos.date) = ?', [$year]));
+            ->when($year, fn ($query) => $query->whereBetween('bingos.date', Bingo::yearBounds($year)));
 
         $latest = $bingos()->max('bingos.date');
         $filename = 'bingos-' . ($year !== null ? "{$year}." : '') . date('Ymd', strtotime((string) ($latest ?? 'now'))) . '.csv';

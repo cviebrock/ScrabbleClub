@@ -77,6 +77,6 @@ class BingoStatistics
      */
     private function bingos(): Builder
     {
-        return Bingo::query()->when($this->year, fn (Builder $query) => $query->whereBetween('date', ["{$this->year}-01-01", "{$this->year}-12-31"]));
+        return Bingo::query()->when($this->year, fn (Builder $query) => $query->inYear($this->year));
     }
 }

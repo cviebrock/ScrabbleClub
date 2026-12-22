@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
 use Database\Factories\BingoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -19,6 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Bingo extends Model
 {
     /** @use HasFactory<BingoFactory> */
+    use FiltersByYear;
+
     use HasFactory;
 
     /** The lowest score a bingo can have: seven tiles plus the 50-point bonus. */

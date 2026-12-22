@@ -7,7 +7,6 @@ use App\Models\Game;
 use App\Models\GameResult;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * The Club Statistics page, for one year or for all time.
@@ -47,8 +46,7 @@ class ClubStatistics
     public function attendance(): \Illuminate\Support\Collection
     {
         /** @var \Illuminate\Support\Collection<int, \stdClass> $attendance */
-        $attendance = DB::table('games')
-            ->when($this->year, fn ($query) => $query->whereBetween('date', ["{$this->year}-01-01", "{$this->year}-12-31"]))
+        $attendance = $this->games()->toBase()
             ->groupBy('date')
             ->orderBy('date')
             ->selectRaw('date, count(distinct player_id) as players')
@@ -100,6 +98,6 @@ class ClubStatistics
      */
     private function bingos(): Builder
     {
-        return Bingo::query()->when($this->year, fn (Builder $query) => $query->whereBetween('date', ["{$this->year}-01-01", "{$this->year}-12-31"]));
+        return Bingo::query()->when($this->year, fn (Builder $query) => $query->inYear($this->year));
     }
 }
