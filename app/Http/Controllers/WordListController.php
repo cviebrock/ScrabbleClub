@@ -9,16 +9,9 @@ use Illuminate\Http\Request;
 
 class WordListController extends Controller
 {
-    /**
-     * Common six-letter stems to bingos.
-     *
-     * @var list<string>
-     */
-    private const STEMS = ['tisane', 'retina', 'satire', 'arsine', 'senior'];
-
     public function index(): View
     {
-        return view('word-lists.index', ['stems' => self::STEMS]);
+        return view('word-lists.index', ['stems' => Word::COMMON_STEMS]);
     }
 
     /**

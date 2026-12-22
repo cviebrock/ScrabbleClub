@@ -17,6 +17,13 @@ class Word extends Model
     use HasFactory;
 
     /**
+     * Common six-letter stems to bingos.
+     *
+     * @var list<string>
+     */
+    public const COMMON_STEMS = ['tisane', 'retina', 'satire', 'arsine', 'senior'];
+
+    /**
      * The word's letters in alphabetical order, in lower case.
      */
     public static function alphagram(string $word): string

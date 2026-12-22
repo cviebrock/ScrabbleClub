@@ -199,6 +199,7 @@ All routes named; use `route()` everywhere. Public URLs are kept identical where
 | `/bingo` | `GET /bingo` `bingos.index` | `BingoStatisticsController` |
 | `/wordlists` | `GET /wordlists` `word-lists.index` | `WordListController@index` |
 | `/wordlists/stem/{stem}` | `GET /wordlists/stem/{stem}` `word-lists.stem` (`[A-Za-z]{5,7}`) | `WordListController@stem` |
+| `/sitemap.xml` | `GET /sitemap.xml` `sitemap` | `SitemapController` (invokable; URLs from `Queries\SitemapUrls`; built XML cached for a day) |
 | (none) | `GET /{page:uri}` `pages.show`, last, constrained | `PageController` (privacy etc.) |
 
 ### Auth

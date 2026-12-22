@@ -20,12 +20,14 @@ use App\Http\Controllers\PlayerRatingController;
 use App\Http\Controllers\PlayerVersusController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ResourceDownloadController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WordListController;
 use App\Models\Page;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
 Route::prefix('players/{player}')->whereNumber('player')->group(function () {
