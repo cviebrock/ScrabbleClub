@@ -49,3 +49,28 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* Click-to-sort table headers (see resources/js/sortable-table.js). */
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    padding-right: 1.1rem;
+    background-repeat: no-repeat;
+    background-position: right 0.2rem center;
+    background-size: 0.6rem 0.85rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 1 9 6H1z' fill='%239ca3af'/%3E%3Cpath d='M5 13 1 8h8z' fill='%239ca3af'/%3E%3C/svg%3E");
+}
+
+th.sortable:hover {
+    background-color: var(--color-gray-200);
+}
+
+th.sortable[aria-sort='ascending'] {
+    background-color: var(--color-gray-200);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 1 9 6H1z' fill='%23374151'/%3E%3C/svg%3E");
+}
+
+th.sortable[aria-sort='descending'] {
+    background-color: var(--color-gray-200);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13 1 8h8z' fill='%23374151'/%3E%3C/svg%3E");
+}
