@@ -221,6 +221,6 @@ class GameController extends Controller
      */
     private function players(): Collection
     {
-        return Player::query()->alphabetical()->get(['id', 'firstname', 'lastname']);
+        return Player::query()->forSelect()->get();
     }
 }

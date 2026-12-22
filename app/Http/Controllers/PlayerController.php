@@ -64,7 +64,7 @@ class PlayerController extends Controller
                 'max'    => $request->year() ? Rating::yearBounds($request->year())[1] : null,
             ],
             'currentRating' => $player->currentRating(),
-            'opponents'     => Player::query()->whereKeyNot($player->id)->alphabetical()->get(['id', 'firstname', 'lastname']),
+            'opponents'     => Player::query()->whereKeyNot($player->id)->forSelect()->get(),
         ]);
     }
 }

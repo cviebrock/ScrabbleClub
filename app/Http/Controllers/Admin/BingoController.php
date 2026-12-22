@@ -25,7 +25,7 @@ class BingoController extends Controller
     {
         return view('admin.bingos.form', [
             'bingo'   => $bingo,
-            'players' => Player::query()->alphabetical()->get(['id', 'firstname', 'lastname']),
+            'players' => Player::query()->forSelect()->get(),
         ]);
     }
 

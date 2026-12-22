@@ -65,6 +65,17 @@ class Player extends Model
     }
 
     /**
+     * Every player, in name order, with just the columns needed to list them in a select box or picker.
+     *
+     * @param  Builder<Player>  $query
+     */
+    #[Scope]
+    protected function forSelect(Builder $query): void
+    {
+        $query->alphabetical()->select(['id', 'firstname', 'lastname']);
+    }
+
+    /**
      * The player's rating after their most recent rated night, or the initial rating.
      */
     public function currentRating(): int
