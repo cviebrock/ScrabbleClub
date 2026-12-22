@@ -9,7 +9,7 @@ use Livewire\Component;
 /**
  * A Markdown textarea that is submitted with the surrounding form and previews what it will
  * look like. Usage: `<livewire:markdown-editor name="body" label="Body" :body="$text" />`
- * (add `:is-page="true"` for site pages).
+ * (add `:is-page="true"` for site pages, and `:narrow="true"` to preview at sidebar width).
  */
 new class extends Component
 {
@@ -23,6 +23,9 @@ new class extends Component
 
     /** Pages (written by administrators) allow raw HTML; news does not. */
     public bool $isPage = false;
+
+    /** Preview at the width of a page sidebar, so it looks as it will on the public page. */
+    public bool $narrow = false;
 
     #[Computed]
     public function preview(): HtmlString
@@ -62,7 +65,7 @@ new class extends Component
         @if (trim($body) === '')
             <p class="text-sm text-gray-400">Nothing to preview yet.</p>
         @else
-            <div class="markdown">{{ $this->preview }}</div>
+            <div @class(['markdown', 'sidebar max-w-[23rem]' => $narrow])>{{ $this->preview }}</div>
         @endif
     </div>
 </div>

@@ -33,6 +33,22 @@
                 :is-page="true"
             />
 
+            @if ($page->allowsSidebar())
+                <livewire:markdown-editor
+                    name="sidebar"
+                    label="Sidebar"
+                    :body="old('sidebar', $page->sidebar ?? '')"
+                    :error="$errors->first('sidebar')"
+                    :is-page="true"
+                    :narrow="true"
+                />
+                <p class="-mt-2 text-xs text-gray-500">
+                    Optional. Shown in a column to the right of the body. Paste an image as
+                    <code>![Description](https://…)</code>, or a Google Maps “Embed a map” <code>&lt;iframe&gt;</code>.
+                    Leave it blank for a full-width page.
+                </p>
+            @endif
+
             <div class="flex items-center gap-4">
                 <x-form.button>Save Page</x-form.button>
                 <a href="{{ route('admin.housekeeping') }}">Cancel</a>

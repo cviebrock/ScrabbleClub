@@ -44,6 +44,13 @@
     .markdown blockquote {
         @apply border-l-4 border-gray-300 pl-4 text-gray-600;
     }
+    /* Page sidebars: embedded maps and images fit the column. */
+    .markdown.sidebar img {
+        @apply h-auto max-w-full;
+    }
+    .markdown.sidebar iframe {
+        @apply aspect-4/3 h-auto w-full border-0;
+    }
 }
 
 [x-cloak] {

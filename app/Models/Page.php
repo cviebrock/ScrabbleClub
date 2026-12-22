@@ -15,8 +15,9 @@ use Illuminate\Support\Str;
  * An administrator-editable Markdown page, found by its `uri`.
  *
  * @property-read HtmlString $body_html
+ * @property-read HtmlString|null $sidebar_html
  */
-#[Fillable(['uri', 'title', 'body'])]
+#[Fillable(['uri', 'title', 'body', 'sidebar'])]
 class Page extends Model
 {
     /** @use HasFactory<PageFactory> */
@@ -52,7 +53,43 @@ class Page extends Model
      */
     public function bodyHtmlWith(string $markdown): HtmlString
     {
-        return new HtmlString(Str::markdown(rtrim($this->body) . ' ' . $markdown, ['html_input' => 'allow']));
+        return self::renderMarkdown(rtrim($this->body) . ' ' . $markdown);
+    }
+
+    /**
+     * Administrators write the pages, so raw HTML is allowed. That includes `<iframe>`, which the GitHub-flavoured
+     * tag filter would otherwise escape, so that a map can be embedded; the other filtered tags stay blocked.
+     */
+    private static function renderMarkdown(string $markdown): HtmlString
+    {
+        return new HtmlString(Str::markdown($markdown, [
+            'html_input'          => 'allow',
+            'disallowed_raw_html' => [
+                'disallowed_tags' => ['title', 'textarea', 'style', 'xmp', 'noembed', 'noframes', 'script', 'plaintext'],
+            ],
+        ]));
+    }
+
+    /**
+     * Whether administrators may give the page a sidebar. The home page may not: the weekly summary uses that space.
+     */
+    public function allowsSidebar(): bool
+    {
+        return $this->uri !== 'home';
+    }
+
+    /**
+     * The sidebar shown beside the body, or null when the page has none.
+     *
+     * @return Attribute<HtmlString|null, never>
+     */
+    protected function sidebarHtml(): Attribute
+    {
+        return Attribute::get(
+            fn (): ?HtmlString => $this->allowsSidebar() && trim((string) $this->sidebar) !== ''
+                ? self::renderMarkdown($this->sidebar)
+                : null,
+        );
     }
 
     /**
@@ -63,7 +100,7 @@ class Page extends Model
     protected function bodyHtml(): Attribute
     {
         return Attribute::get(
-            fn (): HtmlString => new HtmlString(Str::markdown($this->body, ['html_input' => 'allow'])),
+            fn (): HtmlString => self::renderMarkdown($this->body),
         );
     }
 }

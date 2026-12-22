@@ -89,4 +89,48 @@ class PageAdminTest extends TestCase
             ->set('body', 'A <em>word</em>')
             ->assertSeeHtml('<em>word</em>');
     }
+
+    public function test_the_about_and_privacy_pages_can_have_a_sidebar(): void
+    {
+        Page::factory()->create(['uri' => 'about']);
+        Page::factory()->create(['uri' => 'privacy']);
+
+        $this->get(route('admin.pages.edit', 'about'))->assertOk()->assertSee('Sidebar');
+        $this->get(route('admin.pages.edit', 'privacy'))->assertOk()->assertSee('Sidebar');
+
+        $this->put(route('admin.pages.update', 'about'), ['title' => 'About', 'body' => 'Body.', 'sidebar' => '![Plan](https://example.com/plan.png)'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('![Plan](https://example.com/plan.png)', Page::query()->where('uri', 'about')->value('sidebar'));
+        $this->get(route('about'))->assertSee('<img src="https://example.com/plan.png" alt="Plan"', false);
+    }
+
+    public function test_the_home_page_cannot_have_a_sidebar(): void
+    {
+        Page::factory()->home()->create();
+
+        $this->get(route('admin.pages.edit', 'home'))->assertOk()->assertDontSee('Sidebar');
+
+        $this->put(route('admin.pages.update', 'home'), ['title' => 'Home', 'body' => 'Text', 'sidebar' => 'Nope'])
+            ->assertSessionHasErrors('sidebar');
+    }
+
+    public function test_a_blank_sidebar_is_saved_as_null(): void
+    {
+        $page = Page::factory()->create(['uri' => 'about', 'sidebar' => 'Old']);
+
+        $this->put(route('admin.pages.update', 'about'), ['title' => 'About', 'body' => 'Body.', 'sidebar' => ''])->assertRedirect();
+
+        $this->assertNull($page->fresh()->sidebar);
+    }
+
+    public function test_the_sidebar_preview_is_narrow_like_the_public_sidebar(): void
+    {
+        Livewire::test('markdown-editor', ['isPage' => true, 'narrow' => true])
+            ->set('body', '<iframe src="https://maps.google.com/?output=embed"></iframe>')
+            ->assertSeeHtml('<iframe src="https://maps.google.com/?output=embed"></iframe>')
+            ->assertSeeHtml('max-w-[23rem]');
+
+        Livewire::test('markdown-editor', ['isPage' => true])->set('body', 'Text')->assertDontSeeHtml('max-w-[23rem]');
+    }
 }

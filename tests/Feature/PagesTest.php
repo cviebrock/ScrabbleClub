@@ -63,4 +63,31 @@ class PagesTest extends TestCase
         $this->assertSame('Cached', Page::home()->title);
         $this->get(route('home'))->assertOk()->assertSee('Cached');
     }
+
+    public function test_a_page_with_a_sidebar_shows_it_beside_the_body(): void
+    {
+        Page::factory()->create(['uri' => 'about', 'body' => 'Main text.', 'sidebar' => "**Find us**\n\n<iframe src=\"https://maps.google.com/?output=embed\"></iframe>"]);
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('Main text.')
+            ->assertSee('<aside class="markdown sidebar md:col-span-5">', false)
+            ->assertSee('<strong>Find us</strong>', false)
+            ->assertSee('<iframe src="https://maps.google.com/?output=embed"></iframe>', false);
+    }
+
+    public function test_a_page_without_a_sidebar_is_full_width(): void
+    {
+        Page::factory()->create(['uri' => 'privacy', 'sidebar' => "  \n"]);
+
+        $this->get('/privacy')->assertOk()->assertDontSee('<aside', false)->assertDontSee('md:grid-cols-12', false);
+    }
+
+    public function test_the_home_page_never_shows_a_sidebar(): void
+    {
+        Page::factory()->home()->create(['sidebar' => 'Should not show']);
+
+        $this->get(route('home'))->assertOk()->assertDontSee('Should not show');
+        $this->assertNull(Page::home()->sidebar_html);
+    }
 }
