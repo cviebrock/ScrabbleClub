@@ -70,6 +70,25 @@ class StatisticsPagesTest extends TestCase
         $this->get(route('players.show', [$this->ann, 'year' => 2023]))->assertOk()->assertSee('For 2023');
     }
 
+    public function test_a_player_page_shows_their_highest_scoring_bingos_and_phoney(): void
+    {
+        $this->get(route('players.show', $this->ann))
+            ->assertSee('Highest Scoring Bingo')
+            ->assertSee('Lowest Scoring Bingo')
+            ->assertSee('Highest Scoring Phoney')
+            ->assertDontSee('ZZZZZZZ');
+
+        $this->get(route('players.show', $this->bob))->assertSee('ZZZZZZZ (90)');
+    }
+
+    public function test_the_head_to_head_picker_lists_opponents_in_a_datalist(): void
+    {
+        $this->get(route('players.show', $this->ann))
+            ->assertSee('<datalist id="opponent-names">', false)
+            ->assertSee('<option value="Bob Brown">', false)
+            ->assertDontSee('<option value="Ann Anderson">', false);
+    }
+
     public function test_the_player_sub_pages_list_games_bingos_and_ratings(): void
     {
         $this->get(route('players.games', $this->ann))->assertOk()->assertSee('02-May-2024')->assertSee('09-May-2024');

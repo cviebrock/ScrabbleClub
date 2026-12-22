@@ -1,19 +1,16 @@
-@props(['games', 'markWinners' => true, 'hideDate' => false, 'combined' => false])
+@props(['games', 'markWinners' => true, 'hideDate' => false, 'combined' => false, 'sortedColumn' => null, 'sortedDescending' => false])
 
 @if ($games->isEmpty())
     <p class="mb-6 text-sm text-gray-500">No games to display.</p>
 @else
-    <table {{ $attributes->merge(['x-data' => 'sortableTable']) }} class="mb-6 w-full border border-gray-300 text-sm">
+    <table {{ $attributes->merge(['x-data' => $sortedColumn === null ? 'sortableTable' : 'sortableTable('.json_encode(['column' => $sortedColumn, 'descending' => $sortedDescending]).')']) }} class="mb-6 w-full border border-gray-300 text-sm">
         <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
             <tr>
-                @unless ($hideDate)
-                    <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Date</th>
-                @endunless
-                <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Player</th>
-                <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">Score</th>
-                <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Opponent</th>
-                <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">O. Score</th>
-                <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">{{ $combined ? 'Combined' : 'Spread' }}</th>
+                @foreach (array_merge($hideDate ? [] : ['Date' => ''], ['Player' => '', 'Score' => 'text-right', 'Opponent' => '', 'O. Score' => 'text-right', ($combined ? 'Combined' : 'Spread') => 'text-right']) as $heading => $align)
+                    <th class="sortable border-b border-gray-300 px-3 py-2 {{ $align }}"
+                        @if ($sortedColumn === $loop->index) aria-sort="{{ $sortedDescending ? 'descending' : 'ascending' }}" @endif
+                        @click="sort($el.cellIndex)">{{ $heading }}</th>
+                @endforeach
             </tr>
         </thead>
         <tbody data-sortable>
@@ -21,8 +18,8 @@
                 @php
                     $playerClass = $opponentClass = '';
                     if ($markWinners) {
-                        $playerClass = $game->spread > 0 ? 'font-semibold text-green-800' : ($game->spread < 0 ? 'text-red-800' : 'text-gray-600');
-                        $opponentClass = $game->spread < 0 ? 'font-semibold text-green-800' : ($game->spread > 0 ? 'text-red-800' : 'text-gray-600');
+                        $playerClass = $game->spread > 0 ? 'bg-green-100' : ($game->spread < 0 ? 'bg-red-100' : '');
+                        $opponentClass = $game->spread < 0 ? 'bg-green-100' : ($game->spread > 0 ? 'bg-red-100' : '');
                     }
                 @endphp
                 <tr class="odd:bg-white even:bg-gray-50">

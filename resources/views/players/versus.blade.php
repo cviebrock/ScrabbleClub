@@ -11,5 +11,5 @@
         <x-stat-row label="Average Spread">{{ $averageSpread }}</x-stat-row>
     </x-stat-table>
 
-    <x-game-table :games="$games" />
+    <x-game-table :games="$games" :sorted-column="0" :sorted-descending="true" />
 @endif

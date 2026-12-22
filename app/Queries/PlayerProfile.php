@@ -36,7 +36,7 @@ class PlayerProfile
     }
 
     /**
-     * @return array{count: int, phoney: int, best: Bingo|null, worst: Bingo|null}
+     * @return array{count: int, phoney: int, best: Bingo|null, worst: Bingo|null, best_phoney: Bingo|null}
      */
     public function bingos(): array
     {
@@ -47,6 +47,7 @@ class PlayerProfile
             'phoney' => $this->bingoQuery()->where('is_valid', false)->count(),
             'best' => $scored()->orderByDesc('score')->first(),
             'worst' => $scored()->orderBy('score')->first(),
+            'best_phoney' => $scored()->where('is_valid', false)->orderByDesc('score')->first(),
         ];
     }
 

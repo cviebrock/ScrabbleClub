@@ -44,8 +44,9 @@
         </x-stat-row>
         <x-stat-row label="Average Bingos / Game">{{ $summary->games_played ? number_format($bingos['count'] / $summary->games_played, 2) : '—' }}</x-stat-row>
         <x-stat-row label="Phoney Frequency">{{ $bingos['count'] ? number_format(100 * $bingos['phoney'] / $bingos['count'], 1).'%' : '—' }}</x-stat-row>
-        <x-stat-row label="Best Bingo">{{ $bingos['best']?->wordAndScore() ?? '—' }}</x-stat-row>
-        <x-stat-row label="Worst Bingo">{{ $bingos['worst']?->wordAndScore() ?? '—' }}</x-stat-row>
+        <x-stat-row label="Highest Scoring Bingo">{{ $bingos['best']?->wordAndScore() ?? '—' }}</x-stat-row>
+        <x-stat-row label="Lowest Scoring Bingo">{{ $bingos['worst']?->wordAndScore() ?? '—' }}</x-stat-row>
+        <x-stat-row label="Highest Scoring Phoney">{{ $bingos['best_phoney']?->wordAndScore() ?? '—' }}</x-stat-row>
     </x-stat-table>
 
     @foreach ([
@@ -61,25 +62,31 @@
     @endforeach
 
     <h2 class="mb-2 text-2xl font-semibold">One-on-One History</h2>
-    <div x-data="{ html: '', loading: false, async load(event) {
-            const opponent = event.target.value;
-            this.html = '';
-            if (! opponent) { return; }
-            this.loading = true;
-            const response = await fetch(`{{ route('players.versus', [$player, 'OPPONENT'] + $query) }}`.replace('OPPONENT', opponent), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-            this.html = await response.text();
-            this.loading = false;
-        } }" class="mb-8">
+    <div x-data="{
+            opponents: @js($opponents->pluck('id', 'full_name')),
+            html: '',
+            loading: false,
+            async load(event) {
+                const id = this.opponents[event.target.value.trim()];
+                this.html = '';
+                if (id === undefined) { return; }
+                this.loading = true;
+                const response = await fetch(`{{ route('players.versus', [$player, 'OPPONENT'] + $query) }}`.replace('OPPONENT', id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                this.html = await response.text();
+                this.loading = false;
+            },
+        }" class="mb-8">
         <label for="opponent" class="mr-2 text-sm text-gray-600">Versus</label>
-        <select id="opponent" @change="load($event)" class="rounded border border-gray-300 px-2 py-1 text-sm">
-            <option value="">Choose an opponent…</option>
+        <input id="opponent" list="opponent-names" autocomplete="off" placeholder="Start typing a name…" @input="load($event)"
+               class="w-64 rounded border border-gray-300 px-2 py-1 text-sm">
+        <datalist id="opponent-names">
             @foreach ($opponents as $opponent)
-                <option value="{{ $opponent->id }}">{{ $opponent->full_name }}</option>
+                <option value="{{ $opponent->full_name }}"></option>
             @endforeach
-        </select>
+        </datalist>
         <span x-show="loading" x-cloak class="ml-2 text-sm text-gray-500">Loading…</span>
 
         <div class="mt-4" x-html="html" x-show="html" x-cloak></div>
-        <p class="mt-2 text-sm text-gray-500" x-show="! html && ! loading">Select a name above to see your games against them.</p>
+        <p class="mt-2 text-sm text-gray-500" x-show="! html && ! loading">Choose a player above to see your games against them.</p>
     </div>
 </x-layouts.app>

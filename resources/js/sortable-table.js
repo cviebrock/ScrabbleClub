@@ -11,15 +11,18 @@ document.addEventListener('alpine:init', () => {
         column: initial.column ?? null,
         descending: initial.descending ?? false,
 
+        // Reads the plain `initial` object, not reactive state: when a table arrives through
+        // `x-html`, anything read here would become a dependency of the parent's x-html effect,
+        // and sorting would re-render (and reset) the whole fragment.
         init() {
-            if (this.column !== null) {
-                this.markHeaders();
+            if (initial.column != null) {
+                this.markHeaders(initial.column, initial.descending ?? false);
             }
         },
 
-        markHeaders() {
+        markHeaders(column, descending) {
             this.$root.querySelectorAll('th').forEach((th, i) => {
-                th.setAttribute('aria-sort', i === this.column ? (this.descending ? 'descending' : 'ascending') : 'none');
+                th.setAttribute('aria-sort', i === column ? (descending ? 'descending' : 'ascending') : 'none');
             });
         },
 
@@ -49,7 +52,7 @@ document.addEventListener('alpine:init', () => {
                 rows.forEach((row) => body.appendChild(row));
             });
 
-            this.markHeaders();
+            this.markHeaders(index, this.descending);
         },
     }));
 });
