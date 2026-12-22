@@ -3,6 +3,7 @@
 namespace App\Queries;
 
 use App\Models\Game;
+use App\Models\GameResult;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -75,7 +76,7 @@ class PlayerStatistics
      */
     public function totalGames(int $year): int
     {
-        return intdiv(Game::query()->inYear($year)->count(), 2);
+        return GameResult::query()->inYear($year)->count();
     }
 
     /**

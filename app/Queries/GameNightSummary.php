@@ -4,6 +4,7 @@ namespace App\Queries;
 
 use App\Models\Bingo;
 use App\Models\Game;
+use App\Models\GameResult;
 use App\Models\Rating;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -42,12 +43,14 @@ class GameNightSummary
      */
     public function overall(): array
     {
-        $row = DB::table('games')->where('date', $this->date)
-            ->selectRaw('count(*) / 2 as total_games, count(distinct player_id) as total_players, avg(player_score) as average_score')
+        $players = DB::table('games')->where('date', $this->date)->distinct()->count('player_id');
+        $row = GameResult::query()->where('date', $this->date)
+            ->toBase()
+            ->selectRaw('count(*) as total_games, avg(winner_score + loser_score) / 2 as average_score')
             ->first();
 
         return [
-            'total_players' => (int) $row->total_players,
+            'total_players' => $players,
             'total_games'   => (int) $row->total_games,
             'average_score' => (float) $row->average_score,
         ];
@@ -99,14 +102,14 @@ class GameNightSummary
     }
 
     /**
-     * Each game once: the winner's row, or for a tie the row of the higher player id.
+     * Each complete game once, as the winner's row (or for a tie the row of the higher player id).
      *
      * @return Collection<int, Game>
      */
     public function games(): Collection
     {
-        return Game::query()->with(['player', 'opponent'])->where('date', $this->date)
-            ->whereRaw('(spread > 0 or (spread = 0 and player_id > opponent_id))')
+        return Game::query()->with(['player', 'opponent'])
+            ->whereIn('id', GameResult::query()->where('date', $this->date)->select('id'))
             ->orderByDesc('spread')
             ->orderBy('id')
             ->get();

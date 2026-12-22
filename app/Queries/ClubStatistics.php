@@ -4,6 +4,7 @@ namespace App\Queries;
 
 use App\Models\Bingo;
 use App\Models\Game;
+use App\Models\GameResult;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +21,11 @@ class ClubStatistics
      */
     public function overall(): array
     {
-        $games = $this->games()->toBase()->selectRaw('count(*) / 2 as total_games, count(distinct date) as total_dates, avg(player_score) as average_score')->first();
+        $games = GameResult::query()
+            ->when($this->year, fn (Builder $query) => $query->inYear($this->year))
+            ->toBase()
+            ->selectRaw('count(*) as total_games, count(distinct date) as total_dates, avg(winner_score + loser_score) / 2 as average_score')
+            ->first();
         $bingos = $this->bingos()->toBase()->selectRaw('count(*) as total_bingos, count(*) filter (where is_valid) as valid_bingos')->first();
         $attendance = $this->attendance();
 
