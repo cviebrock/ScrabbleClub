@@ -45,7 +45,7 @@ class PlayerStatistics
             ->get()
             ->keyBy('player_id');
 
-        $ratings = $this->latestRatings($range[1]);
+        $ratings = LatestRatings::onOrBefore($range[1]);
 
         /** @var Collection<int, \stdClass> $statistics */
         $statistics = $players->map(function (object $row) use ($bingos, $ratings): object {
@@ -85,23 +85,5 @@ class PlayerStatistics
     public function lastGameDate(int $year): ?string
     {
         return Game::query()->inYear($year)->max('date');
-    }
-
-    /**
-     * Each player's rating after their last rated night on or before the date.
-     *
-     * @return Collection<int, int>
-     */
-    private function latestRatings(string $onOrBefore): Collection
-    {
-        return DB::table('ratings')
-            ->whereNotNull('ending_rating')
-            ->where('date', '<=', $onOrBefore)
-            ->orderBy('player_id')
-            ->orderByDesc('date')
-            ->orderByDesc('id')
-            ->distinct('player_id')
-            ->pluck('ending_rating', 'player_id')
-            ->map(fn ($rating): int => (int) $rating);
     }
 }

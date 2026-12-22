@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Queries\LatestRatings;
 use App\Support\RatingCalculator;
 use Carbon\CarbonInterface;
 use Database\Factories\PlayerFactory;
@@ -88,11 +89,7 @@ class Player extends Model
      */
     public function ratingBefore(?CarbonInterface $date): int
     {
-        $rating = $this->ratings()
-            ->whereNotNull('ending_rating')
-            ->when($date, fn (Builder $query) => $query->where('date', '<', $date->toDateString()))
-            ->reorder('date', 'desc')
-            ->value('ending_rating');
+        $rating = LatestRatings::before($date?->toDateString(), $this->id)->get($this->id);
 
         return (int) ($rating ?? $this->initial_rating);
     }

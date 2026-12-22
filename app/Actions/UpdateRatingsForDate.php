@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Game;
 use App\Models\Player;
 use App\Models\Rating;
+use App\Queries\LatestRatings;
 use App\Support\RatingCalculator;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
@@ -60,16 +61,7 @@ class UpdateRatingsForDate
             ->map(fn (mixed $rating): int => (int) $rating)
             ->all();
 
-        /** @var array<int, int> $rated */
-        $rated = DB::table('ratings')
-            ->selectRaw('distinct on (player_id) player_id, ending_rating')
-            ->where('date', '<', $start)
-            ->whereNotNull('ending_rating')
-            ->orderBy('player_id')
-            ->orderByDesc('date')
-            ->pluck('ending_rating', 'player_id')
-            ->map(fn (mixed $rating): int => (int) $rating)
-            ->all();
+        $rated = LatestRatings::before($start)->all();
 
         /** @var array<int, int> $ratings Each player's rating as of the latest night processed. */
         $ratings = $rated + $initial;
