@@ -48,7 +48,7 @@
             <a href="{{ route('players.bingos', [$player] + $query) }}" class="ml-3 text-sm">all bingos →</a>
         </x-stat-row>
         <x-stat-row label="Average Bingos / Game">{{ $summary->games_played ? number_format($bingos['count'] / $summary->games_played, 2) : '—' }}</x-stat-row>
-        <x-stat-row label="Phoney Frequency">{{ $bingos['count'] ? number_format(100 * $bingos['phoney'] / $bingos['count'], 1).'%' : '—' }}</x-stat-row>
+        <x-stat-row label="Phoney Frequency">{{ $bingos['phoniness'] !== null ? number_format($bingos['phoniness'], 1).'%' : '—' }}</x-stat-row>
         <x-stat-row label="Highest Scoring Bingo">{{ $bingos['best']?->wordAndScore() ?? '—' }}</x-stat-row>
         <x-stat-row label="Lowest Scoring Bingo">{{ $bingos['worst']?->wordAndScore() ?? '—' }}</x-stat-row>
         <x-stat-row label="Highest Scoring Phoney">{{ $bingos['best_phoney']?->wordAndScore() ?? '—' }}</x-stat-row>

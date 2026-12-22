@@ -5,6 +5,7 @@ namespace App\Queries;
 use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
+use App\Support\Phoniness;
 use App\Support\WinRecord;
 use Illuminate\Support\Collection;
 
@@ -58,7 +59,7 @@ class PlayerStatistics
                 'best_score'             => (int) $row->best_score,
                 'rating'                 => $ratings->get($row->id),
                 'bingos'                 => (int) ($bingo->played ?? 0),
-                'phoniness'              => $bingo ? $bingo->phonies / $bingo->played : null,
+                'phoniness'              => $bingo ? Phoniness::percentage((int) $bingo->phonies, (int) $bingo->played) : null,
             ];
         });
 

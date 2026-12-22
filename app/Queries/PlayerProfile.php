@@ -6,6 +6,7 @@ use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\Player;
 use App\Models\Rating;
+use App\Support\Phoniness;
 use App\Support\WinRecord;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -33,15 +34,19 @@ class PlayerProfile
     }
 
     /**
-     * @return array{count: int, phoney: int, best: Bingo|null, worst: Bingo|null, best_phoney: Bingo|null}
+     * @return array{count: int, phoney: int, phoniness: float|null, best: Bingo|null, worst: Bingo|null, best_phoney: Bingo|null}
      */
     public function bingos(): array
     {
         $scored = fn (): Builder => $this->bingoQuery()->where('score', '>', 0);
 
+        $count = $this->bingoQuery()->count();
+        $phoney = $this->bingoQuery()->where('is_valid', false)->count();
+
         return [
-            'count'       => $this->bingoQuery()->count(),
-            'phoney'      => $this->bingoQuery()->where('is_valid', false)->count(),
+            'count'       => $count,
+            'phoney'      => $phoney,
+            'phoniness'   => Phoniness::percentage($phoney, $count),
             'best'        => $scored()->orderByDesc('score')->first(),
             'worst'       => $scored()->orderBy('score')->first(),
             'best_phoney' => $scored()->where('is_valid', false)->orderByDesc('score')->first(),

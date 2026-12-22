@@ -4,6 +4,7 @@ namespace App\Queries;
 
 use App\Models\Bingo;
 use App\Support\BingoAnalysis;
+use App\Support\Phoniness;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -27,7 +28,7 @@ class BingoStatistics
             'average_score' => (float) $row->average_score,
             'valid'         => (int) $row->valid,
             'phonies'       => $total - (int) $row->valid,
-            'phoniness'     => $total === 0 ? 0.0 : 100 * (1 - $row->valid / $total),
+            'phoniness'     => Phoniness::percentage($total - (int) $row->valid, $total) ?? 0.0,
         ];
     }
 

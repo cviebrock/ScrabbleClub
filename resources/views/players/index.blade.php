@@ -90,7 +90,7 @@
                                     @endif
                                 </td>
                                 <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
-                                    {{ $player->phoniness !== null ? number_format(100 * $player->phoniness, 1).'%' : '—' }}
+                                    {{ $player->phoniness !== null ? number_format($player->phoniness, 1).'%' : '—' }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['phoniness'][$player->id] ?? null" />
                                     @endif
