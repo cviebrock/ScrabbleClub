@@ -82,6 +82,15 @@ class LegacyTransformerTest extends TestCase
         $this->assertSame('about', $transformer->page([...$row, 'url' => '/about/'])['uri']);
     }
 
+    public function test_the_find_out_more_link_is_dropped_from_the_home_page_body_only(): void
+    {
+        $transformer = new LegacyTransformer;
+        $row = ['id' => 1, 'title' => 'T', 'created_at' => '2020-01-01 00:00:00', 'updated_at' => '2020-01-01 00:00:00'];
+
+        $this->assertSame('We meet on Thursdays.', $transformer->page([...$row, 'url' => '/', 'body' => 'We meet on Thursdays. [Find out more …](/about)'])['body']);
+        $this->assertSame('See [Find out more …](/about)', $transformer->page([...$row, 'url' => 'other', 'body' => 'See [Find out more …](/about)'])['body']);
+    }
+
     public function test_rating_and_resource_columns_are_renamed(): void
     {
         $transformer = new LegacyTransformer;

@@ -27,7 +27,7 @@ class PageSeeder extends Seeder
             'home' => [
                 'title' => 'Winnipeg Scrabble® Club #498',
                 'body' => <<<'MD'
-The Winnipeg Scrabble® Club meets every Thursday evening 6:15 – 10:00 p.m. at the Canadian Mennonite University - South Campus, Room C09, 600 Shaftsbury Boulevard, Winnipeg, MB. [Find out more …](/about)
+The Winnipeg Scrabble® Club meets every Thursday evening 6:15 – 10:00 p.m. at the Canadian Mennonite University - South Campus, Room C09, 600 Shaftsbury Boulevard, Winnipeg, MB.
 MD,
             ],
             'about' => [

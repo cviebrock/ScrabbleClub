@@ -21,6 +21,7 @@ use App\Http\Controllers\PlayerVersusController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ResourceDownloadController;
 use App\Http\Controllers\WordListController;
+use App\Models\Page;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -89,6 +90,18 @@ Route::middleware('auth')->group(function () {
         Route::post('games/date/{date}/ratings', [Admin\GameRatingController::class, 'update'])->where('date', '\d{4}-\d{2}-\d{2}')->name('games.ratings.update');
         Route::post('games/{game}/match', [Admin\GameController::class, 'match'])->name('games.match');
         Route::resource('games', Admin\GameController::class)->except('show');
+
+        Route::get('housekeeping', [Admin\HousekeepingController::class, 'index'])->name('housekeeping');
+        Route::get('housekeeping/bingos/{year?}', [Admin\HousekeepingController::class, 'exportBingos'])->whereNumber('year')->name('housekeeping.bingos');
+
+        Route::get('pages/{page:uri}/edit', [Admin\PageController::class, 'edit'])->whereIn('page', Page::EDITABLE)->name('pages.edit');
+        Route::put('pages/{page:uri}', [Admin\PageController::class, 'update'])->whereIn('page', Page::EDITABLE)->name('pages.update');
+
+        Route::get('word-lists', [Admin\WordListController::class, 'index'])->name('word-lists.index');
+        Route::post('word-lists', [Admin\WordListController::class, 'store'])->name('word-lists.store');
+        Route::get('word-lists/review/{token}', [Admin\WordListController::class, 'review'])->name('word-lists.review');
+        Route::post('word-lists/review/{token}', [Admin\WordListController::class, 'confirm'])->name('word-lists.confirm');
+        Route::delete('word-lists/review/{token}', [Admin\WordListController::class, 'cancel'])->name('word-lists.cancel');
 
         Route::resource('bingos', Admin\BingoController::class)->only(['index', 'edit', 'update', 'destroy']);
     });

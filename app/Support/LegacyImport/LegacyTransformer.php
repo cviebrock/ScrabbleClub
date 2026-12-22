@@ -107,12 +107,18 @@ class LegacyTransformer
     public function page(array $row): array
     {
         $uri = trim((string) $row['url'], " /\t");
+        $body = (string) $row['body'];
+
+        if ($uri === '') {
+            // The site now adds the "Find out more" link to the about page itself.
+            $body = rtrim(preg_replace('/\s*\[Find out more[^\]]*\]\(\/?about\/?\)\s*$/u', '', $body) ?? $body);
+        }
 
         return [
             'id' => (int) $row['id'],
             'uri' => $uri === '' ? 'home' : $uri,
             'title' => (string) $row['title'],
-            'body' => (string) $row['body'],
+            'body' => $body,
             ...$this->timestamps($row),
         ];
     }

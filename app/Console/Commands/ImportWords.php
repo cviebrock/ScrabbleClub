@@ -2,12 +2,12 @@
 
 namespace App\Console\Commands;
 
+use App\Actions\ImportWordList;
 use App\Models\WordList;
-use Carbon\Carbon;
+use App\Support\WordListFile;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 
 #[Signature('app:import-words
     {list : The word list id, for example nwl2020}
@@ -17,8 +17,6 @@ use Illuminate\Support\Facades\DB;
 #[Description('Load a complete dictionary into a word list, and/or set when the list takes effect')]
 class ImportWords extends Command
 {
-    private const CHUNK = 2000;
-
     public function handle(): int
     {
         $file = $this->argument('file');
@@ -58,66 +56,15 @@ class ImportWords extends Command
 
     private function load(WordList $list, string $file): void
     {
-        $startedAt = Carbon::now()->startOfSecond();
-        $imported = 0;
-        $skipped = 0;
-        $batch = [];
+        $read = WordListFile::read($file);
 
-        $handle = fopen($file, 'r');
+        $result = app(ImportWordList::class)->handle($list, $read['words'], removeMissing: (bool) $this->option('replace'));
 
-        while (($line = fgets($handle)) !== false) {
-            $word = mb_strtolower(trim($line));
-
-            if ($word === '') {
-                continue;
-            }
-
-            if (! preg_match('/^[a-z]{1,16}$/', $word)) {
-                $skipped++;
-
-                continue;
-            }
-
-            $letters = str_split($word);
-            sort($letters);
-
-            $batch[$word] = [
-                'word_list_id' => $list->id,
-                'word' => $word,
-                'alphagram' => implode($letters),
-                'created_at' => $startedAt,
-                'updated_at' => $startedAt,
-            ];
-
-            if (count($batch) >= self::CHUNK) {
-                $imported += $this->flush($batch);
-            }
-        }
-
-        fclose($handle);
-        $imported += $this->flush($batch);
-
-        $this->info("Word list {$list->id}: {$imported} words loaded".($skipped > 0 ? ", {$skipped} lines skipped as not letters-only or too long" : '').'.');
+        $this->info("Word list {$list->id}: {$result['loaded']} words loaded".($read['invalidCount'] > 0 ? ", {$read['invalidCount']} lines skipped as not letters-only or too long" : '').'.');
 
         if ($this->option('replace')) {
-            $removed = DB::table('words')->where('word_list_id', $list->id)->where('updated_at', '<', $startedAt)->delete();
-            $this->info("{$removed} words that were not in the file were removed.");
+            $this->info("{$result['removed']} words that were not in the file were removed.");
         }
-    }
-
-    /**
-     * @param  array<string, array<string, mixed>>  $batch
-     */
-    private function flush(array &$batch): int
-    {
-        $count = count($batch);
-
-        if ($count > 0) {
-            DB::table('words')->upsert(array_values($batch), ['word_list_id', 'word'], ['alphagram', 'updated_at']);
-            $batch = [];
-        }
-
-        return $count;
     }
 
     private function isDate(string $value): bool

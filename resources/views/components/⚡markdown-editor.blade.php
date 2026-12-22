@@ -1,13 +1,15 @@
 <?php
 
 use App\Models\News;
+use App\Models\Page;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
  * A Markdown textarea that is submitted with the surrounding form and previews what it will
- * look like. Usage: `<livewire:markdown-editor name="body" label="Body" :body="$text" />`.
+ * look like. Usage: `<livewire:markdown-editor name="body" label="Body" :body="$text" />`
+ * (add `:is-page="true"` for site pages).
  */
 new class extends Component
 {
@@ -19,10 +21,13 @@ new class extends Component
 
     public string $error = '';
 
+    /** Pages (written by administrators) allow raw HTML; news does not. */
+    public bool $isPage = false;
+
     #[Computed]
     public function preview(): HtmlString
     {
-        return (new News(['body' => $this->body]))->body_html;
+        return $this->isPage ? (new Page(['body' => $this->body]))->body_html : (new News(['body' => $this->body]))->body_html;
     }
 };
 ?>

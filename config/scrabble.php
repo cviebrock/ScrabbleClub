@@ -17,11 +17,6 @@ return [
     'current_year' => (int) date('Y'),
 
     /*
-     * The current word list in use by the club.
-     */
-    'current_word_list' => env('SCRABBLE_CURRENT_WORD_LIST', 'wow24'),
-
-    /*
      * The initial rating assigned to new players.
      */
     'initial_rating' => env('SCRABBLE_INITIAL_RATING', 1000),

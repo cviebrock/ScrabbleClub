@@ -22,6 +22,9 @@ class Page extends Model
     /** @use HasFactory<PageFactory> */
     use HasFactory;
 
+    /** The pages administrators can edit, in the order they are listed. */
+    public const EDITABLE = ['home', 'about', 'privacy'];
+
     private const HOME_CACHE_KEY = 'page.home';
 
     protected static function booted(): void
@@ -42,6 +45,14 @@ class Page extends Model
         );
 
         return $attributes === null ? null : (new self)->newFromBuilder($attributes);
+    }
+
+    /**
+     * The body with some Markdown of the site's own added to the end of its last paragraph.
+     */
+    public function bodyHtmlWith(string $markdown): HtmlString
+    {
+        return new HtmlString(Str::markdown(rtrim($this->body).' '.$markdown, ['html_input' => 'allow']));
     }
 
     /**
