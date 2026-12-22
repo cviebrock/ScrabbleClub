@@ -16,8 +16,8 @@
             </p>
 
             <div class="flex items-center gap-4">
-                <x-form.button>Save bingo</x-form.button>
-                <a href="{{ route('admin.bingos.index') }}">Cancel</a>
+                <x-form.button>Save Bingo</x-form.button>
+                <a href="{{ route('admin.bingos.index') }}">Back to Bingo Search</a>
             </div>
         </form>
     </div>

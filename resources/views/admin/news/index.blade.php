@@ -1,7 +1,7 @@
 <x-layouts.app title="News">
     <x-page-header title="News">
         <x-slot:actions>
-            <x-form.button type="button" onclick="window.location='{{ route('admin.news.create') }}'">Add news item</x-form.button>
+            <x-form.button type="button" onclick="window.location='{{ route('admin.news.create') }}'">Add News Item</x-form.button>
         </x-slot:actions>
     </x-page-header>
 

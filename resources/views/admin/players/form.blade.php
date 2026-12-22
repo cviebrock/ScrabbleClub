@@ -13,7 +13,7 @@
             <x-form.input name="email" label="Email address" type="email" :value="$player->email" hint="Optional. Not shown publicly." />
 
             <div class="flex items-center gap-4">
-                <x-form.button>{{ $player->exists ? 'Save player' : 'Add player' }}</x-form.button>
+                <x-form.button>{{ $player->exists ? 'Save Player' : 'Add Player' }}</x-form.button>
                 <a href="{{ route('admin.players.index') }}">Cancel</a>
             </div>
         </form>

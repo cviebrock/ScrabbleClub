@@ -19,7 +19,7 @@
         <x-form.checkbox name="is_active" label="Published" :checked="$news->is_active" />
 
         <div class="flex items-center gap-4">
-            <x-form.button>{{ $news->exists ? 'Save news item' : 'Add news item' }}</x-form.button>
+            <x-form.button>{{ $news->exists ? 'Save News Item' : 'Add News Item' }}</x-form.button>
             <a href="{{ route('admin.news.index') }}">Cancel</a>
         </div>
     </form>

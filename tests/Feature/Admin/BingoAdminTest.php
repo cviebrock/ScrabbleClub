@@ -53,7 +53,8 @@ class BingoAdminTest extends TestCase
 
         $this->put(route('admin.bingos.update', $bingo), [
             'date' => '2024-05-02', 'player_id' => $player->id, 'word' => 'STONED', 'score' => '72',
-        ])->assertRedirect(route('admin.bingos.edit', $bingo))->assertSessionHas('success');
+        ])->assertRedirect(route('admin.bingos.edit', $bingo))
+            ->assertSessionHas('success', sprintf('Bingo “STONED” updated. It is a valid bingo according to the %s wordlist.', mb_strtoupper($list->id)));
 
         $bingo->refresh();
         $this->assertSame('STONED', $bingo->word);
@@ -63,10 +64,37 @@ class BingoAdminTest extends TestCase
 
         $this->put(route('admin.bingos.update', $bingo), [
             'date' => '2024-05-02', 'player_id' => $player->id, 'word' => 'stonde', 'score' => '',
-        ]);
+        ])->assertSessionHas('success', fn (string $message) => str_contains($message, 'not a valid bingo according to the '.mb_strtoupper($list->id).' wordlist'));
 
         $this->assertFalse($bingo->fresh()->is_valid);
         $this->assertNull($bingo->fresh()->score);
+    }
+
+    public function test_a_bingo_before_the_earliest_word_list_is_checked_against_that_list(): void
+    {
+        $list = WordList::factory()->effective('2019-03-01')->create(['id' => 'nwl2018']);
+        Word::factory()->for($list, 'wordList')->spelling('stoned')->create();
+        $bingo = Bingo::factory()->create(['date' => '2015-01-01']);
+
+        $this->put(route('admin.bingos.update', $bingo), [
+            'date' => '2015-01-01', 'player_id' => $bingo->player_id, 'word' => 'stoned', 'score' => '70',
+        ])->assertSessionHas('success', fn (string $message) => str_contains($message, 'according to the NWL2018 wordlist'));
+
+        $this->assertTrue($bingo->fresh()->is_valid);
+    }
+
+    public function test_search_results_are_newest_first(): void
+    {
+        Bingo::factory()->create(['word' => 'stoners', 'date' => '2020-01-01']);
+        Bingo::factory()->create(['word' => 'stoners', 'date' => '2024-01-01']);
+        Bingo::factory()->create(['word' => 'stoners', 'date' => '2022-01-01']);
+
+        $search = Livewire::test('bingo-search')->set('search', 'stoners');
+
+        $this->assertSame(
+            ['2024-01-01', '2022-01-01', '2020-01-01'],
+            $search->instance()->results->map(fn (Bingo $bingo) => $bingo->date->toDateString())->all(),
+        );
     }
 
     public function test_without_a_word_list_validity_is_left_alone(): void

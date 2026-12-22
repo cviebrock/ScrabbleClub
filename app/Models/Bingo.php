@@ -53,12 +53,12 @@ class Bingo extends Model
     }
 
     /**
-     * Whether the word is in the word list that was in effect on the bingo's date.
+     * Whether the word is in the word list that was in effect on the bingo's date (or the given list).
      */
-    public function determineValidity(): bool
+    public function determineValidity(?WordList $list = null): bool
     {
         return Word::query()
-            ->inList(WordList::effectiveOn($this->date))
+            ->inList($list ?? WordList::effectiveOn($this->date))
             ->where('word', mb_strtolower($this->word))
             ->exists();
     }

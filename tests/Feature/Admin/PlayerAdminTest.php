@@ -28,7 +28,9 @@ class PlayerAdminTest extends TestCase
 
         $this->get(route('admin.players.index'))
             ->assertOk()
-            ->assertSeeInOrder(['Anderson', 'Zimmer']);
+            ->assertSeeInOrder(['Anderson', 'Zimmer'])
+            ->assertSee('sortableTable({ column: 0, descending: false })', false)
+            ->assertSee('aria-sort="ascending"', false);
     }
 
     public function test_a_player_can_be_added(): void

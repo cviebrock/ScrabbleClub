@@ -31,6 +31,7 @@ new class extends Component
             ->where('word', 'like', '%'.addcslashes($term, '%_\\').'%')
             ->orderByDesc('date')
             ->orderBy('word')
+            ->orderByDesc('id')
             ->limit(25)
             ->get();
     }

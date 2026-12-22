@@ -10,7 +10,7 @@
             <x-form.input name="password" label="New password" type="password" autocomplete="new-password" hint="At least 10 characters." required />
             <x-form.input name="password_confirmation" label="Confirm new password" type="password" autocomplete="new-password" required />
 
-            <x-form.button>Reset password</x-form.button>
+            <x-form.button>Reset Password</x-form.button>
         </form>
     </div>
 </x-layouts.app>

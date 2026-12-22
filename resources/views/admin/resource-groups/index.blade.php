@@ -1,7 +1,7 @@
 <x-layouts.app title="Resources">
     <x-page-header title="Resources and links">
         <x-slot:actions>
-            <x-form.button type="button" onclick="window.location='{{ route('admin.resource-groups.create') }}'">Add group</x-form.button>
+            <x-form.button type="button" onclick="window.location='{{ route('admin.resource-groups.create') }}'">Add Group</x-form.button>
         </x-slot:actions>
     </x-page-header>
 

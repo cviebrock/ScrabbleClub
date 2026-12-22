@@ -10,7 +10,7 @@
             <x-form.checkbox name="remember" label="Keep me logged in" />
 
             <div class="flex items-center justify-between">
-                <x-form.button>Log in</x-form.button>
+                <x-form.button>Log In</x-form.button>
                 <a href="{{ route('password.request') }}" class="text-sm">Forgot your password?</a>
             </div>
         </form>

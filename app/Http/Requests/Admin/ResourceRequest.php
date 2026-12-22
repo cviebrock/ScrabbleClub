@@ -50,7 +50,7 @@ class ResourceRequest extends FormRequest
                 Rule::requiredIf(! $keepsFile && ! $this->hasFile('file')),
             ],
             'file' => [
-                'nullable', 'file', 'max:51200',
+                'nullable', 'file', 'max:2048',
                 function (string $attribute, mixed $value, \Closure $fail): void {
                     if ($value instanceof UploadedFile && mb_strlen($value->getClientOriginalName()) > 150) {
                         $fail('The file name must be 150 characters or fewer.');

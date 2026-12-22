@@ -1,22 +1,22 @@
 <x-layouts.app title="Players">
     <x-page-header title="Players">
         <x-slot:actions>
-            <x-form.button type="button" onclick="window.location='{{ route('admin.players.create') }}'">Add player</x-form.button>
+            <x-form.button type="button" onclick="window.location='{{ route('admin.players.create') }}'">Add Player</x-form.button>
         </x-slot:actions>
     </x-page-header>
 
-    <table class="w-full border border-gray-300 text-sm">
+    <table x-data="sortableTable({ column: 0, descending: false })" class="w-full border border-gray-300 text-sm">
         <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
             <tr>
-                <th class="border-b border-gray-300 px-3 py-2">Last name</th>
-                <th class="border-b border-gray-300 px-3 py-2">First name</th>
-                <th class="border-b border-gray-300 px-3 py-2">Email</th>
+                <x-sortable-th sorted="ascending">Last Name</x-sortable-th>
+                <x-sortable-th>First Name</x-sortable-th>
+                <x-sortable-th>Email</x-sortable-th>
                 <th class="border-b border-gray-300 px-3 py-2 text-right">Games</th>
                 <th class="border-b border-gray-300 px-3 py-2 text-right">Bingos</th>
                 <th class="border-b border-gray-300 px-3 py-2"><span class="sr-only">Actions</span></th>
             </tr>
         </thead>
-        <tbody>
+        <tbody data-sortable>
             @foreach ($players as $player)
                 <tr class="odd:bg-white even:bg-gray-50">
                     <td class="px-3 py-1">{{ $player->lastname }}</td>

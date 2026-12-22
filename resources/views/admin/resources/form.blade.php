@@ -30,17 +30,17 @@
                 <div class="space-y-1">
                     <label for="file" class="block text-sm font-medium text-gray-700">Or upload a file</label>
                     <input type="file" name="file" id="file" class="block w-full text-sm">
-                    <p class="text-xs text-gray-500">Up to 50 MB.</p>
+                    <p class="text-xs text-gray-500">Up to 2 MB.</p>
                     @error('file')
                         <p class="text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
             </fieldset>
 
-            <x-form.checkbox name="is_active" label="Shown on the resources page" :checked="$resource->is_active" />
+            <x-form.checkbox name="is_active" label="Active" :checked="$resource->is_active" />
 
             <div class="flex items-center gap-4">
-                <x-form.button>{{ $resource->exists ? 'Save resource' : 'Add resource' }}</x-form.button>
+                <x-form.button>{{ $resource->exists ? 'Save Resource' : 'Add Resource' }}</x-form.button>
                 <a href="{{ route('admin.resource-groups.index') }}">Cancel</a>
             </div>
         </form>

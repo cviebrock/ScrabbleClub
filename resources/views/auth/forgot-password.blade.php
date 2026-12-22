@@ -10,7 +10,7 @@
             <x-form.input name="email" label="Email address" type="email" autocomplete="username" required autofocus />
 
             <div class="flex items-center justify-between">
-                <x-form.button>Email reset link</x-form.button>
+                <x-form.button>Email Reset Link</x-form.button>
                 <a href="{{ route('login') }}" class="text-sm">Back to log in</a>
             </div>
         </form>

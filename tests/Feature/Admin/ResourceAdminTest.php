@@ -108,6 +108,19 @@ class ResourceAdminTest extends TestCase
         $this->get(route('resources.download', $resource))->assertOk()->assertDownload('rules.pdf');
     }
 
+    public function test_uploads_are_limited_to_two_megabytes(): void
+    {
+        $group = ResourceGroup::factory()->create();
+
+        $this->post(route('admin.resource-groups.resources.store', $group), [
+            'title' => 'Big', 'file' => UploadedFile::fake()->create('big.pdf', 2049),
+        ])->assertSessionHasErrors('file');
+
+        $this->post(route('admin.resource-groups.resources.store', $group), [
+            'title' => 'Fits', 'file' => UploadedFile::fake()->create('fits.pdf', 2048),
+        ])->assertSessionHasNoErrors();
+    }
+
     public function test_a_resource_needs_a_link_or_a_file_but_not_both(): void
     {
         $group = ResourceGroup::factory()->create();

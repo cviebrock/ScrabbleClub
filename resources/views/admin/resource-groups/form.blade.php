@@ -12,7 +12,7 @@
             <x-form.checkbox name="is_private" label="Private (hidden from the public resources page)" :checked="$group->is_private" />
 
             <div class="flex items-center gap-4">
-                <x-form.button>{{ $group->exists ? 'Save group' : 'Add group' }}</x-form.button>
+                <x-form.button>{{ $group->exists ? 'Save Group' : 'Add Group' }}</x-form.button>
                 <a href="{{ route('admin.resource-groups.index') }}">Cancel</a>
             </div>
         </form>

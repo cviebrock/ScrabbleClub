@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\BingoRequest;
 use App\Models\Bingo;
 use App\Models\Player;
+use App\Models\WordList;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use RuntimeException;
@@ -39,8 +40,12 @@ class BingoController extends Controller
         $message = "Bingo “{$bingo->word}” updated.";
 
         try {
-            $bingo->is_valid = $bingo->determineValidity();
-            $message .= $bingo->is_valid ? ' It is a valid word.' : ' It is not in the word list, so it counts as a phoney.';
+            $list = WordList::effectiveOn($bingo->date);
+            $name = mb_strtoupper($list->id);
+            $bingo->is_valid = $bingo->determineValidity($list);
+            $message .= $bingo->is_valid
+                ? " It is a valid bingo according to the {$name} wordlist."
+                : " It is not a valid bingo according to the {$name} wordlist, so it counts as a phoney.";
         } catch (RuntimeException) {
             $message .= ' No word list is available, so its validity was left as it was.';
         }

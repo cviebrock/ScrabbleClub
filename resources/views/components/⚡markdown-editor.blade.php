@@ -45,9 +45,9 @@ new class extends Component
         <p class="text-sm text-red-600">{{ $error }}</p>
     @endif
 
-    <div class="mt-4 rounded border border-gray-200 bg-gray-50 p-4">
-        <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Preview</h2>
+    <h2 class="block pt-3 text-sm font-medium text-gray-700">Preview</h2>
 
+    <div class="rounded border border-gray-200 bg-gray-50 p-4">
         @if (trim($body) === '')
             <p class="text-sm text-gray-400">Nothing to preview yet.</p>
         @else
