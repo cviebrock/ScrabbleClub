@@ -62,7 +62,7 @@ class GameController extends Controller
 
         $matched = (new GameNightSummary($night->toDateString()))->games();
 
-        $unmatched = $games()->whereNull('matching_game_id')->orderBy('id')->get();
+        $unmatched = $games()->incomplete()->orderBy('id')->get();
 
         abort_if($matched->isEmpty() && $unmatched->isEmpty(), 404);
 
@@ -119,7 +119,7 @@ class GameController extends Controller
     public function update(GameRequest $request, Game $game, MatchGame $matchGame): RedirectResponse
     {
         $data = $request->validated();
-        $wasMatched = $game->matching_game_id !== null;
+        $wasMatched = $game->isComplete();
 
         DB::transaction(function () use ($data, $game, $wasMatched, $matchGame): void {
             $game->update($data);
@@ -141,7 +141,7 @@ class GameController extends Controller
 
         $message = $wasMatched
             ? 'Game updated for both players.'
-            : ($game->matching_game_id === null ? 'Game updated. It is still waiting for a match.' : 'Game updated and matched with the other player’s entry.');
+            : ($game->isComplete() ? 'Game updated and matched with the other player’s entry.' : 'Game updated. It is still waiting for a match.');
 
         return redirect()->route('admin.games.night', $game->date->toDateString())
             ->with('success', $message . ' Ratings from this night on may need recalculating.');
@@ -152,7 +152,7 @@ class GameController extends Controller
      */
     public function match(Game $game, MatchGame $matchGame): RedirectResponse
     {
-        abort_if($game->matching_game_id !== null, 422, 'This game is already matched.');
+        abort_if($game->isComplete(), 422, 'This game is already matched.');
 
         $matchGame->createMirror($game);
 
@@ -166,7 +166,7 @@ class GameController extends Controller
     public function destroy(Game $game): RedirectResponse
     {
         $date = $game->date;
-        $wasMatched = $game->matching_game_id !== null;
+        $wasMatched = $game->isComplete();
 
         $game->deleteWithMatch();
 

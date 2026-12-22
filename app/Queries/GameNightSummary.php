@@ -8,7 +8,6 @@ use App\Models\GameResult;
 use App\Models\Rating;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * What happened on one club night. Used by the home page sidebar and the Game Night Summary page.
@@ -35,7 +34,7 @@ class GameNightSummary
      */
     public static function dates(): array
     {
-        return DB::table('games')->whereNotNull('matching_game_id')->distinct()->orderByDesc('date')->pluck('date')
+        return Game::query()->complete()->toBase()->distinct()->orderByDesc('date')->pluck('date')
             ->map(fn ($date): string => substr((string) $date, 0, 10))
             ->all();
     }

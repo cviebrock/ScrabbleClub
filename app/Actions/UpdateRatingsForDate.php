@@ -67,9 +67,8 @@ class UpdateRatingsForDate
         $ratings = $rated + $initial;
 
         /** @var array<int, int> $completeGames Complete games each player has played before the night. */
-        $completeGames = Game::query()->toBase()
+        $completeGames = Game::query()->complete()->toBase()
             ->where('date', '<', $start)
-            ->whereNotNull('matching_game_id')
             ->groupBy('player_id')
             ->selectRaw('player_id, count(*) as games')
             ->pluck('games', 'player_id')
@@ -78,9 +77,8 @@ class UpdateRatingsForDate
 
         $nights = [];
 
-        $games = Game::query()->toBase()
+        $games = Game::query()->complete()->toBase()
             ->where('date', '>=', $start)
-            ->whereNotNull('matching_game_id')
             ->orderBy('date')
             ->orderBy('id')
             ->get(['date', 'player_id', 'opponent_id', 'spread', 'matching_game_id'])

@@ -19,7 +19,7 @@ class MatchGame
      */
     public function handle(Game $game): bool
     {
-        if ($game->matching_game_id !== null) {
+        if ($game->isComplete()) {
             return true;
         }
 
@@ -30,7 +30,7 @@ class MatchGame
             ->where('opponent_id', $game->player_id)
             ->where('player_score', $game->opponent_score)
             ->where('opponent_score', $game->player_score)
-            ->whereNull('matching_game_id')
+            ->incomplete()
             ->orderBy('id')
             ->first();
 

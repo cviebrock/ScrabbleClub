@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-md">
         <x-page-header title="Edit Game" />
 
-        @if ($game->matching_game_id !== null)
+        @if ($game->isComplete())
             <p class="mb-4 rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
                 This game is matched, so the same change is made to the other player's entry.
             </p>

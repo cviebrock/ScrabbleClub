@@ -119,4 +119,23 @@ class Game extends Model
     {
         $query->whereNotNull('matching_game_id');
     }
+
+    /**
+     * Games still waiting for the other player's row to be entered.
+     *
+     * @param  Builder<Game>  $query
+     */
+    #[Scope]
+    protected function incomplete(Builder $query): void
+    {
+        $query->whereNull('matching_game_id');
+    }
+
+    /**
+     * Whether both players' rows of the game have been entered. The instance form of the `complete()` scope.
+     */
+    public function isComplete(): bool
+    {
+        return $this->matching_game_id !== null;
+    }
 }
