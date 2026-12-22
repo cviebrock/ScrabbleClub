@@ -6,11 +6,13 @@ use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
 use App\Models\Rating;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
  * What happened on one club night. Used by the home page sidebar and the Game Night Summary page.
+ * Only complete games count: a game with no matching row is still being entered, so nothing here refers to it.
  */
 class GameNightSummary
 {
@@ -21,7 +23,7 @@ class GameNightSummary
      */
     public static function latestDate(): ?string
     {
-        $date = Game::query()->max('date');
+        $date = Game::query()->complete()->max('date');
 
         return $date === null ? null : substr((string) $date, 0, 10);
     }
@@ -33,7 +35,7 @@ class GameNightSummary
      */
     public static function dates(): array
     {
-        return DB::table('games')->distinct()->orderByDesc('date')->pluck('date')
+        return DB::table('games')->whereNotNull('matching_game_id')->distinct()->orderByDesc('date')->pluck('date')
             ->map(fn ($date): string => substr((string) $date, 0, 10))
             ->all();
     }
@@ -43,7 +45,7 @@ class GameNightSummary
      */
     public function overall(): array
     {
-        $players = DB::table('games')->where('date', $this->date)->distinct()->count('player_id');
+        $players = $this->completeGames()->distinct()->count('player_id');
         $row = GameResult::query()->where('date', $this->date)
             ->toBase()
             ->selectRaw('count(*) as total_games, avg(winner_score + loser_score) / 2 as average_score')
@@ -71,7 +73,7 @@ class GameNightSummary
      */
     public function highScores(int $limit = 5): Collection
     {
-        return Game::query()->with(['player', 'opponent'])->where('date', $this->date)->orderByDesc('player_score')->orderBy('id')->limit($limit)->get();
+        return $this->completeGames()->with(['player', 'opponent'])->orderByDesc('player_score')->orderBy('id')->limit($limit)->get();
     }
 
     /**
@@ -106,5 +108,13 @@ class GameNightSummary
             ->orderByDesc('spread')
             ->orderBy('id')
             ->get();
+    }
+
+    /**
+     * @return Builder<Game>
+     */
+    private function completeGames(): Builder
+    {
+        return Game::query()->complete()->where('date', $this->date);
     }
 }

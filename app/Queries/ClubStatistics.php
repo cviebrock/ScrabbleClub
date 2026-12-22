@@ -39,14 +39,14 @@ class ClubStatistics
     }
 
     /**
-     * How many different players played on each date.
+     * How many different players played on each date, in complete games.
      *
      * @return \Illuminate\Support\Collection<int, \stdClass>
      */
     public function attendance(): \Illuminate\Support\Collection
     {
         /** @var \Illuminate\Support\Collection<int, \stdClass> $attendance */
-        $attendance = $this->games()->toBase()
+        $attendance = $this->games()->complete()->toBase()
             ->groupBy('date')
             ->orderBy('date')
             ->selectRaw('date, count(distinct player_id) as players')

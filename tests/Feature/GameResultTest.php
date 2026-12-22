@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Game;
 use App\Models\GameResult;
 use App\Models\Player;
+use App\Queries\ClubStatistics;
 use App\Queries\GameNightSummary;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -73,5 +74,40 @@ class GameResultTest extends TestCase
         $this->assertSame(3, $summary->overall()['total_games']);
         $this->assertSame(350.0, $summary->overall()['average_score']);
         $this->assertCount(3, $summary->games());
+    }
+
+    public function test_a_night_summary_ignores_games_still_being_entered(): void
+    {
+        $ann = Player::factory()->create();
+        $bob = Player::factory()->create();
+        $carol = Player::factory()->create();
+
+        Game::factory()->matched()->create(['date' => '2024-05-02', 'player_id' => $ann->id, 'opponent_id' => $bob->id, 'player_score' => 400, 'opponent_score' => 300]);
+        Game::factory()->create(['date' => '2024-05-02', 'player_id' => $carol->id, 'opponent_id' => $ann->id, 'player_score' => 500, 'opponent_score' => 250]);
+        Game::factory()->create(['date' => '2024-05-09', 'player_id' => $carol->id, 'opponent_id' => $ann->id, 'player_score' => 500, 'opponent_score' => 250]);
+
+        $summary = new GameNightSummary('2024-05-02');
+
+        $this->assertSame(2, $summary->overall()['total_players']);
+        $this->assertSame(1, $summary->overall()['total_games']);
+        $this->assertSame([400, 300], $summary->highScores()->pluck('player_score')->all());
+        $this->assertSame('2024-05-02', GameNightSummary::latestDate());
+        $this->assertSame(['2024-05-02'], GameNightSummary::dates());
+    }
+
+    public function test_club_attendance_counts_only_players_in_complete_games(): void
+    {
+        $ann = Player::factory()->create();
+        $bob = Player::factory()->create();
+        $carol = Player::factory()->create();
+
+        Game::factory()->matched()->create(['date' => '2024-05-02', 'player_id' => $ann->id, 'opponent_id' => $bob->id]);
+        Game::factory()->create(['date' => '2024-05-02', 'player_id' => $carol->id, 'opponent_id' => $ann->id]);
+        Game::factory()->create(['date' => '2024-05-09', 'player_id' => $carol->id, 'opponent_id' => $ann->id]);
+
+        $club = new ClubStatistics;
+
+        $this->assertSame([['2024-05-02', 2]], $club->attendance()->map(fn (object $row): array => [$row->date, $row->players])->all());
+        $this->assertEquals(2, $club->overall()['players_per_date']);
     }
 }
