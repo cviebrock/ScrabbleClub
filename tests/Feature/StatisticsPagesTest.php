@@ -134,11 +134,11 @@ class StatisticsPagesTest extends TestCase
         $this->assertStringNotContainsString('x-data="sortableTable"', $page->getContent());
     }
 
-    public function test_phoney_bingos_get_a_red_row_and_grey_marks(): void
+    public function test_phoney_bingos_get_a_red_row_and_a_mark(): void
     {
         $page = $this->get(route('bingos.index'))->assertOk();
 
-        $page->assertSee('<tr class="bg-red-100">', false)->assertSee('text-gray-400', false);
+        $page->assertSee('<tr class="bg-red-100">', false)->assertSee('text-sky-200', false);
         $this->assertStringNotContainsString('sortableTable', $page->getContent());
     }
 

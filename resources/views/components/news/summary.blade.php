@@ -9,7 +9,7 @@
     </{{ $heading }}>
 
     <p class="text-sm text-gray-500">
-        {{ \App\Support\DisplayDate::format($news->date) }}
+        <span class="uppercase">{{ \App\Support\DisplayDate::format($news->date) }}</span>
         @unless ($news->is_active)
             |
             <span class="font-semibold text-red-600">Inactive</span>

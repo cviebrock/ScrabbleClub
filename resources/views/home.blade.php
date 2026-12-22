@@ -10,7 +10,7 @@
             @endif
 
             @if ($news->isNotEmpty())
-                <h2 class="mt-10 mb-4 border-b border-gray-300 pb-1 text-2xl font-semibold">Latest News</h2>
+                <h2 class="mt-10 mb-4 border-b border-gray-300 pb-1 text-2xl font-bold">Latest News</h2>
 
                 <div class="space-y-8">
                     @foreach ($news as $item)
@@ -24,9 +24,9 @@
 
         @if ($night)
             <aside class="space-y-5 self-start rounded-lg border border-sky-200 bg-sky-50 px-3 py-4 text-sm">
-                <h2 class="text-xl font-semibold">
+                <h2 class="text-xl font-bold">
                     Last Week’s Statistics
-                    <span class="block text-sm font-normal text-gray-500">{{ \App\Support\DisplayDate::format($night->date) }}</span>
+                    <span class="block text-xs font-normal text-gray-500 uppercase">{{ \App\Support\DisplayDate::format($night->date) }}</span>
                 </h2>
 
                 <x-stat-table class="max-w-none">
@@ -37,13 +37,13 @@
 
                 @if ($nightBingos->isNotEmpty())
                     <div>
-                        <h3 class="mb-1 font-semibold">Bingos</h3>
+                        <h3 class="mb-1 text-sm font-semibold text-gray-500 uppercase">Bingos</h3>
                         <table class="w-full">
                             <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBingos as $bingo)
                                     <tr @class(['bg-red-100' => ! $bingo->is_valid])>
                                         <td class="py-1 pr-2 whitespace-nowrap">{{ $bingo->player->full_name }}</td>
-                                        <td class="py-1 pr-2 font-mono">
+                                        <td class="py-1 pr-2">
                                             <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
                                         </td>
                                         <td class="py-1 text-right tabular-nums">{{ $bingo->score }}</td>
@@ -55,7 +55,7 @@
                 @endif
 
                 <div>
-                    <h3 class="mb-1 font-semibold">High Scores</h3>
+                    <h3 class="mb-1 text-sm font-semibold text-gray-500 uppercase">High Scores</h3>
                     <table class="w-full">
                         <tbody class="divide-y divide-sky-200">
                             @foreach ($nightHighScores as $game)
@@ -70,7 +70,7 @@
 
                 @if ($nightBestPerformances->isNotEmpty())
                     <div>
-                        <h3 class="mb-1 font-semibold">Best Performances</h3>
+                        <h3 class="mb-1 text-sm font-semibold text-gray-500 uppercase">Best Performances</h3>
                         <table class="w-full">
                             <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBestPerformances as $rating)
