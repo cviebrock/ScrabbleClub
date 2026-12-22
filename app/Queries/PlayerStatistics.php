@@ -5,6 +5,7 @@ namespace App\Queries;
 use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
+use App\Models\Player;
 use App\Support\Phoniness;
 use App\Support\WinRecord;
 use Illuminate\Support\Collection;
@@ -19,15 +20,18 @@ class PlayerStatistics
      */
     public function forYear(int $year): Collection
     {
-        $players = Game::query()
+        $records = Game::query()
             ->inYear($year)
             ->withRecordTotals()
             ->toBase()
-            ->join('players', 'players.id', '=', 'games.player_id')
-            ->groupBy('players.id', 'players.firstname', 'players.lastname')
-            ->orderByDesc('games_played')
+            ->groupBy('player_id')
+            ->selectRaw('player_id, max(player_score) as best_score');
+
+        $players = Player::query()
+            ->joinSub($records, 'records', 'records.player_id', '=', 'players.id')
+            ->select(['players.id', 'players.firstname', 'players.lastname', 'records.*'])
+            ->orderByDesc('records.games_played')
             ->orderBy('players.lastname')
-            ->selectRaw('players.id, players.firstname, players.lastname, max(player_score) as best_score')
             ->get();
 
         $bingos = Bingo::query()
@@ -46,7 +50,7 @@ class PlayerStatistics
 
             return (object) [
                 'id'                     => (int) $row->id,
-                'full_name'              => trim("{$row->firstname} {$row->lastname}"),
+                'full_name'              => $row->full_name,
                 'games_played'           => (int) $row->games_played,
                 'wins'                   => (int) $row->wins,
                 'ties'                   => (int) $row->ties,
