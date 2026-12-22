@@ -65,7 +65,7 @@ new class extends Component
         @if (trim($body) === '')
             <p class="text-sm text-gray-400">Nothing to preview yet.</p>
         @else
-            <div @class(['markdown', 'sidebar max-w-[23rem]' => $narrow])>{{ $this->preview }}</div>
+            <div @class(['markdown', 'sidebar max-w-[24.5rem]' => $narrow])>{{ $this->preview }}</div>
         @endif
     </div>
 </div>

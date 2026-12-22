@@ -58,7 +58,7 @@
 
     <footer class="border-t border-t-gray-500 bg-gray-200 text-gray-500">
         <div class="flex w-full flex-col gap-4 px-4 py-4 text-gray-600 sm:px-6 md:flex-row-reverse md:gap-8">
-            <div class="shrink-0 text-sm">
+            <div class="shrink-0 text-xs">
                 <p class="md:text-right">
                     <a href="https://github.com/cviebrock/scrabbleclub" target="_blank"
                         >Scrabble Club Portal Software</a>
@@ -69,7 +69,7 @@
                 </p>
             </div>
 
-            <div class="text-2xs flex-1 text-balance">
+            <div class="flex-1 text-xs text-balance">
                 <p>
                     SCRABBLE® is a registered trademark of HASBRO, Inc., manufacturer of the SCRABBLE® Brand Crossword
                     Game.

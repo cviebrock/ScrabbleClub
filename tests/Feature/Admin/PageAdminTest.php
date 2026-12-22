@@ -129,8 +129,8 @@ class PageAdminTest extends TestCase
         Livewire::test('markdown-editor', ['isPage' => true, 'narrow' => true])
             ->set('body', '<iframe src="https://maps.google.com/?output=embed"></iframe>')
             ->assertSeeHtml('<iframe src="https://maps.google.com/?output=embed"></iframe>')
-            ->assertSeeHtml('max-w-[23rem]');
+            ->assertSeeHtml('max-w-[24.5rem]');
 
-        Livewire::test('markdown-editor', ['isPage' => true])->set('body', 'Text')->assertDontSeeHtml('max-w-[23rem]');
+        Livewire::test('markdown-editor', ['isPage' => true])->set('body', 'Text')->assertDontSeeHtml('max-w-[24.5rem]');
     }
 }
