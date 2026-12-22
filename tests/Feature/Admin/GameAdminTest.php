@@ -212,11 +212,29 @@ class GameAdminTest extends TestCase
         $this->assertSame(0, Game::count());
     }
 
-    public function test_a_bingo_cannot_score_less_than_55_or_more_than_1000(): void
+    public function test_a_game_score_can_be_at_most_the_maximum_game_score(): void
+    {
+        $over = ['opponent_id' => $this->bob->id, 'player_score' => Game::MAXIMUM_SCORE + 1, 'opponent_score' => 300];
+
+        $this->post(route('admin.games.store'), $this->entry(['games' => [$over]]))->assertSessionHasErrors('games.0.player_score');
+        $this->assertSame(0, Game::count());
+
+        $top = ['opponent_id' => $this->bob->id, 'player_score' => Game::MAXIMUM_SCORE, 'opponent_score' => 300];
+
+        $this->post(route('admin.games.store'), $this->entry(['games' => [$top]]))->assertSessionHasNoErrors();
+        $this->assertSame(Game::MAXIMUM_SCORE, Game::query()->where('player_id', $this->alice->id)->firstOrFail()->player_score);
+    }
+
+    public function test_the_game_forms_offer_the_maximum_game_score(): void
+    {
+        $this->get(route('admin.games.create'))->assertSee('max="' . Game::MAXIMUM_SCORE . '"', false);
+    }
+
+    public function test_a_bingo_cannot_score_less_than_the_minimum_or_more_than_the_maximum(): void
     {
         $this->wordList();
 
-        foreach (['stoned 52', 'stoned 0', 'stoned 1001'] as $bingos) {
+        foreach (['stoned 52', 'stoned 0', 'stoned ' . (Bingo::MAXIMUM_SCORE + 1)] as $bingos) {
             $this->post(route('admin.games.store'), $this->entry(['bingos' => $bingos]))->assertSessionHasErrors('bingos');
         }
 

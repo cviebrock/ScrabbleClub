@@ -42,7 +42,7 @@
                                         type="number"
                                         name="games[{{ $i }}][player_score]"
                                         min="0"
-                                        max="1000"
+                                        max="{{ \App\Models\Game::MAXIMUM_SCORE }}"
                                         value="{{ old("games.$i.player_score") }}"
                                         aria-label="Score, game {{ $i + 1 }}"
                                         @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.player_score"), 'border-red-500' => $errors->has("games.$i.player_score")])
@@ -64,7 +64,7 @@
                                         type="number"
                                         name="games[{{ $i }}][opponent_score]"
                                         min="0"
-                                        max="1000"
+                                        max="{{ \App\Models\Game::MAXIMUM_SCORE }}"
                                         value="{{ old("games.$i.opponent_score") }}"
                                         aria-label="Opponent's score, game {{ $i + 1 }}"
                                         @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.opponent_score"), 'border-red-500' => $errors->has("games.$i.opponent_score")])

@@ -19,7 +19,7 @@
                 label="Player Score"
                 type="number"
                 min="0"
-                max="1000"
+                max="{{ \App\Models\Game::MAXIMUM_SCORE }}"
                 :value="$game->player_score"
                 required
             />
@@ -29,7 +29,7 @@
                 label="Opponent Score"
                 type="number"
                 min="0"
-                max="1000"
+                max="{{ \App\Models\Game::MAXIMUM_SCORE }}"
                 :value="$game->opponent_score"
                 required
             />

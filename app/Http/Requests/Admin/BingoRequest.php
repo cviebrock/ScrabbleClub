@@ -22,7 +22,7 @@ class BingoRequest extends FormRequest
             'date'      => ['required', 'date'],
             'player_id' => ['required', 'integer', 'exists:players,id'],
             'word'      => ['required', 'string', 'regex:/^[A-Za-z]+$/', 'min:2', 'max:15'],
-            'score'     => ['nullable', 'integer', 'min:' . Bingo::MINIMUM_SCORE, 'max:1000'],
+            'score'     => ['nullable', 'integer', 'min:' . Bingo::MINIMUM_SCORE, 'max:' . Bingo::MAXIMUM_SCORE],
         ];
     }
 

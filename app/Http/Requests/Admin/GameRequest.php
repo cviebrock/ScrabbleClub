@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Game;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -21,8 +22,8 @@ class GameRequest extends FormRequest
             'date'           => ['required', 'date_format:Y-m-d'],
             'player_id'      => ['required', 'integer', 'exists:players,id'],
             'opponent_id'    => ['required', 'integer', 'exists:players,id', 'different:player_id'],
-            'player_score'   => ['required', 'integer', 'min:0', 'max:1000'],
-            'opponent_score' => ['required', 'integer', 'min:0', 'max:1000'],
+            'player_score'   => ['required', 'integer', 'min:0', 'max:' . Game::MAXIMUM_SCORE],
+            'opponent_score' => ['required', 'integer', 'min:0', 'max:' . Game::MAXIMUM_SCORE],
         ];
     }
 

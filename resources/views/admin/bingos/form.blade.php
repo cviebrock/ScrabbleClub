@@ -14,7 +14,7 @@
                 label="Score"
                 type="number"
                 min="55"
-                max="1000"
+                max="{{ \App\Models\Bingo::MAXIMUM_SCORE }}"
                 :value="$bingo->score"
                 hint="Leave blank if the score is not known."
             />

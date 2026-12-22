@@ -27,6 +27,9 @@ class Game extends Model
     /** @use HasFactory<GameFactory> */
     use HasFactory;
 
+    /** The highest score one player can have in a game. */
+    public const MAXIMUM_SCORE = 1200;
+
     protected static function booted(): void
     {
         static::saving(function (Game $game): void {

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\Bingo;
+use App\Models\Game;
 use App\Models\Player;
 use App\Models\WordList;
 use App\Support\ParseBingoList;
@@ -47,8 +48,8 @@ class GamesRequest extends FormRequest
             'player_id'              => ['required', 'integer', 'exists:players,id'],
             'games'                  => ['required', 'array'],
             'games.*.opponent_id'    => ['required', 'integer', 'exists:players,id', 'different:player_id'],
-            'games.*.player_score'   => ['required', 'integer', 'min:0', 'max:1000'],
-            'games.*.opponent_score' => ['required', 'integer', 'min:0', 'max:1000'],
+            'games.*.player_score'   => ['required', 'integer', 'min:0', 'max:' . Game::MAXIMUM_SCORE],
+            'games.*.opponent_score' => ['required', 'integer', 'min:0', 'max:' . Game::MAXIMUM_SCORE],
             'bingos'                 => ['nullable', 'string', 'max:2000'],
         ];
     }
@@ -87,8 +88,8 @@ class GamesRequest extends FormRequest
             foreach ($entries as $entry) {
                 if ($entry['word'] === null || strlen($entry['word']) < 2 || strlen($entry['word']) > 15) {
                     $validator->errors()->add('bingos', "“{$entry['text']}” is not a bingo. Enter a word and optionally its score after a space, for example “stoned 72”.");
-                } elseif ($entry['score'] !== null && ($entry['score'] < Bingo::MINIMUM_SCORE || $entry['score'] > 1000)) {
-                    $validator->errors()->add('bingos', "“{$entry['text']}” has an impossible score: a bingo scores at least " . Bingo::MINIMUM_SCORE . ' and at most 1000.');
+                } elseif ($entry['score'] !== null && ($entry['score'] < Bingo::MINIMUM_SCORE || $entry['score'] > Bingo::MAXIMUM_SCORE)) {
+                    $validator->errors()->add('bingos', "“{$entry['text']}” has an impossible score: a bingo scores at least " . Bingo::MINIMUM_SCORE . ' and at most ' . Bingo::MAXIMUM_SCORE . '.');
                 }
             }
 

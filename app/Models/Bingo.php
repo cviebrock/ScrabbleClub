@@ -29,6 +29,9 @@ class Bingo extends Model
     /** The lowest score a bingo can have: seven tiles plus the 50-point bonus. */
     public const MINIMUM_SCORE = 55;
 
+    /** The highest score a bingo can have. */
+    public const MAXIMUM_SCORE = 1000;
+
     /**
      * @return array<string, string>
      */
