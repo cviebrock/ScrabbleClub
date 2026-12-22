@@ -54,7 +54,7 @@
                         <td class="px-3 py-1 text-right tabular-nums">{{ $rating->k_factor }}</td>
                         <td class="px-3 py-1 text-right tabular-nums">{{ $rating->performance_rating }}</td>
                         <td class="px-3 py-1 text-right tabular-nums" data-sort="{{ $rating->delta }}">
-                            {{ sprintf('%+d', $rating->delta) }}
+                            {{ $rating->delta_label }}
                         </td>
                         <td class="px-3 py-1 text-right tabular-nums">{{ $rating->ending_rating }}</td>
                     </tr>

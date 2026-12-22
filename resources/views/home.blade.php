@@ -79,9 +79,7 @@
                                         <td class="py-1 pr-2 whitespace-nowrap tabular-nums">
                                             {{ number_format($rating->games_won, 1) }}-{{ number_format($rating->games_played - $rating->games_won, 1) }}
                                         </td>
-                                        <td class="py-1 pr-2 text-right tabular-nums">
-                                            {{ sprintf('%+d', $rating->delta) }}
-                                        </td>
+                                        <td class="py-1 pr-2 text-right tabular-nums">{{ $rating->delta_label }}</td>
                                         <td class="py-1 text-right text-gray-500 tabular-nums">
                                             {{ $rating->performance_rating }}
                                         </td>

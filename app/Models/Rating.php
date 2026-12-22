@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * One row per player per rated night. The Elo calculation itself lives in an action.
  *
  * @property-read int $delta
+ * @property-read string $delta_label
  * @property CarbonInterface|null $date
  */
 #[Fillable([
@@ -70,5 +71,20 @@ class Rating extends Model
     protected function delta(): Attribute
     {
         return Attribute::get(fn (): int => (int) $this->ending_rating - (int) $this->starting_rating);
+    }
+
+    /**
+     * The rating change as shown to people, always with its sign: +15, -8 or +0.
+     *
+     * @return Attribute<string, never>
+     */
+    protected function deltaLabel(): Attribute
+    {
+        return Attribute::get(fn (): string => self::signed($this->delta));
+    }
+
+    private static function signed(int $change): string
+    {
+        return sprintf('%+d', $change);
     }
 }
