@@ -1,7 +1,7 @@
 @props(['menus' => []])
 
 <header class="sticky top-0 z-50 overflow-x-clip bg-gray-700" x-data="{ mobileOpen: false }">
-    <nav class="flex w-full items-center gap-6 px-4 py-3 sm:px-6" aria-label="Main">
+    <nav class="flex w-full items-center gap-6 px-4 py-2 sm:px-6" aria-label="Main">
         <a
             href="{{ route('home') }}"
             class="nav-link text-xl font-light tracking-tight"
@@ -44,9 +44,16 @@
             class="ml-auto rounded p-2 text-gray-300 hover:bg-gray-600 hover:text-gray-50 md:hidden"
         >
             <svg x-show="! mobileOpen" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
-            <svg x-show="
-                    mobileOpen
-                " x-cloak class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+            <svg
+                x-show="mobileOpen"
+                x-cloak
+                class="size-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+            ><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
     </nav>
 

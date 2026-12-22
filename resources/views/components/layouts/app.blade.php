@@ -57,7 +57,7 @@
     </main>
 
     <footer class="border-t border-t-gray-500 bg-gray-200 text-gray-500">
-        <div class="flex w-full flex-col gap-4 px-4 py-8 text-gray-600 sm:px-6 md:flex-row-reverse md:gap-8">
+        <div class="flex w-full flex-col gap-4 px-4 py-4 text-gray-600 sm:px-6 md:flex-row-reverse md:gap-8">
             <div class="shrink-0 text-sm">
                 <p class="md:text-right">
                     <a href="https://github.com/cviebrock/scrabbleclub" target="_blank"
