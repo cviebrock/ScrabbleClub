@@ -34,6 +34,10 @@ class AdminAccessTest extends TestCase
             route('admin.resources.edit', $resource),
             route('admin.bingos.index'),
             route('admin.bingos.edit', $bingo),
+            route('admin.games.index'),
+            route('admin.games.create'),
+            route('admin.games.night', '2026-01-01'),
+            route('admin.games.ratings', '2026-01-01'),
         ] as $url) {
             $this->get($url)->assertRedirect(route('login'));
         }

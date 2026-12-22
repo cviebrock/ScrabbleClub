@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\RatingCalculator;
 use Carbon\CarbonInterface;
 use Database\Factories\PlayerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property-read string $full_name
  */
-#[Fillable(['firstname', 'lastname', 'email'])]
+#[Fillable(['firstname', 'lastname', 'email', 'initial_rating'])]
 class Player extends Model
 {
     /** @use HasFactory<PlayerFactory> */
@@ -71,6 +72,17 @@ class Player extends Model
     }
 
     /**
+     * The K-factor for the player's night on the given date: it depends on how many complete
+     * games they had played before it and the rating they went into it with.
+     */
+    public function kFactorOn(CarbonInterface $date): int
+    {
+        $completeGames = $this->games()->complete()->where('date', '<', $date->toDateString())->count();
+
+        return RatingCalculator::kFactor($completeGames, $this->ratingBefore($date));
+    }
+
+    /**
      * The player's rating going into the given date (strictly before it), or the initial
      * rating if they have never been rated. With no date, the latest rating is used.
      */
@@ -82,6 +94,6 @@ class Player extends Model
             ->reorder('date', 'desc')
             ->value('ending_rating');
 
-        return (int) ($rating ?? config('scrabble.initial_rating'));
+        return (int) ($rating ?? $this->initial_rating);
     }
 }

@@ -89,6 +89,7 @@ class LegacyImporter
                 }
             }
 
+            $player['initial_rating'] = (int) config('scrabble.initial_rating');
             $this->playerIds[$player['id']] = true;
             $rows[] = $player;
         }
@@ -321,6 +322,26 @@ class LegacyImporter
         }
 
         $this->insert('ratings', $rows);
+
+        $this->setInitialRatings();
+    }
+
+    /**
+     * New players were not all given the same rating, so each player's initial rating is the rating
+     * they started their first rated night with. Players who were never rated keep the club default.
+     */
+    private function setInitialRatings(): void
+    {
+        DB::update('
+            update players set initial_rating = first_night.starting_rating
+            from (
+                select distinct on (player_id) player_id, starting_rating
+                from ratings
+                where date is not null and starting_rating is not null
+                order by player_id, date
+            ) as first_night
+            where first_night.player_id = players.id
+        ');
     }
 
     private function importResources(LegacySource $source): void

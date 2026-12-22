@@ -84,6 +84,12 @@ Route::middleware('auth')->group(function () {
         Route::patch('resources/{resource}/move/{direction}', [Admin\ResourceController::class, 'move'])
             ->where('direction', 'up|down')->name('resources.move');
 
+        Route::get('games/date/{date}', [Admin\GameController::class, 'night'])->where('date', '\d{4}-\d{2}-\d{2}')->name('games.night');
+        Route::get('games/date/{date}/ratings', [Admin\GameRatingController::class, 'show'])->where('date', '\d{4}-\d{2}-\d{2}')->name('games.ratings');
+        Route::post('games/date/{date}/ratings', [Admin\GameRatingController::class, 'update'])->where('date', '\d{4}-\d{2}-\d{2}')->name('games.ratings.update');
+        Route::post('games/{game}/match', [Admin\GameController::class, 'match'])->name('games.match');
+        Route::resource('games', Admin\GameController::class)->except('show');
+
         Route::resource('bingos', Admin\BingoController::class)->only(['index', 'edit', 'update', 'destroy']);
     });
 });

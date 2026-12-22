@@ -19,6 +19,7 @@ class PlayerFactory extends Factory
             'firstname' => fake()->firstName(),
             'lastname' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
+            'initial_rating' => (int) config('scrabble.initial_rating'),
         ];
     }
 

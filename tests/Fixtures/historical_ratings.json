@@ -1,0 +1,2156 @@
+[
+    {
+        "date": "2012-01-05",
+        "players": {
+            "29": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "4": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "6": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "12": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "8": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "20": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "23": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "34": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "13": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "41": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "17": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "25": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "14": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "7": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "21": {
+                "initial_rating": 1200,
+                "games_before": 0
+            }
+        },
+        "games": [
+            [
+                29,
+                6,
+                322,
+                408
+            ],
+            [
+                29,
+                21,
+                440,
+                378
+            ],
+            [
+                29,
+                14,
+                382,
+                295
+            ],
+            [
+                29,
+                6,
+                408,
+                430
+            ],
+            [
+                4,
+                34,
+                404,
+                369
+            ],
+            [
+                4,
+                20,
+                356,
+                364
+            ],
+            [
+                4,
+                25,
+                432,
+                314
+            ],
+            [
+                4,
+                12,
+                458,
+                366
+            ],
+            [
+                4,
+                21,
+                345,
+                352
+            ],
+            [
+                6,
+                29,
+                408,
+                322
+            ],
+            [
+                6,
+                14,
+                408,
+                268
+            ],
+            [
+                6,
+                21,
+                280,
+                455
+            ],
+            [
+                6,
+                29,
+                430,
+                408
+            ],
+            [
+                12,
+                25,
+                366,
+                319
+            ],
+            [
+                12,
+                13,
+                352,
+                289
+            ],
+            [
+                12,
+                34,
+                334,
+                356
+            ],
+            [
+                12,
+                4,
+                366,
+                458
+            ],
+            [
+                12,
+                8,
+                326,
+                340
+            ],
+            [
+                8,
+                41,
+                199,
+                372
+            ],
+            [
+                8,
+                13,
+                295,
+                294
+            ],
+            [
+                8,
+                17,
+                326,
+                281
+            ],
+            [
+                8,
+                21,
+                389,
+                485
+            ],
+            [
+                8,
+                12,
+                340,
+                326
+            ],
+            [
+                20,
+                14,
+                353,
+                297
+            ],
+            [
+                20,
+                4,
+                364,
+                356
+            ],
+            [
+                20,
+                7,
+                289,
+                339
+            ],
+            [
+                20,
+                23,
+                284,
+                490
+            ],
+            [
+                23,
+                17,
+                486,
+                274
+            ],
+            [
+                23,
+                7,
+                320,
+                407
+            ],
+            [
+                23,
+                41,
+                468,
+                299
+            ],
+            [
+                23,
+                20,
+                490,
+                284
+            ],
+            [
+                34,
+                4,
+                369,
+                404
+            ],
+            [
+                34,
+                25,
+                370,
+                261
+            ],
+            [
+                34,
+                12,
+                356,
+                334
+            ],
+            [
+                34,
+                13,
+                376,
+                370
+            ],
+            [
+                13,
+                17,
+                369,
+                304
+            ],
+            [
+                13,
+                12,
+                289,
+                352
+            ],
+            [
+                13,
+                8,
+                294,
+                295
+            ],
+            [
+                13,
+                34,
+                370,
+                376
+            ],
+            [
+                41,
+                8,
+                372,
+                199
+            ],
+            [
+                41,
+                17,
+                446,
+                265
+            ],
+            [
+                41,
+                23,
+                299,
+                468
+            ],
+            [
+                17,
+                13,
+                304,
+                369
+            ],
+            [
+                17,
+                23,
+                274,
+                486
+            ],
+            [
+                17,
+                41,
+                265,
+                446
+            ],
+            [
+                17,
+                8,
+                281,
+                326
+            ],
+            [
+                17,
+                25,
+                317,
+                398
+            ],
+            [
+                25,
+                12,
+                319,
+                366
+            ],
+            [
+                25,
+                34,
+                261,
+                370
+            ],
+            [
+                25,
+                4,
+                314,
+                432
+            ],
+            [
+                25,
+                17,
+                398,
+                317
+            ],
+            [
+                14,
+                20,
+                297,
+                353
+            ],
+            [
+                14,
+                6,
+                268,
+                408
+            ],
+            [
+                14,
+                29,
+                295,
+                382
+            ],
+            [
+                14,
+                7,
+                251,
+                492
+            ],
+            [
+                7,
+                21,
+                336,
+                333
+            ],
+            [
+                7,
+                23,
+                407,
+                320
+            ],
+            [
+                7,
+                20,
+                339,
+                289
+            ],
+            [
+                7,
+                14,
+                492,
+                251
+            ],
+            [
+                21,
+                7,
+                333,
+                336
+            ],
+            [
+                21,
+                29,
+                378,
+                440
+            ],
+            [
+                21,
+                6,
+                455,
+                280
+            ],
+            [
+                21,
+                8,
+                485,
+                389
+            ],
+            [
+                21,
+                4,
+                352,
+                345
+            ]
+        ],
+        "expected": [
+            {
+                "player_id": 29,
+                "games_played": 4,
+                "games_won": 2,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1200,
+                "ending_rating": 1200
+            },
+            {
+                "player_id": 4,
+                "games_played": 5,
+                "games_won": 3,
+                "total_opponents_ratings": 6000,
+                "k_factor": 30,
+                "expected_wins": 2.5,
+                "performance_rating": 1280,
+                "ending_rating": 1215
+            },
+            {
+                "player_id": 6,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1400,
+                "ending_rating": 1230
+            },
+            {
+                "player_id": 12,
+                "games_played": 5,
+                "games_won": 2,
+                "total_opponents_ratings": 6000,
+                "k_factor": 30,
+                "expected_wins": 2.5,
+                "performance_rating": 1120,
+                "ending_rating": 1185
+            },
+            {
+                "player_id": 8,
+                "games_played": 5,
+                "games_won": 3,
+                "total_opponents_ratings": 6000,
+                "k_factor": 30,
+                "expected_wins": 2.5,
+                "performance_rating": 1280,
+                "ending_rating": 1215
+            },
+            {
+                "player_id": 20,
+                "games_played": 4,
+                "games_won": 2,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1200,
+                "ending_rating": 1200
+            },
+            {
+                "player_id": 23,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1400,
+                "ending_rating": 1230
+            },
+            {
+                "player_id": 34,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1400,
+                "ending_rating": 1230
+            },
+            {
+                "player_id": 13,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1000,
+                "ending_rating": 1170
+            },
+            {
+                "player_id": 41,
+                "games_played": 3,
+                "games_won": 2,
+                "total_opponents_ratings": 3600,
+                "k_factor": 30,
+                "expected_wins": 1.5,
+                "performance_rating": 1333,
+                "ending_rating": 1215
+            },
+            {
+                "player_id": 17,
+                "games_played": 5,
+                "games_won": 0,
+                "total_opponents_ratings": 6000,
+                "k_factor": 30,
+                "expected_wins": 2.5,
+                "performance_rating": 800,
+                "ending_rating": 1125
+            },
+            {
+                "player_id": 25,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1000,
+                "ending_rating": 1170
+            },
+            {
+                "player_id": 14,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 800,
+                "ending_rating": 1140
+            },
+            {
+                "player_id": 7,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4800,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1600,
+                "ending_rating": 1260
+            },
+            {
+                "player_id": 21,
+                "games_played": 5,
+                "games_won": 3,
+                "total_opponents_ratings": 6000,
+                "k_factor": 30,
+                "expected_wins": 2.5,
+                "performance_rating": 1280,
+                "ending_rating": 1215
+            }
+        ]
+    },
+    {
+        "date": "2012-03-01",
+        "players": {
+            "25": {
+                "initial_rating": 1243,
+                "games_before": 25
+            },
+            "14": {
+                "initial_rating": 1122,
+                "games_before": 8
+            },
+            "6": {
+                "initial_rating": 1283,
+                "games_before": 24
+            },
+            "41": {
+                "initial_rating": 1140,
+                "games_before": 20
+            },
+            "12": {
+                "initial_rating": 1275,
+                "games_before": 28
+            },
+            "52": {
+                "initial_rating": 1166,
+                "games_before": 4
+            },
+            "54": {
+                "initial_rating": 1200,
+                "games_before": 0
+            },
+            "23": {
+                "initial_rating": 1271,
+                "games_before": 23
+            },
+            "8": {
+                "initial_rating": 1087,
+                "games_before": 20
+            },
+            "21": {
+                "initial_rating": 1202,
+                "games_before": 34
+            },
+            "17": {
+                "initial_rating": 1100,
+                "games_before": 25
+            },
+            "39": {
+                "initial_rating": 1132,
+                "games_before": 24
+            },
+            "4": {
+                "initial_rating": 1214,
+                "games_before": 26
+            },
+            "15": {
+                "initial_rating": 1280,
+                "games_before": 28
+            },
+            "7": {
+                "initial_rating": 1225,
+                "games_before": 20
+            }
+        },
+        "games": [
+            [
+                25,
+                17,
+                410,
+                313
+            ],
+            [
+                25,
+                12,
+                298,
+                381
+            ],
+            [
+                25,
+                15,
+                393,
+                409
+            ],
+            [
+                25,
+                39,
+                444,
+                240
+            ],
+            [
+                14,
+                15,
+                223,
+                404
+            ],
+            [
+                14,
+                8,
+                333,
+                448
+            ],
+            [
+                14,
+                12,
+                248,
+                471
+            ],
+            [
+                14,
+                6,
+                251,
+                436
+            ],
+            [
+                6,
+                39,
+                450,
+                331
+            ],
+            [
+                6,
+                4,
+                316,
+                316
+            ],
+            [
+                6,
+                8,
+                289,
+                261
+            ],
+            [
+                6,
+                14,
+                436,
+                251
+            ],
+            [
+                41,
+                8,
+                330,
+                326
+            ],
+            [
+                41,
+                39,
+                385,
+                251
+            ],
+            [
+                12,
+                21,
+                432,
+                364
+            ],
+            [
+                12,
+                25,
+                381,
+                298
+            ],
+            [
+                12,
+                14,
+                471,
+                248
+            ],
+            [
+                12,
+                8,
+                425,
+                341
+            ],
+            [
+                52,
+                23,
+                351,
+                368
+            ],
+            [
+                52,
+                17,
+                383,
+                247
+            ],
+            [
+                52,
+                54,
+                294,
+                263
+            ],
+            [
+                54,
+                17,
+                194,
+                326
+            ],
+            [
+                54,
+                21,
+                239,
+                380
+            ],
+            [
+                54,
+                52,
+                263,
+                294
+            ],
+            [
+                23,
+                52,
+                368,
+                351
+            ],
+            [
+                23,
+                7,
+                472,
+                342
+            ],
+            [
+                23,
+                4,
+                460,
+                350
+            ],
+            [
+                8,
+                41,
+                326,
+                330
+            ],
+            [
+                8,
+                14,
+                448,
+                333
+            ],
+            [
+                8,
+                6,
+                261,
+                289
+            ],
+            [
+                8,
+                12,
+                341,
+                425
+            ],
+            [
+                21,
+                12,
+                364,
+                432
+            ],
+            [
+                21,
+                15,
+                309,
+                395
+            ],
+            [
+                21,
+                54,
+                380,
+                239
+            ],
+            [
+                21,
+                17,
+                463,
+                327
+            ],
+            [
+                17,
+                25,
+                313,
+                410
+            ],
+            [
+                17,
+                54,
+                326,
+                194
+            ],
+            [
+                17,
+                21,
+                327,
+                463
+            ],
+            [
+                17,
+                4,
+                274,
+                401
+            ],
+            [
+                17,
+                52,
+                247,
+                383
+            ],
+            [
+                39,
+                6,
+                331,
+                450
+            ],
+            [
+                39,
+                41,
+                251,
+                385
+            ],
+            [
+                39,
+                7,
+                430,
+                331
+            ],
+            [
+                39,
+                25,
+                240,
+                444
+            ],
+            [
+                4,
+                7,
+                341,
+                362
+            ],
+            [
+                4,
+                6,
+                316,
+                316
+            ],
+            [
+                4,
+                23,
+                350,
+                460
+            ],
+            [
+                4,
+                17,
+                401,
+                274
+            ],
+            [
+                15,
+                14,
+                404,
+                223
+            ],
+            [
+                15,
+                21,
+                395,
+                309
+            ],
+            [
+                15,
+                25,
+                409,
+                393
+            ],
+            [
+                15,
+                7,
+                430,
+                331
+            ],
+            [
+                7,
+                4,
+                362,
+                341
+            ],
+            [
+                7,
+                23,
+                342,
+                472
+            ],
+            [
+                7,
+                39,
+                331,
+                430
+            ],
+            [
+                7,
+                15,
+                331,
+                430
+            ]
+        ],
+        "expected": [
+            {
+                "player_id": 25,
+                "games_played": 4,
+                "games_won": 2,
+                "total_opponents_ratings": 4787,
+                "k_factor": 30,
+                "expected_wins": 2.26,
+                "performance_rating": 1197,
+                "ending_rating": 1235
+            },
+            {
+                "player_id": 14,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 4925,
+                "k_factor": 30,
+                "expected_wins": 1.39,
+                "performance_rating": 831,
+                "ending_rating": 1080
+            },
+            {
+                "player_id": 6,
+                "games_played": 4,
+                "games_won": 3.5,
+                "total_opponents_ratings": 4555,
+                "k_factor": 30,
+                "expected_wins": 2.79,
+                "performance_rating": 1439,
+                "ending_rating": 1304
+            },
+            {
+                "player_id": 41,
+                "games_played": 2,
+                "games_won": 2,
+                "total_opponents_ratings": 2219,
+                "k_factor": 30,
+                "expected_wins": 1.09,
+                "performance_rating": 1510,
+                "ending_rating": 1167
+            },
+            {
+                "player_id": 12,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4654,
+                "k_factor": 30,
+                "expected_wins": 2.62,
+                "performance_rating": 1564,
+                "ending_rating": 1316
+            },
+            {
+                "player_id": 52,
+                "games_played": 3,
+                "games_won": 2,
+                "total_opponents_ratings": 3571,
+                "k_factor": 30,
+                "expected_wins": 1.4,
+                "performance_rating": 1324,
+                "ending_rating": 1184
+            },
+            {
+                "player_id": 54,
+                "games_played": 3,
+                "games_won": 0,
+                "total_opponents_ratings": 3468,
+                "k_factor": 30,
+                "expected_wins": 1.69,
+                "performance_rating": 756,
+                "ending_rating": 1149
+            },
+            {
+                "player_id": 23,
+                "games_played": 3,
+                "games_won": 3,
+                "total_opponents_ratings": 3605,
+                "k_factor": 30,
+                "expected_wins": 1.8,
+                "performance_rating": 1602,
+                "ending_rating": 1307
+            },
+            {
+                "player_id": 8,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4820,
+                "k_factor": 30,
+                "expected_wins": 1.35,
+                "performance_rating": 1005,
+                "ending_rating": 1077
+            },
+            {
+                "player_id": 21,
+                "games_played": 4,
+                "games_won": 2,
+                "total_opponents_ratings": 4855,
+                "k_factor": 30,
+                "expected_wins": 1.93,
+                "performance_rating": 1214,
+                "ending_rating": 1204
+            },
+            {
+                "player_id": 17,
+                "games_played": 5,
+                "games_won": 1,
+                "total_opponents_ratings": 6025,
+                "k_factor": 30,
+                "expected_wins": 1.77,
+                "performance_rating": 965,
+                "ending_rating": 1077
+            },
+            {
+                "player_id": 39,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4891,
+                "k_factor": 30,
+                "expected_wins": 1.49,
+                "performance_rating": 1023,
+                "ending_rating": 1117
+            },
+            {
+                "player_id": 4,
+                "games_played": 4,
+                "games_won": 1.5,
+                "total_opponents_ratings": 4879,
+                "k_factor": 30,
+                "expected_wins": 1.97,
+                "performance_rating": 1120,
+                "ending_rating": 1200
+            },
+            {
+                "player_id": 15,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4792,
+                "k_factor": 30,
+                "expected_wins": 2.46,
+                "performance_rating": 1598,
+                "ending_rating": 1326
+            },
+            {
+                "player_id": 7,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4897,
+                "k_factor": 30,
+                "expected_wins": 2,
+                "performance_rating": 1024,
+                "ending_rating": 1195
+            }
+        ]
+    },
+    {
+        "date": "2012-03-29",
+        "players": {
+            "25": {
+                "initial_rating": 1295,
+                "games_before": 40
+            },
+            "41": {
+                "initial_rating": 1163,
+                "games_before": 25
+            },
+            "18": {
+                "initial_rating": 1140,
+                "games_before": 40
+            },
+            "13": {
+                "initial_rating": 1230,
+                "games_before": 30
+            },
+            "12": {
+                "initial_rating": 1348,
+                "games_before": 37
+            },
+            "29": {
+                "initial_rating": 1193,
+                "games_before": 32
+            },
+            "34": {
+                "initial_rating": 1179,
+                "games_before": 14
+            },
+            "17": {
+                "initial_rating": 1065,
+                "games_before": 43
+            },
+            "6": {
+                "initial_rating": 1258,
+                "games_before": 40
+            },
+            "8": {
+                "initial_rating": 1054,
+                "games_before": 32
+            },
+            "37": {
+                "initial_rating": 1199,
+                "games_before": 4
+            },
+            "4": {
+                "initial_rating": 1221,
+                "games_before": 41
+            },
+            "21": {
+                "initial_rating": 1218,
+                "games_before": 50
+            },
+            "20": {
+                "initial_rating": 1200,
+                "games_before": 4
+            },
+            "9": {
+                "initial_rating": 1110,
+                "games_before": 40
+            },
+            "7": {
+                "initial_rating": 1215,
+                "games_before": 27
+            }
+        },
+        "games": [
+            [
+                25,
+                13,
+                388,
+                349
+            ],
+            [
+                25,
+                17,
+                338,
+                286
+            ],
+            [
+                25,
+                8,
+                393,
+                294
+            ],
+            [
+                25,
+                4,
+                344,
+                432
+            ],
+            [
+                41,
+                8,
+                366,
+                312
+            ],
+            [
+                18,
+                17,
+                276,
+                352
+            ],
+            [
+                18,
+                13,
+                297,
+                390
+            ],
+            [
+                18,
+                6,
+                308,
+                444
+            ],
+            [
+                18,
+                20,
+                368,
+                370
+            ],
+            [
+                13,
+                25,
+                349,
+                388
+            ],
+            [
+                13,
+                18,
+                390,
+                297
+            ],
+            [
+                13,
+                7,
+                387,
+                383
+            ],
+            [
+                12,
+                37,
+                431,
+                356
+            ],
+            [
+                12,
+                6,
+                404,
+                345
+            ],
+            [
+                12,
+                34,
+                363,
+                261
+            ],
+            [
+                12,
+                13,
+                406,
+                296
+            ],
+            [
+                29,
+                21,
+                378,
+                352
+            ],
+            [
+                29,
+                20,
+                330,
+                357
+            ],
+            [
+                29,
+                9,
+                375,
+                308
+            ],
+            [
+                34,
+                20,
+                360,
+                366
+            ],
+            [
+                34,
+                21,
+                338,
+                334
+            ],
+            [
+                34,
+                12,
+                261,
+                363
+            ],
+            [
+                34,
+                6,
+                341,
+                352
+            ],
+            [
+                17,
+                18,
+                352,
+                276
+            ],
+            [
+                17,
+                25,
+                286,
+                338
+            ],
+            [
+                17,
+                4,
+                298,
+                575
+            ],
+            [
+                17,
+                8,
+                285,
+                372
+            ],
+            [
+                6,
+                9,
+                366,
+                347
+            ],
+            [
+                6,
+                12,
+                345,
+                404
+            ],
+            [
+                6,
+                18,
+                444,
+                308
+            ],
+            [
+                6,
+                34,
+                352,
+                341
+            ],
+            [
+                8,
+                41,
+                312,
+                366
+            ],
+            [
+                8,
+                25,
+                294,
+                393
+            ],
+            [
+                8,
+                17,
+                372,
+                285
+            ],
+            [
+                37,
+                12,
+                356,
+                431
+            ],
+            [
+                37,
+                9,
+                436,
+                395
+            ],
+            [
+                37,
+                21,
+                361,
+                379
+            ],
+            [
+                37,
+                7,
+                379,
+                447
+            ],
+            [
+                4,
+                7,
+                330,
+                413
+            ],
+            [
+                4,
+                17,
+                575,
+                298
+            ],
+            [
+                4,
+                25,
+                432,
+                344
+            ],
+            [
+                4,
+                21,
+                371,
+                314
+            ],
+            [
+                21,
+                29,
+                352,
+                378
+            ],
+            [
+                21,
+                34,
+                334,
+                338
+            ],
+            [
+                21,
+                37,
+                379,
+                361
+            ],
+            [
+                21,
+                4,
+                314,
+                371
+            ],
+            [
+                20,
+                34,
+                366,
+                360
+            ],
+            [
+                20,
+                29,
+                357,
+                330
+            ],
+            [
+                20,
+                18,
+                370,
+                368
+            ],
+            [
+                20,
+                9,
+                356,
+                295
+            ],
+            [
+                9,
+                6,
+                347,
+                366
+            ],
+            [
+                9,
+                37,
+                395,
+                436
+            ],
+            [
+                9,
+                29,
+                308,
+                375
+            ],
+            [
+                9,
+                20,
+                295,
+                356
+            ],
+            [
+                7,
+                4,
+                413,
+                330
+            ],
+            [
+                7,
+                37,
+                447,
+                379
+            ],
+            [
+                7,
+                13,
+                383,
+                387
+            ],
+            [
+                13,
+                12,
+                296,
+                406
+            ]
+        ],
+        "expected": [
+            {
+                "player_id": 25,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4570,
+                "k_factor": 30,
+                "expected_wins": 2.83,
+                "performance_rating": 1343,
+                "ending_rating": 1300
+            },
+            {
+                "player_id": 41,
+                "games_played": 1,
+                "games_won": 1,
+                "total_opponents_ratings": 1054,
+                "k_factor": 30,
+                "expected_wins": 0.65,
+                "performance_rating": 1454,
+                "ending_rating": 1173
+            },
+            {
+                "player_id": 18,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 4753,
+                "k_factor": 30,
+                "expected_wins": 1.72,
+                "performance_rating": 788,
+                "ending_rating": 1088
+            },
+            {
+                "player_id": 13,
+                "games_played": 4,
+                "games_won": 2,
+                "total_opponents_ratings": 4998,
+                "k_factor": 30,
+                "expected_wins": 1.89,
+                "performance_rating": 1250,
+                "ending_rating": 1233
+            },
+            {
+                "player_id": 12,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4866,
+                "k_factor": 30,
+                "expected_wins": 2.72,
+                "performance_rating": 1617,
+                "ending_rating": 1386
+            },
+            {
+                "player_id": 29,
+                "games_played": 3,
+                "games_won": 2,
+                "total_opponents_ratings": 3528,
+                "k_factor": 30,
+                "expected_wins": 1.57,
+                "performance_rating": 1309,
+                "ending_rating": 1206
+            },
+            {
+                "player_id": 34,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 5024,
+                "k_factor": 30,
+                "expected_wins": 1.56,
+                "performance_rating": 1056,
+                "ending_rating": 1162
+            },
+            {
+                "player_id": 17,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4710,
+                "k_factor": 30,
+                "expected_wins": 1.37,
+                "performance_rating": 978,
+                "ending_rating": 1054
+            },
+            {
+                "player_id": 6,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4777,
+                "k_factor": 30,
+                "expected_wins": 2.36,
+                "performance_rating": 1394,
+                "ending_rating": 1277
+            },
+            {
+                "player_id": 8,
+                "games_played": 3,
+                "games_won": 1,
+                "total_opponents_ratings": 3523,
+                "k_factor": 30,
+                "expected_wins": 1,
+                "performance_rating": 1041,
+                "ending_rating": 1054
+            },
+            {
+                "player_id": 37,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4891,
+                "k_factor": 30,
+                "expected_wins": 1.86,
+                "performance_rating": 1023,
+                "ending_rating": 1173
+            },
+            {
+                "player_id": 4,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4793,
+                "k_factor": 30,
+                "expected_wins": 2.13,
+                "performance_rating": 1398,
+                "ending_rating": 1247
+            },
+            {
+                "player_id": 21,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 4792,
+                "k_factor": 20,
+                "expected_wins": 2.12,
+                "performance_rating": 998,
+                "ending_rating": 1196
+            },
+            {
+                "player_id": 20,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4622,
+                "k_factor": 30,
+                "expected_wins": 2.25,
+                "performance_rating": 1556,
+                "ending_rating": 1252
+            },
+            {
+                "player_id": 9,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 4850,
+                "k_factor": 30,
+                "expected_wins": 1.43,
+                "performance_rating": 813,
+                "ending_rating": 1067
+            },
+            {
+                "player_id": 7,
+                "games_played": 3,
+                "games_won": 2,
+                "total_opponents_ratings": 3650,
+                "k_factor": 30,
+                "expected_wins": 1.49,
+                "performance_rating": 1350,
+                "ending_rating": 1230
+            }
+        ]
+    },
+    {
+        "date": "2022-12-01",
+        "players": {
+            "15": {
+                "initial_rating": 1389,
+                "games_before": 1165
+            },
+            "88": {
+                "initial_rating": 1355,
+                "games_before": 567
+            },
+            "18": {
+                "initial_rating": 1120,
+                "games_before": 1644
+            },
+            "12": {
+                "initial_rating": 1327,
+                "games_before": 1356
+            },
+            "20": {
+                "initial_rating": 1222,
+                "games_before": 213
+            },
+            "73": {
+                "initial_rating": 1600,
+                "games_before": 1224
+            },
+            "21": {
+                "initial_rating": 1314,
+                "games_before": 1227
+            },
+            "114": {
+                "initial_rating": 800,
+                "games_before": 0
+            },
+            "111": {
+                "initial_rating": 1019,
+                "games_before": 27
+            },
+            "33": {
+                "initial_rating": 1242,
+                "games_before": 35
+            },
+            "41": {
+                "initial_rating": 1323,
+                "games_before": 1008
+            }
+        },
+        "games": [
+            [
+                15,
+                18,
+                390,
+                340
+            ],
+            [
+                15,
+                12,
+                409,
+                355
+            ],
+            [
+                15,
+                114,
+                382,
+                273
+            ],
+            [
+                15,
+                88,
+                416,
+                383
+            ],
+            [
+                88,
+                20,
+                345,
+                310
+            ],
+            [
+                88,
+                111,
+                654,
+                187
+            ],
+            [
+                88,
+                21,
+                432,
+                394
+            ],
+            [
+                88,
+                15,
+                383,
+                416
+            ],
+            [
+                18,
+                15,
+                340,
+                390
+            ],
+            [
+                18,
+                20,
+                349,
+                400
+            ],
+            [
+                18,
+                33,
+                301,
+                398
+            ],
+            [
+                18,
+                12,
+                345,
+                381
+            ],
+            [
+                12,
+                21,
+                404,
+                314
+            ],
+            [
+                12,
+                114,
+                384,
+                332
+            ],
+            [
+                12,
+                15,
+                355,
+                409
+            ],
+            [
+                12,
+                73,
+                343,
+                422
+            ],
+            [
+                12,
+                18,
+                381,
+                345
+            ],
+            [
+                20,
+                88,
+                310,
+                345
+            ],
+            [
+                20,
+                18,
+                400,
+                349
+            ],
+            [
+                20,
+                111,
+                424,
+                286
+            ],
+            [
+                20,
+                73,
+                445,
+                385
+            ],
+            [
+                73,
+                114,
+                435,
+                293
+            ],
+            [
+                73,
+                21,
+                551,
+                272
+            ],
+            [
+                73,
+                41,
+                520,
+                273
+            ],
+            [
+                73,
+                12,
+                422,
+                343
+            ],
+            [
+                73,
+                20,
+                385,
+                445
+            ],
+            [
+                21,
+                12,
+                314,
+                404
+            ],
+            [
+                21,
+                73,
+                272,
+                551
+            ],
+            [
+                21,
+                114,
+                356,
+                250
+            ],
+            [
+                21,
+                88,
+                394,
+                432
+            ],
+            [
+                114,
+                73,
+                293,
+                435
+            ],
+            [
+                114,
+                12,
+                332,
+                384
+            ],
+            [
+                114,
+                21,
+                250,
+                356
+            ],
+            [
+                114,
+                15,
+                273,
+                382
+            ],
+            [
+                111,
+                33,
+                251,
+                461
+            ],
+            [
+                111,
+                88,
+                187,
+                654
+            ],
+            [
+                111,
+                20,
+                286,
+                424
+            ],
+            [
+                33,
+                111,
+                461,
+                251
+            ],
+            [
+                33,
+                41,
+                341,
+                364
+            ],
+            [
+                33,
+                18,
+                398,
+                301
+            ],
+            [
+                41,
+                33,
+                364,
+                341
+            ],
+            [
+                41,
+                73,
+                273,
+                520
+            ]
+        ],
+        "expected": [
+            {
+                "player_id": 15,
+                "games_played": 4,
+                "games_won": 4,
+                "total_opponents_ratings": 4602,
+                "k_factor": 20,
+                "expected_wins": 3.19,
+                "performance_rating": 1551,
+                "ending_rating": 1405
+            },
+            {
+                "player_id": 88,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 4944,
+                "k_factor": 20,
+                "expected_wins": 2.66,
+                "performance_rating": 1436,
+                "ending_rating": 1362
+            },
+            {
+                "player_id": 18,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 5180,
+                "k_factor": 20,
+                "expected_wins": 1.07,
+                "performance_rating": 895,
+                "ending_rating": 1099
+            },
+            {
+                "player_id": 12,
+                "games_played": 5,
+                "games_won": 3,
+                "total_opponents_ratings": 6223,
+                "k_factor": 20,
+                "expected_wins": 3.08,
+                "performance_rating": 1325,
+                "ending_rating": 1325
+            },
+            {
+                "player_id": 20,
+                "games_played": 4,
+                "games_won": 3,
+                "total_opponents_ratings": 5094,
+                "k_factor": 20,
+                "expected_wins": 1.71,
+                "performance_rating": 1474,
+                "ending_rating": 1248
+            },
+            {
+                "player_id": 73,
+                "games_played": 5,
+                "games_won": 4,
+                "total_opponents_ratings": 5986,
+                "k_factor": 20,
+                "expected_wins": 4.55,
+                "performance_rating": 1437,
+                "ending_rating": 1589
+            },
+            {
+                "player_id": 21,
+                "games_played": 4,
+                "games_won": 1,
+                "total_opponents_ratings": 5082,
+                "k_factor": 20,
+                "expected_wins": 2.25,
+                "performance_rating": 1071,
+                "ending_rating": 1289
+            },
+            {
+                "player_id": 114,
+                "games_played": 4,
+                "games_won": 0,
+                "total_opponents_ratings": 5630,
+                "k_factor": 30,
+                "expected_wins": 0.12,
+                "performance_rating": 1008,
+                "ending_rating": 796
+            },
+            {
+                "player_id": 111,
+                "games_played": 3,
+                "games_won": 0,
+                "total_opponents_ratings": 3819,
+                "k_factor": 30,
+                "expected_wins": 0.56,
+                "performance_rating": 873,
+                "ending_rating": 1002
+            },
+            {
+                "player_id": 33,
+                "games_played": 3,
+                "games_won": 2,
+                "total_opponents_ratings": 3462,
+                "k_factor": 30,
+                "expected_wins": 1.87,
+                "performance_rating": 1287,
+                "ending_rating": 1246
+            },
+            {
+                "player_id": 41,
+                "games_played": 2,
+                "games_won": 1,
+                "total_opponents_ratings": 2842,
+                "k_factor": 20,
+                "expected_wins": 0.73,
+                "performance_rating": 1421,
+                "ending_rating": 1328
+            }
+        ]
+    }
+]

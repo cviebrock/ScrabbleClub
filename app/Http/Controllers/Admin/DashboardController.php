@@ -13,7 +13,7 @@ class DashboardController extends Controller
      */
     public function __invoke(): RedirectResponse
     {
-        foreach (['admin.games.index', 'admin.players.index', 'admin.news.index'] as $route) {
+        foreach (['admin.players.index', 'admin.games.index', 'admin.news.index'] as $route) {
             if (Route::has($route)) {
                 return redirect()->route($route);
             }

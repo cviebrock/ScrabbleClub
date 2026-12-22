@@ -88,6 +88,10 @@ class ImportLegacyTest extends TestCase
         $this->assertNull(DB::table('players')->where('id', 3)->value('email'));
         $this->assertSame('Ann', DB::table('players')->where('id', 1)->value('firstname'));
 
+        // A player starts on the rating of their first rated night; the others on the club default.
+        $this->assertSame(1200, DB::table('players')->where('id', 1)->value('initial_rating'));
+        $this->assertSame(1000, DB::table('players')->where('id', 2)->value('initial_rating'));
+
         $this->assertSame(5, Game::count());
         $this->assertSame(2, Game::find(1)->matching_game_id);
         $this->assertSame(4, Game::find(3)->matching_game_id);
@@ -151,7 +155,7 @@ class ImportLegacyTest extends TestCase
     public function test_a_failure_rolls_everything_back(): void
     {
         $this->wordList();
-        DB::table('players')->insert(['id' => 50, 'firstname' => 'Existing', 'lastname' => 'Player', 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('players')->insert(['id' => 50, 'firstname' => 'Existing', 'lastname' => 'Player', 'initial_rating' => 1000, 'created_at' => now(), 'updated_at' => now()]);
 
         try {
             app(LegacyImporter::class)->import($this->source(), [2]);
