@@ -22,9 +22,9 @@ use Illuminate\Support\Facades\DB;
 #[Fillable(['date', 'player_id', 'opponent_id', 'player_score', 'opponent_score', 'matching_game_id'])]
 class Game extends Model
 {
-    /** @use HasFactory<GameFactory> */
     use FiltersByYear;
 
+    /** @use HasFactory<GameFactory> */
     use HasFactory;
 
     protected static function booted(): void

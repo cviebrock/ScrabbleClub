@@ -21,9 +21,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['date', 'player_id', 'word', 'score', 'is_valid'])]
 class Bingo extends Model
 {
-    /** @use HasFactory<BingoFactory> */
     use FiltersByYear;
 
+    /** @use HasFactory<BingoFactory> */
     use HasFactory;
 
     /** The lowest score a bingo can have: seven tiles plus the 50-point bonus. */

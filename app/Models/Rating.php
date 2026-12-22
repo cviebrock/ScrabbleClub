@@ -25,9 +25,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class Rating extends Model
 {
-    /** @use HasFactory<RatingFactory> */
     use FiltersByYear;
 
+    /** @use HasFactory<RatingFactory> */
     use HasFactory;
 
     /**
