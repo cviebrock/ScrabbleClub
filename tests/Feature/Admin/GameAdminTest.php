@@ -55,6 +55,16 @@ class GameAdminTest extends TestCase
         Word::factory()->for($list, 'wordList')->spelling('stoned')->create();
     }
 
+    public function test_player_fields_use_the_type_ahead_picker_with_every_player_available(): void
+    {
+        $this->get(route('admin.games.create'))
+            ->assertOk()
+            ->assertSee('playerPicker', false)
+            ->assertSee('name="games[7][opponent_id]"', false)
+            ->assertSee('Alice Adams')
+            ->assertDontSee('<datalist', false);
+    }
+
     public function test_games_are_saved_with_their_spread_and_blank_rows_are_skipped(): void
     {
         $this->post(route('admin.games.store'), $this->entry())

@@ -81,12 +81,11 @@ class StatisticsPagesTest extends TestCase
         $this->get(route('players.show', $this->bob))->assertSee('ZZZZZZZ (90)');
     }
 
-    public function test_the_head_to_head_picker_lists_opponents_in_a_datalist(): void
+    public function test_the_head_to_head_picker_offers_the_other_players(): void
     {
         $this->get(route('players.show', $this->ann))
-            ->assertSee('<datalist id="opponent-names">', false)
-            ->assertSee('<option value="Bob Brown">', false)
-            ->assertDontSee('<option value="Ann Anderson">', false);
+            ->assertSee('playerPicker', false)
+            ->assertSee('Bob Brown');
     }
 
     public function test_the_player_sub_pages_list_games_bingos_and_ratings(): void

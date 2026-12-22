@@ -63,27 +63,19 @@
 
     <h2 class="mb-2 text-2xl font-semibold">One-on-One History</h2>
     <div x-data="{
-            opponents: @js($opponents->pluck('id', 'full_name')),
             html: '',
             loading: false,
-            async load(event) {
-                const id = this.opponents[event.target.value.trim()];
+            async load(id) {
                 this.html = '';
-                if (id === undefined) { return; }
+                if (id === '') { return; }
                 this.loading = true;
                 const response = await fetch(`{{ route('players.versus', [$player, 'OPPONENT'] + $query) }}`.replace('OPPONENT', id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
                 this.html = await response.text();
                 this.loading = false;
             },
-        }" class="mb-8">
+        }" @player-selected="load($event.detail.id)" class="mb-8">
         <label for="opponent" class="mr-2 text-sm text-gray-600">Versus</label>
-        <input id="opponent" list="opponent-names" autocomplete="off" placeholder="Start typing a name…" @input="load($event)"
-               class="w-64 rounded border border-gray-300 px-2 py-1 text-sm">
-        <datalist id="opponent-names">
-            @foreach ($opponents as $opponent)
-                <option value="{{ $opponent->full_name }}"></option>
-            @endforeach
-        </datalist>
+        <x-player-picker id="opponent" :players="$opponents" wrapper-class="inline-block w-64 align-middle" />
         <span x-show="loading" x-cloak class="ml-2 text-sm text-gray-500">Loading…</span>
 
         <div class="mt-4" x-html="html" x-show="html" x-cloak></div>
