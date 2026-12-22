@@ -302,6 +302,16 @@ class GameAdminTest extends TestCase
         $response->assertSee('Unmatched Games')->assertSee('Matched Games')->assertSee('ZZZZZZZ')->assertSee('(phoney)');
     }
 
+    public function test_a_tied_game_is_listed_as_the_row_of_the_higher_player_id_like_the_public_summary(): void
+    {
+        Game::factory()->matched()->create(['date' => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id, 'player_score' => 350, 'opponent_score' => 350]);
+
+        $matched = $this->get(route('admin.games.night', '2026-03-05'))->assertOk()->viewData('matched');
+
+        $this->assertCount(1, $matched);
+        $this->assertSame(max($this->alice->id, $this->bob->id), $matched->first()->player_id);
+    }
+
     public function test_a_night_with_no_games_is_not_found(): void
     {
         $this->get(route('admin.games.night', '2026-03-05'))->assertNotFound();

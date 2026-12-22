@@ -12,6 +12,7 @@ use App\Models\Game;
 use App\Models\Player;
 use App\Models\Word;
 use App\Models\WordList;
+use App\Queries\GameNightSummary;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
@@ -59,12 +60,7 @@ class GameController extends Controller
 
         $games = fn (): Builder => Game::query()->with(['player', 'opponent'])->whereDate('date', $night);
 
-        $matched = $games()->whereNotNull('matching_game_id')
-            ->where(fn (Builder $query) => $query
-                ->where('spread', '>', 0)
-                ->orWhere(fn (Builder $tie) => $tie->where('spread', 0)->whereColumn('id', '<', 'matching_game_id')))
-            ->orderByDesc('spread')->orderBy('id')
-            ->get();
+        $matched = (new GameNightSummary($night->toDateString()))->games();
 
         $unmatched = $games()->whereNull('matching_game_id')->orderBy('id')->get();
 
