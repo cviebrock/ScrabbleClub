@@ -10,7 +10,7 @@
         <p>There are no statistics available for this time period.</p>
     @else
         <h2 class="mb-2 text-2xl font-semibold">All Bingos</h2>
-        <x-stat-table class="[&_td]:py-2 [&_th]:py-2 mb-8">
+        <x-stat-table class="mb-8">
             <x-stat-row label="Total Bingos Played">{{ $overall['total'] }}</x-stat-row>
             <x-stat-row label="Average Score">{{ round($overall['average_score']) }}</x-stat-row>
             <x-stat-row label="Phonies">{{ $overall['phonies'] }} ({{ number_format($overall['phoniness'], 2) }}%)</x-stat-row>
