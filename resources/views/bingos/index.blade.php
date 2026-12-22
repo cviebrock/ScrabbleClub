@@ -8,7 +8,7 @@
         <p>There are no statistics available for this time period.</p>
     @else
         <h2 class="mb-2 text-2xl font-semibold">All Bingos</h2>
-        <x-stat-table class="mb-8">
+        <x-stat-table class="[&_td]:py-2 [&_th]:py-2 mb-8">
             <x-stat-row label="Total Bingos Played">{{ $overall['total'] }}</x-stat-row>
             <x-stat-row label="Average Score">{{ round($overall['average_score']) }}</x-stat-row>
             <x-stat-row label="Phonies">{{ $overall['phonies'] }} ({{ number_format($overall['phoniness'], 2) }}%)</x-stat-row>
@@ -28,14 +28,14 @@
                             <x-sortable-th :sortable="false" class="text-right">Avg. Score</x-sortable-th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="divide-y divide-gray-100">
                         @foreach ($commonest as $bingo)
                             <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
-                                <td class="px-3 py-1 font-mono">
+                                <td class="px-3 py-2 font-mono">
                                     <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
                                 </td>
-                                <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->times_played }}</td>
-                                <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->average_score ?: '—' }}</td>
+                                <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->times_played }}</td>
+                                <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->average_score ?: '—' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

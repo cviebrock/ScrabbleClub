@@ -23,7 +23,7 @@
                 @endforeach
             </tr>
         </thead>
-        <tbody @if ($sortable) data-sortable @endif>
+        <tbody class="divide-y divide-gray-100" @if ($sortable) data-sortable @endif>
             @foreach ($games as $game)
                 @php
                     $playerClass = $opponentClass = '';
@@ -34,25 +34,25 @@
                 @endphp
                 <tr class="odd:bg-white even:bg-gray-50">
                     @unless ($hideDate)
-                        <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $game->date->toDateString() }}">
+                        <td class="px-3 py-2 whitespace-nowrap" data-sort="{{ $game->date->toDateString() }}">
                             {{ \App\Support\DisplayDate::format($game->date) }}
                         </td>
                     @endunless
-                    <td class="px-3 py-1 {{ $playerClass }}">
+                    <td class="px-3 py-2 {{ $playerClass }}">
                         <a
                             href="{{ route('players.show', $game->player_id) }}"
                             class="text-inherit"
                         >{{ $game->player->full_name }}</a>
                     </td>
-                    <td class="px-3 py-1 text-right tabular-nums {{ $playerClass }}">{{ $game->player_score }}</td>
-                    <td class="px-3 py-1 {{ $opponentClass }}">
+                    <td class="px-3 py-2 text-right tabular-nums {{ $playerClass }}">{{ $game->player_score }}</td>
+                    <td class="px-3 py-2 {{ $opponentClass }}">
                         <a
                             href="{{ route('players.show', $game->opponent_id) }}"
                             class="text-inherit"
                         >{{ $game->opponent->full_name }}</a>
                     </td>
-                    <td class="px-3 py-1 text-right tabular-nums {{ $opponentClass }}">{{ $game->opponent_score }}</td>
-                    <td class="px-3 py-1 text-right tabular-nums">
+                    <td class="px-3 py-2 text-right tabular-nums {{ $opponentClass }}">{{ $game->opponent_score }}</td>
+                    <td class="px-3 py-2 text-right tabular-nums">
                         {{ $combined ? $game->player_score + $game->opponent_score : $game->spread }}
                     </td>
                 </tr>

@@ -16,24 +16,24 @@
                 <x-sortable-th :sortable="$sortable" class="text-right">Score</x-sortable-th>
             </tr>
         </thead>
-        <tbody @if ($sortable) data-sortable @endif>
+        <tbody class="divide-y divide-gray-100" @if ($sortable) data-sortable @endif>
             @foreach ($bingos as $bingo)
                 <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
                     @if ($showDate)
-                        <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $bingo->date->toDateString() }}">
+                        <td class="px-3 py-2 whitespace-nowrap" data-sort="{{ $bingo->date->toDateString() }}">
                             {{ \App\Support\DisplayDate::format($bingo->date) }}
                         </td>
                     @endif
                     @if ($showPlayer)
-                        <td class="px-3 py-1">
+                        <td class="px-3 py-2">
                             <a
                                 href="{{ route('players.show', $bingo->player_id) }}"
                                 class="text-inherit"
                             >{{ $bingo->player->full_name }}</a>
                         </td>
                     @endif
-                    <td class="px-3 py-1 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
-                    <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->score ?: '—' }}</td>
+                    <td class="px-3 py-2 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
+                    <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->score ?: '—' }}</td>
                 </tr>
             @endforeach
         </tbody>

@@ -38,59 +38,59 @@
                 @foreach ([$qualified, $others] as $group)
                     @continue($group->isEmpty())
                     <tbody
-                        @if ($loop->first) data-sortable @else class="border-t-4 border-gray-300 text-gray-500" @endif
+                        @if ($loop->first) data-sortable class="divide-y divide-gray-100" @else class="divide-y divide-gray-100 border-t-4 border-gray-300 text-gray-500" @endif
                     >
                         @foreach ($group as $player)
                             @php
                                 $isRanked = $loop->parent->first;
                             @endphp
                             <tr class="odd:bg-white even:bg-gray-50">
-                                <td class="px-1 py-1 whitespace-nowrap">
+                                <td class="px-1 py-2 whitespace-nowrap">
                                     <a href="{{ route('players.show', $player->id) }}">{{ $player->full_name }}</a>
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->rating ?? '—' }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['rating'][$player->id] ?? null" />
                                     @endif
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->games_played }}
                                 </td>
-                                <td class="px-1 py-1 whitespace-nowrap tabular-nums" data-sort="{{ $player->points }}">
+                                <td class="px-1 py-2 whitespace-nowrap tabular-nums" data-sort="{{ $player->points }}">
                                     {{ number_format($player->points, 1) }}-{{ number_format($player->losses, 1) }}
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ number_format($player->win_percentage, 1) }}%
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['win_percentage'][$player->id] ?? null" />
                                     @endif
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->average_score }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['average_score'][$player->id] ?? null" />
                                     @endif
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->average_opponent_score }}
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->average_spread }}
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->best_score }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['best_score'][$player->id] ?? null" />
                                     @endif
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->bingos && $player->games_played ? number_format($player->bingos / $player->games_played, 2) : '—' }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['bingos'][$player->id] ?? null" />
                                     @endif
                                 </td>
-                                <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
+                                <td class="px-1 py-2 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->phoniness !== null ? number_format($player->phoniness, 1).'%' : '—' }}
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['phoniness'][$player->id] ?? null" />

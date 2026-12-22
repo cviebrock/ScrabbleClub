@@ -5,7 +5,7 @@
     <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
 
     <h2 class="mb-2 text-2xl font-semibold">Overall Statistics</h2>
-    <x-stat-table class="mb-8">
+    <x-stat-table class="[&_td]:py-2 [&_th]:py-2 mb-8">
         <x-stat-row label="Dates Played">{{ $overall['total_dates'] }}</x-stat-row>
         <x-stat-row label="Average Players per Date">
             {{ round($overall['players_per_date']) }}
