@@ -56,6 +56,22 @@ Route::permanentRedirect('/logout', '/');
 Route::get('/download/{resource}/{token}/{name}', [LegacyRedirectController::class, 'download'])
     ->whereNumber('resource')->where('name', '.*');
 
+// The old site's automatic /controller/action/id addresses. Query strings (?year=, ?page=) are kept.
+Route::get('/players/details/{player}', [LegacyRedirectController::class, 'player'])->whereNumber('player')->defaults('to', 'players.show');
+Route::get('/players/games/{player}', [LegacyRedirectController::class, 'player'])->whereNumber('player')->defaults('to', 'players.games');
+Route::get('/players/bingos/{player}', [LegacyRedirectController::class, 'player'])->whereNumber('player')->defaults('to', 'players.bingos');
+Route::get('/players/ratings/{player}', [LegacyRedirectController::class, 'player'])->whereNumber('player')->defaults('to', 'players.ratings');
+Route::get('/news/item/{news}/{slug?}', [LegacyRedirectController::class, 'news'])->whereNumber('news');
+Route::get('/home/login', [LegacyRedirectController::class, 'to'])->defaults('to', 'login');
+Route::get('/home/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'home');
+Route::get('/home', [LegacyRedirectController::class, 'to'])->defaults('to', 'home');
+Route::get('/players/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'players.index');
+Route::get('/club/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'club');
+Route::get('/bingo/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'bingos.index');
+Route::get('/news/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'news.index');
+Route::get('/wordlists/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'word-lists.index');
+Route::get('/about/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'about');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
