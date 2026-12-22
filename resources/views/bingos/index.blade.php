@@ -28,12 +28,10 @@
                             <x-sortable-th :sortable="false" class="text-right">Avg. Score</x-sortable-th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y divide-gray-300/30">
                         @foreach ($commonest as $bingo)
                             <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
-                                <td class="px-3 py-2 font-mono">
-                                    <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
-                                </td>
+                                <td class="px-3 py-2"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                                 <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->times_played }}</td>
                                 <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->average_score ?: '—' }}</td>
                             </tr>

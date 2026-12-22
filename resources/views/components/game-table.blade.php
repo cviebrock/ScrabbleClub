@@ -23,7 +23,7 @@
                 @endforeach
             </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100" @if ($sortable) data-sortable @endif>
+        <tbody class="divide-y divide-gray-300/30" @if ($sortable) data-sortable @endif>
             @foreach ($games as $game)
                 @php
                     $playerClass = $opponentClass = '';

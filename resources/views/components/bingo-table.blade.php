@@ -16,7 +16,7 @@
                 <x-sortable-th :sortable="$sortable" class="text-right">Score</x-sortable-th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100" @if ($sortable) data-sortable @endif>
+        <tbody class="divide-y divide-gray-300/30" @if ($sortable) data-sortable @endif>
             @foreach ($bingos as $bingo)
                 <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
                     @if ($showDate)
@@ -32,7 +32,7 @@
                             >{{ $bingo->player->full_name }}</a>
                         </td>
                     @endif
-                    <td class="px-3 py-2 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
+                    <td class="px-3 py-2"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                     <td class="px-3 py-2 text-right tabular-nums">{{ $bingo->score ?: '—' }}</td>
                 </tr>
             @endforeach

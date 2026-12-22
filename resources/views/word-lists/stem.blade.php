@@ -25,8 +25,8 @@
             @foreach ($rows as $letter => $row)
                 <tr class="odd:bg-white even:bg-gray-50">
                     <td class="px-3 py-1 align-top">{{ $letter }}</td>
-                    <td class="px-3 py-1 align-top font-mono">{{ strtoupper($row['alphagram']) }}</td>
-                    <td class="px-3 py-1 align-top font-mono">
+                    <td class="px-3 py-1 align-top">{{ strtoupper($row['alphagram']) }}</td>
+                    <td class="px-3 py-1 align-top">
                         @forelse ($row['words'] as $word)
                             {{ strtoupper($word) }}
                             @unless ($loop->last)

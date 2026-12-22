@@ -38,7 +38,7 @@
                 @foreach ([$qualified, $others] as $group)
                     @continue($group->isEmpty())
                     <tbody
-                        @if ($loop->first) data-sortable class="divide-y divide-gray-100" @else class="divide-y divide-gray-100 border-t-4 border-gray-300 text-gray-500" @endif
+                        @if ($loop->first) data-sortable class="divide-y divide-gray-300/30" @else class="divide-y divide-gray-300/30 border-t-4 border-gray-300 text-gray-500" @endif
                     >
                         @foreach ($group as $player)
                             @php

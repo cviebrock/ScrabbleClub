@@ -79,9 +79,7 @@ new class extends Component
                                 {{ \App\Support\DisplayDate::format($bingo->date) }}
                             </td>
                             <td class="px-3 py-1">{{ $bingo->player->full_name }}</td>
-                            <td class="px-3 py-1 font-mono">
-                                <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
-                            </td>
+                            <td class="px-3 py-1"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                             <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->score ?? '—' }}</td>
                             <td class="space-x-4 px-3 py-1 text-right whitespace-nowrap">
                                 <a href="{{ route('admin.bingos.edit', $bingo) }}">Edit</a>

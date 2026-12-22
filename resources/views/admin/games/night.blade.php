@@ -109,10 +109,10 @@
                 @foreach ($bingos as $bingo)
                     <tr @class(['odd:bg-white even:bg-gray-50' => $bingo->is_valid, 'bg-red-50' => ! $bingo->is_valid])>
                         <td class="px-3 py-1">{{ $bingo->player->full_name }}</td>
-                        <td class="px-3 py-1 font-mono">
+                        <td class="px-3 py-1">
                             {{ $bingo->word }}
                             @unless ($bingo->is_valid)
-                                <span class="font-sans text-xs text-red-700">(phoney)</span>
+                                <span class="text-xs text-red-700">(phoney)</span>
                             @endunless
                         </td>
                         <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->score ?? '—' }}</td>
