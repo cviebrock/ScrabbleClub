@@ -1,8 +1,10 @@
 <x-layouts.app :title="$player->full_name . ' | Games'">
-    <x-year-picker :year="$year" />
-
-    <x-page-header :title="'Games for ' . $player->full_name" />
-    <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
+    <x-page-header :title="'Games for ' . $player->full_name">
+        <x-slot:subtitle>{{ $year ? "For {$year}" : 'All games' }}</x-slot:subtitle>
+        <x-slot:actions>
+            <x-year-picker :year="$year" />
+        </x-slot:actions>
+    </x-page-header>
 
     <x-game-table :games="$games" :sorted-column="0" :sorted-descending="true" />
 

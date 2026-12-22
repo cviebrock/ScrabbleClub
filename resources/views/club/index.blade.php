@@ -1,8 +1,10 @@
 <x-layouts.app title="Club Statistics">
-    <x-year-picker :year="$year" :path="route('club')" />
-
-    <x-page-header title="Club Statistics" />
-    <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
+    <x-page-header title="Club Statistics">
+        <x-slot:subtitle>{{ $year ? "For {$year}" : 'All games' }}</x-slot:subtitle>
+        <x-slot:actions>
+            <x-year-picker :year="$year" :path="route('club')" />
+        </x-slot:actions>
+    </x-page-header>
 
     <h2 class="mb-2 text-2xl font-semibold">Overall Statistics</h2>
     <x-stat-table class="[&_td]:py-2 [&_th]:py-2 mb-8">

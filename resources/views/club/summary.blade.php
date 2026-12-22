@@ -1,23 +1,25 @@
 <x-layouts.app :title="'Game Night Summary | ' . \App\Support\DisplayDate::format($date)">
-    <form
-        method="GET"
-        action="{{ route('club.summary', $date) }}"
-        class="mb-6 flex items-center justify-end gap-2 text-sm print:hidden"
-        x-data
-        x-on:change="window.location = '{{ route('club.summary', 'DATE') }}'.replace('DATE', $event.target.value)"
-    >
-        <label for="date" class="text-gray-600">Show summary for</label>
-        <select id="date" class="rounded border border-gray-300 px-2 py-1">
-            @foreach ($dates as $option)
-                <option value="{{ $option }}" @selected($option === $date)>
-                    {{ \App\Support\DisplayDate::format($option) }}
-                </option>
-            @endforeach
-        </select>
-    </form>
-
-    <x-page-header title="Game Night Summary" />
-    <p class="-mt-4 mb-6 text-sm text-gray-500">For {{ \App\Support\DisplayDate::format($date) }}</p>
+    <x-page-header title="Game Night Summary">
+        <x-slot:subtitle>For {{ \App\Support\DisplayDate::format($date) }}</x-slot:subtitle>
+        <x-slot:actions>
+            <form
+                method="GET"
+                action="{{ route('club.summary', $date) }}"
+                class="flex items-center justify-end gap-2 text-sm print:hidden"
+                x-data
+                x-on:change="window.location = '{{ route('club.summary', 'DATE') }}'.replace('DATE', $event.target.value)"
+            >
+                <label for="date" class="text-gray-600">Show summary for</label>
+                <select id="date" class="rounded border border-gray-300 px-2 py-1">
+                    @foreach ($dates as $option)
+                        <option value="{{ $option }}" @selected($option === $date)>
+                            {{ \App\Support\DisplayDate::format($option) }}
+                        </option>
+                    @endforeach
+                </select>
+            </form>
+        </x-slot:actions>
+    </x-page-header>
 
     <h2 class="mb-2 text-2xl font-semibold">Overall Statistics</h2>
     <x-stat-table class="mb-8">

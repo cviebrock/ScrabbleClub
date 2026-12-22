@@ -50,7 +50,7 @@
 <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 antialiased">
     <x-navigation :menus="$menus" />
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 pb-16 sm:px-6">
         <x-flash />
 
         {{ $slot }}

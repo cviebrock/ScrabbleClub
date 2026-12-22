@@ -1,18 +1,19 @@
 <x-layouts.app title="Players">
-    <x-year-picker :year="$year" :all="false" />
-
-    <x-page-header title="Player Statistics" />
-
-    <p class="-mt-4 mb-6 text-sm text-gray-500">
-        For {{ $year }}
-        @if ($lastGame)
-            / As of
-            {{ \App\Support\DisplayDate::format($lastGame) }}
-        @endif
-        @if ($minimumGames)
-            / Minimum {{ $minimumGames }} {{ Str::plural('game', $minimumGames) }} played
-        @endif
-    </p>
+    <x-page-header title="Player Statistics">
+        <x-slot:subtitle>
+            For {{ $year }}
+            @if ($lastGame)
+                / As of
+                {{ \App\Support\DisplayDate::format($lastGame) }}
+            @endif
+            @if ($minimumGames)
+                / Minimum {{ $minimumGames }} {{ Str::plural('game', $minimumGames) }} played
+            @endif
+        </x-slot:subtitle>
+        <x-slot:actions>
+            <x-year-picker :year="$year" :all="false" />
+        </x-slot:actions>
+    </x-page-header>
 
     @if ($qualified->isEmpty() && $others->isEmpty())
         <p>There are no statistics available for this time period.</p>

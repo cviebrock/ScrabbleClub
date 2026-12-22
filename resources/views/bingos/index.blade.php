@@ -1,8 +1,10 @@
 <x-layouts.app title="Bingo Statistics">
-    <x-year-picker :year="$year" />
-
-    <x-page-header title="Bingo Statistics" />
-    <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
+    <x-page-header title="Bingo Statistics">
+        <x-slot:subtitle>{{ $year ? "For {$year}" : 'All games' }}</x-slot:subtitle>
+        <x-slot:actions>
+            <x-year-picker :year="$year" />
+        </x-slot:actions>
+    </x-page-header>
 
     @if ($overall['total'] === 0)
         <p>There are no statistics available for this time period.</p>

@@ -4,7 +4,7 @@
     $years = range(config('scrabble.current_year'), config('scrabble.first_year'));
 @endphp
 
-<form method="GET" class="mb-6 flex items-center justify-end gap-2 text-sm print:hidden">
+<form method="GET" class="flex items-center justify-end gap-2 text-sm print:hidden">
     @foreach (request()->except(['year', 'page']) as $name => $value)
         @if (is_scalar($value))
             <input type="hidden" name="{{ $name }}" value="{{ $value }}" />
@@ -15,9 +15,11 @@
     <select
         name="year"
         id="year"
-        @if ($path) onchange="window.location = '{{ $path }}' + (this.value ? '/' + this.value : '')" @else onchange="
-            this.form.submit()
-        " @endif
+        @if ($path)
+            onchange="window.location = '{{ $path }}' + (this.value ? '/' + this.value : '')"
+        @else
+            onchange="this.form.submit()"
+        @endif
         class="rounded border border-gray-300 px-2 py-1"
     >
         @if ($all)
