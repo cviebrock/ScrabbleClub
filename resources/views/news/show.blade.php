@@ -2,7 +2,7 @@
     <x-page-header :title="$news->title" />
 
     <p class="mb-6 text-sm text-gray-500">
-        Published {{ $news->date->format('d-M-Y') }} by {{ $news->author->name }}
+        Published {{ \App\Support\DisplayDate::format($news->date) }} by {{ $news->author->name }}
         @unless ($news->is_active)
             |
             <span class="font-semibold text-red-600">Inactive (only administrators can see this)</span>

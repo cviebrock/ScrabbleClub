@@ -75,7 +75,9 @@ new class extends Component
                             wire:key="bingo-{{ $bingo->id }}"
                             @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])
                         >
-                            <td class="px-3 py-1 whitespace-nowrap">{{ $bingo->date->format('d-M-Y') }}</td>
+                            <td class="px-3 py-1 whitespace-nowrap">
+                                {{ \App\Support\DisplayDate::format($bingo->date) }}
+                            </td>
                             <td class="px-3 py-1">{{ $bingo->player->full_name }}</td>
                             <td class="px-3 py-1 font-mono">
                                 <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}

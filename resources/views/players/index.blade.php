@@ -6,7 +6,8 @@
     <p class="-mt-4 mb-6 text-sm text-gray-500">
         For {{ $year }}
         @if ($lastGame)
-            / As of {{ \Illuminate\Support\Carbon::parse($lastGame)->format('d-M-Y') }}
+            / As of
+            {{ \App\Support\DisplayDate::format($lastGame) }}
         @endif
         @if ($minimumGames)
             / Minimum {{ $minimumGames }} {{ Str::plural('game', $minimumGames) }} played

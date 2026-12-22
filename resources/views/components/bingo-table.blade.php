@@ -21,7 +21,7 @@
                 <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
                     @if ($showDate)
                         <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $bingo->date->toDateString() }}">
-                            {{ $bingo->date->format('d-M-Y') }}
+                            {{ \App\Support\DisplayDate::format($bingo->date) }}
                         </td>
                     @endif
                     @if ($showPlayer)

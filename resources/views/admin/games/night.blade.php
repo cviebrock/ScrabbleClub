@@ -1,4 +1,4 @@
-@php($heading = $date->format('d-M-Y'))
+@php($heading = \App\Support\DisplayDate::format($date))
 <x-layouts.app :title="'Games for ' . $heading">
     <x-page-header :title="'Games for ' . $heading">
         <x-slot:actions>

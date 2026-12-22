@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\WordListRequest;
 use App\Models\Bingo;
 use App\Models\Word;
 use App\Models\WordList;
+use App\Support\DisplayDate;
 use App\Support\WordListFile;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -112,7 +113,7 @@ class WordListController extends Controller
             Number::format($summary['total']),
             Number::format($summary['added']),
             Number::format($summary['removed']),
-            $effective->format('d-M-Y'),
+            DisplayDate::format($effective),
         ));
     }
 

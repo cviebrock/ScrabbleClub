@@ -1,5 +1,5 @@
-<x-layouts.app :title="'Ratings for ' . $date->format('d-M-Y')">
-    <x-page-header :title="'Ratings for ' . $date->format('d-M-Y')">
+<x-layouts.app :title="'Ratings for ' . \App\Support\DisplayDate::format($date)">
+    <x-page-header :title="'Ratings for ' . \App\Support\DisplayDate::format($date)">
         <x-slot:actions>
             <form method="POST" action="{{ route('admin.games.ratings.update', $date->toDateString()) }}">
                 @csrf

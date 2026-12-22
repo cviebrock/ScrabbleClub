@@ -1,4 +1,4 @@
-<x-layouts.app :title="'Game Night Summary | ' . \Illuminate\Support\Carbon::parse($date)->format('d-M-Y')">
+<x-layouts.app :title="'Game Night Summary | ' . \App\Support\DisplayDate::format($date)">
     <form
         method="GET"
         action="{{ route('club.summary', $date) }}"
@@ -10,14 +10,14 @@
         <select id="date" class="rounded border border-gray-300 px-2 py-1">
             @foreach ($dates as $option)
                 <option value="{{ $option }}" @selected($option === $date)>
-                    {{ \Illuminate\Support\Carbon::parse($option)->format('d-M-Y') }}
+                    {{ \App\Support\DisplayDate::format($option) }}
                 </option>
             @endforeach
         </select>
     </form>
 
     <x-page-header title="Game Night Summary" />
-    <p class="-mt-4 mb-6 text-sm text-gray-500">For {{ \Illuminate\Support\Carbon::parse($date)->format('d-M-Y') }}</p>
+    <p class="-mt-4 mb-6 text-sm text-gray-500">For {{ \App\Support\DisplayDate::format($date) }}</p>
 
     <h2 class="mb-2 text-2xl font-semibold">Overall Statistics</h2>
     <x-stat-table class="mb-8">

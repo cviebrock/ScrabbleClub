@@ -19,7 +19,7 @@
         <tbody>
             @foreach ($news as $item)
                 <tr class="odd:bg-white even:bg-gray-50">
-                    <td class="px-3 py-1 whitespace-nowrap">{{ $item->date->format('d-M-Y') }}</td>
+                    <td class="px-3 py-1 whitespace-nowrap">{{ \App\Support\DisplayDate::format($item->date) }}</td>
                     <td class="px-3 py-1">
                         <a href="{{ route('news.show', [$item, $item->slug]) }}">{{ $item->title }}</a>
                     </td>

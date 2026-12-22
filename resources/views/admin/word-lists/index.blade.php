@@ -20,7 +20,7 @@
                         @endif
                     </td>
                     <td class="px-3 py-1">
-                        {{ $list->effective_date?->format('d-M-Y') ?? 'Not set' }}
+                        {{ \App\Support\DisplayDate::format($list->effective_date) ?? 'Not set' }}
                         @if ($list->effective_date?->isFuture())
                             <span class="text-gray-500">(upcoming)</span>
                         @endif

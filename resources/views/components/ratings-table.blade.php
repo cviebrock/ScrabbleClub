@@ -28,7 +28,7 @@
                         @endif
                         @if ($showDate)
                             <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $rating->date?->toDateString() }}">
-                                {{ $rating->date?->format('d-M-Y') }}
+                                {{ \App\Support\DisplayDate::format($rating->date) }}
                             </td>
                         @endif
                         <td class="px-3 py-1 text-right tabular-nums">{{ $rating->starting_rating }}</td>

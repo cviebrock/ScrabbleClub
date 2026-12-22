@@ -9,7 +9,7 @@
     </{{ $heading }}>
 
     <p class="text-sm text-gray-500">
-        {{ $news->date->format('d-M-Y') }}
+        {{ \App\Support\DisplayDate::format($news->date) }}
         @unless ($news->is_active)
             |
             <span class="font-semibold text-red-600">Inactive</span>

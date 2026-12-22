@@ -180,7 +180,7 @@ class StatisticsPagesTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Last Week’s Statistics')
-            ->assertSee('May 9, 2024')
+            ->assertSee('09-May-2024')
             ->assertSee(route('club.summary', '2024-05-09'), false);
     }
 

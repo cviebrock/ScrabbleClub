@@ -35,7 +35,7 @@
                 <tr class="odd:bg-white even:bg-gray-50">
                     @unless ($hideDate)
                         <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $game->date->toDateString() }}">
-                            {{ $game->date->format('d-M-Y') }}
+                            {{ \App\Support\DisplayDate::format($game->date) }}
                         </td>
                     @endunless
                     <td class="px-3 py-1 {{ $playerClass }}">

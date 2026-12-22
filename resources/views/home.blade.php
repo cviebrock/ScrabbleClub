@@ -26,7 +26,7 @@
             <aside class="space-y-5 self-start rounded-lg border border-sky-200 bg-sky-50 px-3 py-4 text-sm">
                 <h2 class="text-xl font-semibold">
                     Last Week’s Statistics
-                    <span class="block text-sm font-normal text-gray-500">{{ \Illuminate\Support\Carbon::parse($night->date)->format('M j, Y') }}</span>
+                    <span class="block text-sm font-normal text-gray-500">{{ \App\Support\DisplayDate::format($night->date) }}</span>
                 </h2>
 
                 <x-stat-table class="max-w-none">

@@ -34,7 +34,7 @@
                 @endphp
                 <tr class="odd:bg-white even:bg-gray-50">
                     <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $date }}">
-                        <a href="{{ route('admin.games.night', $date) }}">{{ \Illuminate\Support\Carbon::parse($date)->format('d-M-Y') }}</a>
+                        <a href="{{ route('admin.games.night', $date) }}">{{ \App\Support\DisplayDate::format($date) }}</a>
                     </td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ $night->players }}</td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ $night->complete_games }}</td>
