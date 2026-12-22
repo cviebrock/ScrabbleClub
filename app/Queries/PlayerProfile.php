@@ -43,10 +43,10 @@ class PlayerProfile
         $scored = fn (): Builder => $this->bingoQuery()->where('score', '>', 0);
 
         return [
-            'count' => $this->bingoQuery()->count(),
-            'phoney' => $this->bingoQuery()->where('is_valid', false)->count(),
-            'best' => $scored()->orderByDesc('score')->first(),
-            'worst' => $scored()->orderBy('score')->first(),
+            'count'       => $this->bingoQuery()->count(),
+            'phoney'      => $this->bingoQuery()->where('is_valid', false)->count(),
+            'best'        => $scored()->orderByDesc('score')->first(),
+            'worst'       => $scored()->orderBy('score')->first(),
             'best_phoney' => $scored()->where('is_valid', false)->orderByDesc('score')->first(),
         ];
     }
@@ -66,11 +66,11 @@ class PlayerProfile
             ->first();
 
         return [
-            'high_score' => $pick('player_score desc'),
-            'high_loss' => $pick('player_score desc', 'spread < 0'),
-            'low_score' => $pick('player_score asc'),
-            'best_win' => $pick('spread desc'),
-            'worst_loss' => $pick('spread asc'),
+            'high_score'    => $pick('player_score desc'),
+            'high_loss'     => $pick('player_score desc', 'spread < 0'),
+            'low_score'     => $pick('player_score asc'),
+            'best_win'      => $pick('spread desc'),
+            'worst_loss'    => $pick('spread asc'),
             'best_combined' => $pick('player_score + opponent_score desc'),
         ];
     }

@@ -72,7 +72,7 @@ class LegacyImporter
 
     private function wipe(): void
     {
-        DB::statement('TRUNCATE TABLE '.implode(', ', self::OWNED_TABLES).' RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE ' . implode(', ', self::OWNED_TABLES) . ' RESTART IDENTITY CASCADE');
     }
 
     private function importPlayers(LegacySource $source): void
@@ -143,10 +143,10 @@ class LegacyImporter
             }
 
             DB::table('users')->insert([
-                'id' => $id,
-                'name' => trim("{$player->firstname} {$player->lastname}"),
-                'email' => $player->email,
-                'password' => $this->transform->unusablePassword(),
+                'id'         => $id,
+                'name'       => trim("{$player->firstname} {$player->lastname}"),
+                'email'      => $player->email,
+                'password'   => $this->transform->unusablePassword(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -285,7 +285,7 @@ class LegacyImporter
 
             if ($bingo['is_valid'] === null) {
                 $bingo['is_valid'] = (new Bingo(['date' => $bingo['date'], 'word' => $bingo['word']]))->determineValidity();
-                $this->report->repaired('bingos', "Bingo {$bingo['id']} had no validity; worked out from the word list as ".($bingo['is_valid'] ? 'valid' : 'invalid').'.');
+                $this->report->repaired('bingos', "Bingo {$bingo['id']} had no validity; worked out from the word list as " . ($bingo['is_valid'] ? 'valid' : 'invalid') . '.');
             }
 
             $rows[] = $bingo;

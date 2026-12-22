@@ -19,12 +19,12 @@ class GameNightController extends Controller
         }
 
         return view('club.summary', [
-            'date' => $date,
-            'dates' => GameNightSummary::dates(),
+            'date'    => $date,
+            'dates'   => GameNightSummary::dates(),
             'overall' => $overall,
             'ratings' => $summary->ratings()->sortByDesc(fn ($rating): int => (int) $rating->ending_rating - (int) $rating->starting_rating)->values(),
-            'bingos' => $summary->bingos(),
-            'games' => $summary->games(),
+            'bingos'  => $summary->bingos(),
+            'games'   => $summary->games(),
         ]);
     }
 }

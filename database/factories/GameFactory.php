@@ -19,11 +19,11 @@ class GameFactory extends Factory
     public function definition(): array
     {
         return [
-            'date' => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
-            'player_id' => Player::factory(),
-            'opponent_id' => Player::factory(),
-            'player_score' => fake()->numberBetween(200, 550),
-            'opponent_score' => fake()->numberBetween(200, 550),
+            'date'             => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
+            'player_id'        => Player::factory(),
+            'opponent_id'      => Player::factory(),
+            'player_score'     => fake()->numberBetween(200, 550),
+            'opponent_score'   => fake()->numberBetween(200, 550),
             'matching_game_id' => null,
         ];
     }
@@ -36,11 +36,11 @@ class GameFactory extends Factory
     {
         return $this->afterCreating(function (Game $game): void {
             $mirror = Game::factory()->create([
-                'date' => $game->date,
-                'player_id' => $game->opponent_id,
-                'opponent_id' => $game->player_id,
-                'player_score' => $game->opponent_score,
-                'opponent_score' => $game->player_score,
+                'date'             => $game->date,
+                'player_id'        => $game->opponent_id,
+                'opponent_id'      => $game->player_id,
+                'player_score'     => $game->opponent_score,
+                'opponent_score'   => $game->player_score,
                 'matching_game_id' => $game->id,
             ]);
 

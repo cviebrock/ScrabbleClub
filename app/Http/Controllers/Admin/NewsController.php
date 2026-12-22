@@ -21,7 +21,7 @@ class NewsController extends Controller
     public function create(): View
     {
         return view('admin.news.form', [
-            'news' => new News(['date' => today(), 'author_id' => auth()->id(), 'is_active' => true]),
+            'news'    => new News(['date' => today(), 'author_id' => auth()->id(), 'is_active' => true]),
             'authors' => $this->authors(),
         ]);
     }

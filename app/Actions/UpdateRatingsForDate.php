@@ -35,7 +35,7 @@ class UpdateRatingsForDate
             foreach ($nights as $date => $rows) {
                 foreach (array_chunk($rows, 500) as $chunk) {
                     Rating::query()->insert(array_map(fn (array $row): array => $row + [
-                        'date' => $date,
+                        'date'       => $date,
                         'created_at' => $now,
                         'updated_at' => $now,
                     ], $chunk));
@@ -49,7 +49,7 @@ class UpdateRatingsForDate
     /**
      * Work out the ratings for every night from the date on, without saving anything.
      *
-     * @return array<string, list<array<string, int|float>>> Ratings rows for each night, keyed by date.
+     * @return array<string, list<array<string, float|int>>> Ratings rows for each night, keyed by date.
      */
     public function calculate(CarbonInterface $from): array
     {
@@ -107,7 +107,7 @@ class UpdateRatingsForDate
      * @param  iterable<object>  $games  The night's game rows.
      * @param  array<int, int>  $ratings
      * @param  array<int, int>  $completeGames
-     * @return list<array<string, int|float>>
+     * @return list<array<string, float|int>>
      */
     private function calculateNight(iterable $games, array &$ratings, array &$completeGames): array
     {

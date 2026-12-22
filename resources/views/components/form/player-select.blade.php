@@ -8,8 +8,19 @@
 @endphp
 
 <div class="space-y-1">
-    <label for="{{ $id }}" @class(['block text-sm font-medium text-gray-700', 'sr-only' => $hideLabel])>{{ $label }}</label>
-    <x-player-picker :id="$id" :name="$name" :players="$players" :selected="old($key, $value)" :limit="$limit" :invalid="$errors->has($key)" :attributes="$attributes->except('id')" />
+    <label
+        for="{{ $id }}"
+        @class(['block text-sm font-medium text-gray-700', 'sr-only' => $hideLabel])
+    >{{ $label }}</label>
+    <x-player-picker
+        :id="$id"
+        :name="$name"
+        :players="$players"
+        :selected="old($key, $value)"
+        :limit="$limit"
+        :invalid="$errors->has($key)"
+        :attributes="$attributes->except('id')"
+    />
     @error($key)
         <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror

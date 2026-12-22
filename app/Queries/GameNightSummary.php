@@ -48,7 +48,7 @@ class GameNightSummary
 
         return [
             'total_players' => (int) $row->total_players,
-            'total_games' => (int) $row->total_games,
+            'total_games'   => (int) $row->total_games,
             'average_score' => (float) $row->average_score,
         ];
     }

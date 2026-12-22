@@ -3,7 +3,8 @@
         <x-page-header title="New Games Entry" />
 
         <p class="mb-6 text-gray-600">
-            Enter the games one player reported. When the other player's entry arrives with the same scores, the two are matched automatically.
+            Enter the games one player reported. When the other player's entry arrives with the same scores, the two are
+            matched automatically.
         </p>
 
         <form method="POST" action="{{ route('admin.games.store') }}" class="space-y-6">
@@ -26,7 +27,7 @@
                 @enderror
 
                 <table class="w-full text-sm">
-                    <thead class="text-left text-xs uppercase tracking-wide text-gray-600">
+                    <thead class="text-left text-xs tracking-wide text-gray-600 uppercase">
                         <tr>
                             <th class="w-28 px-1 pb-1">Score</th>
                             <th class="px-1 pb-1">Opponent</th>
@@ -37,20 +38,37 @@
                         @for ($i = 0; $i < $rows; $i++)
                             <tr class="align-top">
                                 <td class="p-1">
-                                    <input type="number" name="games[{{ $i }}][player_score]" min="0" max="1000" value="{{ old("games.$i.player_score") }}"
-                                           aria-label="Score, game {{ $i + 1 }}"
-                                           @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.player_score"), 'border-red-500' => $errors->has("games.$i.player_score")])>
+                                    <input
+                                        type="number"
+                                        name="games[{{ $i }}][player_score]"
+                                        min="0"
+                                        max="1000"
+                                        value="{{ old("games.$i.player_score") }}"
+                                        aria-label="Score, game {{ $i + 1 }}"
+                                        @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.player_score"), 'border-red-500' => $errors->has("games.$i.player_score")])
+                                    />
                                     @error("games.$i.player_score")
                                         <p class="text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </td>
                                 <td class="p-1">
-                                    <x-form.player-select name="games[{{ $i }}][opponent_id]" label="Opponent, game {{ $i + 1 }}" :players="$players" hide-label />
+                                    <x-form.player-select
+                                        name="games[{{ $i }}][opponent_id]"
+                                        label="Opponent, game {{ $i + 1 }}"
+                                        :players="$players"
+                                        hide-label
+                                    />
                                 </td>
                                 <td class="p-1">
-                                    <input type="number" name="games[{{ $i }}][opponent_score]" min="0" max="1000" value="{{ old("games.$i.opponent_score") }}"
-                                           aria-label="Opponent's score, game {{ $i + 1 }}"
-                                           @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.opponent_score"), 'border-red-500' => $errors->has("games.$i.opponent_score")])>
+                                    <input
+                                        type="number"
+                                        name="games[{{ $i }}][opponent_score]"
+                                        min="0"
+                                        max="1000"
+                                        value="{{ old("games.$i.opponent_score") }}"
+                                        aria-label="Opponent's score, game {{ $i + 1 }}"
+                                        @class(['block w-full rounded border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500', 'border-gray-300' => ! $errors->has("games.$i.opponent_score"), 'border-red-500' => $errors->has("games.$i.opponent_score")])
+                                    />
                                     @error("games.$i.opponent_score")
                                         <p class="text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -61,9 +79,16 @@
                 </table>
             </fieldset>
 
-            <x-form.textarea name="bingos" label="Bingos" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
-                             placeholder="{{ $bingoPlaceholder }}"
-                             hint="Optional. A word and, if known, its score, separated by a space. Put each on its own line or separate them with commas. Scores are at least 55." />
+            <x-form.textarea
+                name="bingos"
+                label="Bingos"
+                rows="3"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="{{ $bingoPlaceholder }}"
+                hint="Optional. A word and, if known, its score, separated by a space. Put each on its own line or separate them with commas. Scores are at least 55."
+            />
 
             <div class="flex items-center gap-4">
                 <x-form.button>Save Games</x-form.button>

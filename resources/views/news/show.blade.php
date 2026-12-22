@@ -4,7 +4,8 @@
     <p class="mb-6 text-sm text-gray-500">
         Published {{ $news->date->format('d-M-Y') }} by {{ $news->author->name }}
         @unless ($news->is_active)
-            | <span class="font-semibold text-red-600">Inactive (only administrators can see this)</span>
+            |
+            <span class="font-semibold text-red-600">Inactive (only administrators can see this)</span>
         @endunless
     </p>
 

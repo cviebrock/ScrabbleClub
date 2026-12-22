@@ -23,16 +23,16 @@ class BingoStatisticsController extends Controller
         $stems = $analysis->stems();
 
         return view('bingos.index', [
-            'year' => $request->year(),
-            'overall' => $overall,
-            'best' => $statistics->best(),
-            'commonest' => $statistics->commonest(),
+            'year'       => $request->year(),
+            'overall'    => $overall,
+            'best'       => $statistics->best(),
+            'commonest'  => $statistics->commonest(),
             'alphagrams' => $stems[7] ?? [],
-            'stems' => [4 => $stems[4] ?? [], 5 => $stems[5] ?? [], 6 => $stems[6] ?? []],
-            'letters' => [
-                'letters' => array_map('strtoupper', array_keys($frequency)),
+            'stems'      => [4 => $stems[4] ?? [], 5 => $stems[5] ?? [], 6 => $stems[6] ?? []],
+            'letters'    => [
+                'letters'   => array_map('strtoupper', array_keys($frequency)),
                 'frequency' => array_values($frequency),
-                'tiles' => BingoAnalysis::TILE_DISTRIBUTION,
+                'tiles'     => BingoAnalysis::TILE_DISTRIBUTION,
             ],
             'tails' => $analysis->tails(),
         ]);

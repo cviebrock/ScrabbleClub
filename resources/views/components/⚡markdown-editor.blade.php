@@ -35,15 +35,21 @@ new class extends Component
 <div class="space-y-1">
     <label for="{{ $name }}" class="block text-sm font-medium text-gray-700">{{ $label }}</label>
 
-    <textarea name="{{ $name }}" id="{{ $name }}" rows="12" wire:model.live.debounce.400ms="body"
-              @class([
-                  'block w-full rounded border px-3 py-2 font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500',
-                  'border-gray-300' => $error === '',
-                  'border-red-500' => $error !== '',
-              ])></textarea>
+    <textarea
+        name="{{ $name }}"
+        id="{{ $name }}"
+        rows="12"
+        wire:model.live.debounce.400ms="body"
+        @class([
+            'block w-full rounded border px-3 py-2 font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500',
+            'border-gray-300' => $error === '',
+            'border-red-500'  => $error !== '',
+        ])
+    ></textarea>
 
     <p class="text-xs text-gray-500">
-        Written in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>. The preview updates as you type.
+        Written in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>. The preview
+        updates as you type.
     </p>
 
     @if ($error !== '')

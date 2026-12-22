@@ -14,9 +14,25 @@
 
             <x-form.input name="date" label="Date" type="date" :value="$game->date->toDateString()" required />
             <x-form.player-select name="player_id" label="Player" :players="$players" :value="$game->player_id" />
-            <x-form.input name="player_score" label="Player Score" type="number" min="0" max="1000" :value="$game->player_score" required />
+            <x-form.input
+                name="player_score"
+                label="Player Score"
+                type="number"
+                min="0"
+                max="1000"
+                :value="$game->player_score"
+                required
+            />
             <x-form.player-select name="opponent_id" label="Opponent" :players="$players" :value="$game->opponent_id" />
-            <x-form.input name="opponent_score" label="Opponent Score" type="number" min="0" max="1000" :value="$game->opponent_score" required />
+            <x-form.input
+                name="opponent_score"
+                label="Opponent Score"
+                type="number"
+                min="0"
+                max="1000"
+                :value="$game->opponent_score"
+                required
+            />
 
             <div class="flex items-center gap-4">
                 <x-form.button>Save Changes</x-form.button>

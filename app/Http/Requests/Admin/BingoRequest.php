@@ -14,15 +14,15 @@ class BingoRequest extends FormRequest
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
         return [
-            'date' => ['required', 'date'],
+            'date'      => ['required', 'date'],
             'player_id' => ['required', 'integer', 'exists:players,id'],
-            'word' => ['required', 'string', 'regex:/^[A-Za-z]+$/', 'min:2', 'max:15'],
-            'score' => ['nullable', 'integer', 'min:'.Bingo::MINIMUM_SCORE, 'max:1000'],
+            'word'      => ['required', 'string', 'regex:/^[A-Za-z]+$/', 'min:2', 'max:15'],
+            'score'     => ['nullable', 'integer', 'min:' . Bingo::MINIMUM_SCORE, 'max:1000'],
         ];
     }
 

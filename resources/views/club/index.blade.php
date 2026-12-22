@@ -10,8 +10,14 @@
         <x-stat-row label="Average Players per Date">
             {{ round($overall['players_per_date']) }}
             @if ($attendance->isNotEmpty())
-                <x-chart type="attendance" class="ml-3 inline-block align-middle" style="width: 220px" height="30px" aria-label="Attendance on each club night"
-                         :options="['points' => $attendance->map(fn ($night) => [$night->date, $night->players])->all()]" />
+                <x-chart
+                    type="attendance"
+                    class="ml-3 inline-block align-middle"
+                    style="width: 220px"
+                    height="30px"
+                    aria-label="Attendance on each club night"
+                    :options="['points' => $attendance->map(fn ($night) => [$night->date, $night->players])->all()]"
+                />
             @endif
         </x-stat-row>
         <x-stat-row label="Total Games Played">{{ $overall['total_games'] }}</x-stat-row>

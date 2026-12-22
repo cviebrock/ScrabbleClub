@@ -26,13 +26,13 @@ class PageSeeder extends Seeder
         return [
             'home' => [
                 'title' => 'Winnipeg Scrabble® Club #498',
-                'body' => <<<'MD'
+                'body'  => <<<'MD'
 The Winnipeg Scrabble® Club meets every Thursday evening 6:15 – 10:00 p.m. at the Canadian Mennonite University - South Campus, Room C09, 600 Shaftsbury Boulevard, Winnipeg, MB.
 MD,
             ],
             'about' => [
                 'title' => 'About the Club',
-                'body' => <<<'MD'
+                'body'  => <<<'MD'
 ## Location
 
 Winnipeg Scrabble® Club #498 is a member of the [North American Scrabble® Players Association](http://www.scrabbleplayers.org/) (NASPA).
@@ -64,7 +64,7 @@ MD,
             ],
             'privacy' => [
                 'title' => 'Privacy Policy',
-                'body' => 'The privacy policy for this site has not been written yet.',
+                'body'  => 'The privacy policy for this site has not been written yet.',
             ],
         ];
     }

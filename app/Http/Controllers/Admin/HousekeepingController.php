@@ -33,7 +33,7 @@ class HousekeepingController extends Controller
             ->when($year, fn ($query) => $query->whereRaw('extract(year from bingos.date) = ?', [$year]));
 
         $latest = $bingos()->max('bingos.date');
-        $filename = 'bingos-'.($year !== null ? "{$year}." : '').date('Ymd', strtotime((string) ($latest ?? 'now'))).'.csv';
+        $filename = 'bingos-' . ($year !== null ? "{$year}." : '') . date('Ymd', strtotime((string) ($latest ?? 'now'))) . '.csv';
 
         return response()->streamDownload(function () use ($bingos): void {
             $out = fopen('php://output', 'w');

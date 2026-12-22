@@ -97,7 +97,7 @@ class ResourceAdminTest extends TestCase
 
         $this->post(route('admin.resource-groups.resources.store', $group), [
             'title' => 'Rules', 'is_active' => '1',
-            'file' => UploadedFile::fake()->createWithContent('rules.pdf', 'pdf bytes'),
+            'file'  => UploadedFile::fake()->createWithContent('rules.pdf', 'pdf bytes'),
         ])->assertSessionHasNoErrors();
 
         $resource = Resource::firstOrFail();

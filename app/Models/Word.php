@@ -54,7 +54,7 @@ class Word extends Model
     {
         $query->whereIn(
             'alphagram',
-            array_map(fn (string $letter): string => self::alphagram($stem.$letter), range('a', 'z')),
+            array_map(fn (string $letter): string => self::alphagram($stem . $letter), range('a', 'z')),
         );
     }
 }

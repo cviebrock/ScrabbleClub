@@ -10,7 +10,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 
-#[Signature('ratings:recalculate {--from= : The first date to recalculate, as YYYY-MM-DD (default: the first night with games)}')]
+#[Signature('ratings:recalculate
+    {--from= : The first date to recalculate, as YYYY-MM-DD (default: the first night with games)}')]
 #[Description('Recalculate every rating from a date onwards, using only complete games')]
 class RecalculateRatings extends Command
 {

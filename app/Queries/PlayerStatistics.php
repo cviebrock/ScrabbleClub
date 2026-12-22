@@ -51,19 +51,19 @@ class PlayerStatistics
             $bingo = $bingos->get($row->id);
 
             return (object) [
-                'id' => (int) $row->id,
-                'full_name' => trim("{$row->firstname} {$row->lastname}"),
-                'games_played' => (int) $row->games_played,
-                'wins' => (int) $row->wins,
-                'ties' => (int) $row->ties,
-                'losses' => (int) $row->losses,
-                'average_score' => (int) $row->average_score,
+                'id'                     => (int) $row->id,
+                'full_name'              => trim("{$row->firstname} {$row->lastname}"),
+                'games_played'           => (int) $row->games_played,
+                'wins'                   => (int) $row->wins,
+                'ties'                   => (int) $row->ties,
+                'losses'                 => (int) $row->losses,
+                'average_score'          => (int) $row->average_score,
                 'average_opponent_score' => (int) $row->average_opponent_score,
-                'average_spread' => (int) $row->average_spread,
-                'best_score' => (int) $row->best_score,
-                'rating' => $ratings->get($row->id),
-                'bingos' => (int) ($bingo->played ?? 0),
-                'phoniness' => $bingo ? $bingo->phonies / $bingo->played : null,
+                'average_spread'         => (int) $row->average_spread,
+                'best_score'             => (int) $row->best_score,
+                'rating'                 => $ratings->get($row->id),
+                'bingos'                 => (int) ($bingo->played ?? 0),
+                'phoniness'              => $bingo ? $bingo->phonies / $bingo->played : null,
             ];
         });
 

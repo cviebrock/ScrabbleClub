@@ -9,10 +9,19 @@
             <x-form.input name="date" label="Date" type="date" :value="$bingo->date->toDateString()" required />
             <x-form.player-select name="player_id" label="Player" :players="$players" :value="$bingo->player_id" />
             <x-form.input name="word" label="Word" :value="$bingo->word" required class="font-mono uppercase" />
-            <x-form.input name="score" label="Score" type="number" min="55" max="1000" :value="$bingo->score" hint="Leave blank if the score is not known." />
+            <x-form.input
+                name="score"
+                label="Score"
+                type="number"
+                min="55"
+                max="1000"
+                :value="$bingo->score"
+                hint="Leave blank if the score is not known."
+            />
 
             <p class="text-sm text-gray-600">
-                Currently counted as {{ $bingo->is_valid ? 'valid' : 'a phoney' }}. This is checked against the word list again when you save.
+                Currently counted as {{ $bingo->is_valid ? 'valid' : 'a phoney' }}. This is checked against the word
+                list again when you save.
             </p>
 
             <div class="flex items-center gap-4">

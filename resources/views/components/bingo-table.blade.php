@@ -4,7 +4,7 @@
     <p class="mb-6 text-sm text-gray-500">No bingos.</p>
 @else
     <table {{ $attributes->merge(['x-data' => $sortable ? 'sortableTable' : null])->class('w-full border border-gray-300 text-sm') }}>
-        <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
+        <thead class="bg-gray-100 text-left text-xs tracking-wide text-gray-600 uppercase">
             <tr>
                 @if ($showDate)
                     <x-sortable-th :sortable="$sortable">Date</x-sortable-th>
@@ -20,10 +20,17 @@
             @foreach ($bingos as $bingo)
                 <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
                     @if ($showDate)
-                        <td class="whitespace-nowrap px-3 py-1" data-sort="{{ $bingo->date->toDateString() }}">{{ $bingo->date->format('d-M-Y') }}</td>
+                        <td class="px-3 py-1 whitespace-nowrap" data-sort="{{ $bingo->date->toDateString() }}">
+                            {{ $bingo->date->format('d-M-Y') }}
+                        </td>
                     @endif
                     @if ($showPlayer)
-                        <td class="px-3 py-1"><a href="{{ route('players.show', $bingo->player_id) }}" class="text-inherit">{{ $bingo->player->full_name }}</a></td>
+                        <td class="px-3 py-1">
+                            <a
+                                href="{{ route('players.show', $bingo->player_id) }}"
+                                class="text-inherit"
+                            >{{ $bingo->player->full_name }}</a>
+                        </td>
                     @endif
                     <td class="px-3 py-1 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->score ?: '—' }}</td>

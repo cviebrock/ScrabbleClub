@@ -22,8 +22,8 @@ class PlayerSeeder extends Seeder
 
             foreach ($night->chunk(2) as $pair) {
                 Game::factory()->matched()->create([
-                    'date' => $date,
-                    'player_id' => $pair->first()->id,
+                    'date'        => $date,
+                    'player_id'   => $pair->first()->id,
                     'opponent_id' => $pair->last()->id,
                 ]);
             }

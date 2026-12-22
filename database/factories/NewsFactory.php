@@ -17,12 +17,12 @@ class NewsFactory extends Factory
     public function definition(): array
     {
         return [
-            'date' => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
-            'title' => rtrim(fake()->sentence(5), '.'),
-            'body' => implode("\n\n", fake()->paragraphs(3)),
+            'date'      => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
+            'title'     => rtrim(fake()->sentence(5), '.'),
+            'body'      => implode("\n\n", fake()->paragraphs(3)),
             'author_id' => User::factory(),
             'is_active' => true,
-            'fb_album' => null,
+            'fb_album'  => null,
         ];
     }
 

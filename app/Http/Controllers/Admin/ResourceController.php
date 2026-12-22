@@ -18,7 +18,7 @@ class ResourceController extends Controller
     {
         return view('admin.resources.form', [
             'resource' => new Resource(['resource_group_id' => $resourceGroup->id, 'is_active' => true]),
-            'groups' => $this->groups(),
+            'groups'   => $this->groups(),
         ]);
     }
 
@@ -26,10 +26,10 @@ class ResourceController extends Controller
     {
         $resource = new Resource([
             'resource_group_id' => $resourceGroup->id,
-            'title' => $request->validated('title'),
-            'description' => $request->validated('description') ?? '',
-            'is_active' => $request->boolean('is_active'),
-            'url' => $this->storeUpload($request->file('file')) ?? $request->validated('url'),
+            'title'             => $request->validated('title'),
+            'description'       => $request->validated('description') ?? '',
+            'is_active'         => $request->boolean('is_active'),
+            'url'               => $this->storeUpload($request->file('file')) ?? $request->validated('url'),
         ]);
         $resource->sort_order = $resource->nextSortOrder();
         $resource->save();
@@ -45,9 +45,9 @@ class ResourceController extends Controller
     public function update(ResourceRequest $request, Resource $resource): RedirectResponse
     {
         $resource->fill([
-            'title' => $request->validated('title'),
+            'title'       => $request->validated('title'),
             'description' => $request->validated('description') ?? '',
-            'is_active' => $request->boolean('is_active'),
+            'is_active'   => $request->boolean('is_active'),
         ]);
 
         $newUrl = $this->storeUpload($request->file('file')) ?? $request->validated('url');
@@ -96,7 +96,7 @@ class ResourceController extends Controller
         $token = Str::random(32);
         $file->storeAs('resources', $token, 'local');
 
-        return 'file://'.$token.'/'.basename($file->getClientOriginalName());
+        return 'file://' . $token . '/' . basename($file->getClientOriginalName());
     }
 
     private function deleteStoredFile(Resource $resource): void

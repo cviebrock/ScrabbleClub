@@ -1,12 +1,13 @@
 <x-layouts.app title="Players">
     <x-page-header title="Players">
         <x-slot:actions>
-            <x-form.button type="button" onclick="window.location='{{ route('admin.players.create') }}'">Add Player</x-form.button>
+            <x-form.button type="button" onclick="window.location='{{ route('admin.players.create') }}'">
+                Add Player</x-form.button>
         </x-slot:actions>
     </x-page-header>
 
     <table x-data="sortableTable({ column: 0, descending: false })" class="w-full border border-gray-300 text-sm">
-        <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
+        <thead class="bg-gray-100 text-left text-xs tracking-wide text-gray-600 uppercase">
             <tr>
                 <x-sortable-th sorted="ascending">Last Name</x-sortable-th>
                 <x-sortable-th>First Name</x-sortable-th>
@@ -24,10 +25,13 @@
                     <td class="px-3 py-1">{{ $player->email ?? '—' }}</td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ $player->games_count }}</td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ $player->bingos_count }}</td>
-                    <td class="space-x-4 whitespace-nowrap px-3 py-1 text-right">
+                    <td class="space-x-4 px-3 py-1 text-right whitespace-nowrap">
                         <a href="{{ route('admin.players.edit', $player) }}">Edit</a>
                         @if ($player->games_count === 0 && $player->bingos_count === 0)
-                            <x-confirm-delete :action="route('admin.players.destroy', $player)" :message="'Delete '.$player->full_name.'?'" />
+                            <x-confirm-delete
+                                :action="route('admin.players.destroy', $player)"
+                                :message="'Delete ' . $player->full_name . '?'"
+                            />
                         @endif
                     </td>
                 </tr>

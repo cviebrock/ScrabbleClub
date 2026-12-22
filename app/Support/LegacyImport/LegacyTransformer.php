@@ -19,10 +19,10 @@ class LegacyTransformer
         $email = trim((string) ($row['email'] ?? ''));
 
         return [
-            'id' => (int) $row['id'],
+            'id'        => (int) $row['id'],
             'firstname' => trim((string) $row['firstname']),
-            'lastname' => trim((string) $row['lastname']),
-            'email' => $email === '' ? null : $email,
+            'lastname'  => trim((string) $row['lastname']),
+            'email'     => $email === '' ? null : $email,
             ...$this->timestamps($row),
         ];
     }
@@ -37,13 +37,13 @@ class LegacyTransformer
         $opponentScore = (int) $row['opponent_score'];
 
         return [
-            'id' => (int) $row['id'],
-            'date' => $this->date($row['date']),
-            'player_id' => (int) $row['player_id'],
-            'opponent_id' => (int) $row['opponent_id'],
-            'player_score' => $playerScore,
-            'opponent_score' => $opponentScore,
-            'spread' => $playerScore - $opponentScore,
+            'id'               => (int) $row['id'],
+            'date'             => $this->date($row['date']),
+            'player_id'        => (int) $row['player_id'],
+            'opponent_id'      => (int) $row['opponent_id'],
+            'player_score'     => $playerScore,
+            'opponent_score'   => $opponentScore,
+            'spread'           => $playerScore - $opponentScore,
             'matching_game_id' => null,
             ...$this->timestamps($row),
         ];
@@ -70,12 +70,12 @@ class LegacyTransformer
     public function bingo(array $row): array
     {
         return [
-            'id' => (int) $row['id'],
-            'date' => $this->date($row['date']),
+            'id'        => (int) $row['id'],
+            'date'      => $this->date($row['date']),
             'player_id' => (int) $row['player_id'],
-            'word' => mb_strtolower(trim((string) $row['word'])),
-            'score' => $row['score'] === null ? null : (int) $row['score'],
-            'is_valid' => $row['valid'] === null ? null : (bool) $row['valid'],
+            'word'      => mb_strtolower(trim((string) $row['word'])),
+            'score'     => $row['score'] === null ? null : (int) $row['score'],
+            'is_valid'  => $row['valid'] === null ? null : (bool) $row['valid'],
             ...$this->timestamps($row),
         ];
     }
@@ -89,13 +89,13 @@ class LegacyTransformer
         $album = trim((string) ($row['fb_album'] ?? ''));
 
         return [
-            'id' => (int) $row['id'],
-            'date' => $this->date($row['date']),
-            'title' => (string) $row['title'],
-            'body' => (string) $row['body'],
+            'id'        => (int) $row['id'],
+            'date'      => $this->date($row['date']),
+            'title'     => (string) $row['title'],
+            'body'      => (string) $row['body'],
             'author_id' => (int) $row['author_id'],
             'is_active' => (bool) $row['active'],
-            'fb_album' => in_array($album, ['', '0'], true) ? null : $album,
+            'fb_album'  => in_array($album, ['', '0'], true) ? null : $album,
             ...$this->timestamps($row),
         ];
     }
@@ -115,10 +115,10 @@ class LegacyTransformer
         }
 
         return [
-            'id' => (int) $row['id'],
-            'uri' => $uri === '' ? 'home' : $uri,
+            'id'    => (int) $row['id'],
+            'uri'   => $uri === '' ? 'home' : $uri,
             'title' => (string) $row['title'],
-            'body' => $body,
+            'body'  => $body,
             ...$this->timestamps($row),
         ];
     }
@@ -130,17 +130,17 @@ class LegacyTransformer
     public function rating(array $row): array
     {
         return [
-            'id' => (int) $row['id'],
-            'player_id' => (int) $row['player_id'],
-            'date' => $this->date($row['date'], nullable: true),
-            'starting_rating' => $row['starting_rating'],
-            'games_played' => $row['games_played'],
-            'games_won' => $row['games_won'],
+            'id'                      => (int) $row['id'],
+            'player_id'               => (int) $row['player_id'],
+            'date'                    => $this->date($row['date'], nullable: true),
+            'starting_rating'         => $row['starting_rating'],
+            'games_played'            => $row['games_played'],
+            'games_won'               => $row['games_won'],
             'total_opponents_ratings' => $row['total_opp_ratings'],
-            'k_factor' => $row['kfactor'],
-            'expected_wins' => $row['expected_wins'],
-            'performance_rating' => $row['performance_rating'],
-            'ending_rating' => $row['ending_rating'],
+            'k_factor'                => $row['kfactor'],
+            'expected_wins'           => $row['expected_wins'],
+            'performance_rating'      => $row['performance_rating'],
+            'ending_rating'           => $row['ending_rating'],
             ...$this->timestamps($row),
         ];
     }
@@ -152,8 +152,8 @@ class LegacyTransformer
     public function resourceGroup(array $row): array
     {
         return [
-            'id' => (int) $row['id'],
-            'name' => (string) $row['title'],
+            'id'         => (int) $row['id'],
+            'name'       => (string) $row['title'],
             'sort_order' => (int) $row['sort_order'],
             'is_private' => (bool) $row['private'],
             ...$this->timestamps($row),
@@ -167,13 +167,13 @@ class LegacyTransformer
     public function resource(array $row): array
     {
         return [
-            'id' => (int) $row['id'],
+            'id'                => (int) $row['id'],
             'resource_group_id' => (int) $row['resourcegroup_id'],
-            'title' => (string) $row['title'],
-            'description' => (string) ($row['description'] ?? ''),
-            'url' => (string) $row['url'],
-            'sort_order' => (int) $row['sort_order'],
-            'is_active' => (bool) $row['active'],
+            'title'             => (string) $row['title'],
+            'description'       => (string) ($row['description'] ?? ''),
+            'url'               => (string) $row['url'],
+            'sort_order'        => (int) $row['sort_order'],
+            'is_active'         => (bool) $row['active'],
             ...$this->timestamps($row),
         ];
     }

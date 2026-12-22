@@ -27,14 +27,14 @@ class ResourceRequest extends FormRequest
         $url = trim((string) $this->input('url'));
 
         if ($url !== '' && ! str_contains($url, '://')) {
-            $url = 'https://'.$url;
+            $url = 'https://' . $url;
         }
 
         $this->merge(['url' => $url === '' ? null : $url]);
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
@@ -42,10 +42,10 @@ class ResourceRequest extends FormRequest
         $keepsFile = $resource instanceof Resource && $resource->isFile();
 
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:5000'],
+            'title'             => ['required', 'string', 'max:255'],
+            'description'       => ['nullable', 'string', 'max:5000'],
             'resource_group_id' => [Rule::requiredIf($resource instanceof Resource), 'exists:resource_groups,id'],
-            'url' => [
+            'url'               => [
                 'nullable', 'string', 'url:http,https', 'max:255', 'prohibits:file',
                 Rule::requiredIf(! $keepsFile && ! $this->hasFile('file')),
             ],
@@ -67,7 +67,7 @@ class ResourceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'url.required' => 'Enter a URL or choose a file.',
+            'url.required'  => 'Enter a URL or choose a file.',
             'url.prohibits' => 'Enter a URL or choose a file, not both.',
         ];
     }

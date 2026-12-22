@@ -16,7 +16,7 @@ class ResourceGroupFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->words(2, true),
+            'name'       => fake()->unique()->words(2, true),
             'sort_order' => fake()->unique()->numberBetween(1, 1000),
             'is_private' => false,
         ];

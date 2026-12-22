@@ -33,7 +33,13 @@
 
     @if ($ratings->isNotEmpty())
         <h2 class="mb-2 text-2xl font-semibold">Club Rating</h2>
-        <x-chart type="rating" class="mb-8" aria-label="{{ $player->full_name }}'s club rating over time" height="300px" :options="$ratingChart" />
+        <x-chart
+            type="rating"
+            class="mb-8"
+            aria-label="{{ $player->full_name }}'s club rating over time"
+            height="300px"
+            :options="$ratingChart"
+        />
     @endif
 
     <h2 class="mb-2 text-2xl font-semibold">Bingos</h2>
@@ -50,19 +56,29 @@
     </x-stat-table>
 
     @foreach ([
-        'high_score' => ['High Score', null],
-        'high_loss' => ['High Loss', null],
-        'low_score' => ['Low Score', null],
-        'best_win' => ['Best Win', 'biggest positive spread'],
-        'worst_loss' => ['Worst Loss', 'biggest negative spread'],
+        'high_score'    => ['High Score', null],
+        'high_loss'     => ['High Loss', null],
+        'low_score'     => ['Low Score', null],
+        'best_win'      => ['Best Win', 'biggest positive spread'],
+        'worst_loss'    => ['Worst Loss', 'biggest negative spread'],
         'best_combined' => ['Best Combined', 'highest combined score'],
     ] as $key => [$heading, $note])
-        <h2 class="mb-2 text-2xl font-semibold">{{ $heading }} @if ($note)<span class="text-base font-normal text-gray-500">{{ $note }}</span>@endif</h2>
-        <x-game-table :games="collect([$highlights[$key]])->filter()" :combined="$key === 'best_combined'" :sortable="false" />
+        <h2 class="mb-2 text-2xl font-semibold">
+            {{ $heading }}
+            @if ($note)
+                <span class="text-base font-normal text-gray-500">{{ $note }}</span>
+            @endif
+        </h2>
+        <x-game-table
+            :games="collect([$highlights[$key]])->filter()"
+            :combined="$key === 'best_combined'"
+            :sortable="false"
+        />
     @endforeach
 
     <h2 class="mb-2 text-2xl font-semibold">One-on-One History</h2>
-    <div x-data="{
+    <div
+        x-data="{
             html: '',
             loading: false,
             async load(id) {
@@ -73,12 +89,17 @@
                 this.html = await response.text();
                 this.loading = false;
             },
-        }" @player-selected="load($event.detail.id)" class="mb-8">
+        }"
+        @player-selected="load($event.detail.id)"
+        class="mb-8"
+    >
         <label for="opponent" class="mr-2 text-sm text-gray-600">Versus</label>
         <x-player-picker id="opponent" :players="$opponents" wrapper-class="inline-block w-64 align-middle" />
         <span x-show="loading" x-cloak class="ml-2 text-sm text-gray-500">Loading…</span>
 
         <div class="mt-4" x-html="html" x-show="html" x-cloak></div>
-        <p class="mt-2 text-sm text-gray-500" x-show="! html && ! loading">Choose a player above to see your games against them.</p>
+        <p class="mt-2 text-sm text-gray-500" x-show="! html && ! loading">
+            Choose a player above to see your games against them.
+        </p>
     </div>
 </x-layouts.app>

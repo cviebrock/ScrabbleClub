@@ -19,7 +19,7 @@ class RatingCalculator
         return match (true) {
             $rating < 1800 => $thresholds[0],
             $rating < 2000 => $thresholds[1],
-            default => $thresholds[2],
+            default        => $thresholds[2],
         };
     }
 
@@ -38,14 +38,14 @@ class RatingCalculator
         $expectedWins = $gamesPlayed / (1 + 10 ** (($averageOpponent - $startingRating) / 400));
 
         return [
-            'starting_rating' => $startingRating,
-            'games_played' => $gamesPlayed,
-            'games_won' => $gamesWon,
+            'starting_rating'         => $startingRating,
+            'games_played'            => $gamesPlayed,
+            'games_won'               => $gamesWon,
             'total_opponents_ratings' => $totalOpponentsRatings,
-            'k_factor' => $kFactor,
-            'expected_wins' => $expectedWins,
-            'performance_rating' => (int) round($averageOpponent + 400 * $plusMinus / $gamesPlayed),
-            'ending_rating' => (int) round($startingRating + $kFactor * ($gamesWon - $expectedWins)),
+            'k_factor'                => $kFactor,
+            'expected_wins'           => $expectedWins,
+            'performance_rating'      => (int) round($averageOpponent + 400 * $plusMinus / $gamesPlayed),
+            'ending_rating'           => (int) round($startingRating + $kFactor * ($gamesWon - $expectedWins)),
         ];
     }
 }

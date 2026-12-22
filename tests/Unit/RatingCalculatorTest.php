@@ -14,14 +14,14 @@ class RatingCalculatorTest extends TestCase
     public static function kFactors(): array
     {
         return [
-            'new and low' => [0, 1000, 30],
+            'new and low'          => [0, 1000, 30],
             'new, just under 1800' => [49, 1799, 30],
-            'new, 1800' => [49, 1800, 24],
+            'new, 1800'            => [49, 1800, 24],
             'new, just under 2000' => [10, 1999, 24],
-            'new and 2000' => [10, 2000, 15],
-            'experienced and low' => [50, 1799, 20],
-            'experienced, 1800' => [50, 1800, 16],
-            'experienced, 2000' => [500, 2000, 10],
+            'new and 2000'         => [10, 2000, 15],
+            'experienced and low'  => [50, 1799, 20],
+            'experienced, 1800'    => [50, 1800, 16],
+            'experienced, 2000'    => [500, 2000, 10],
         ];
     }
 

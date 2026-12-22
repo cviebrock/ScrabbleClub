@@ -1,13 +1,15 @@
-<x-layouts.app :title="'Stem List - '.$stem.'+?'">
-    <x-page-header :title="'Stem List - '.$stem.'+?'" />
+<x-layouts.app :title="'Stem List - ' . $stem . '+?'">
+    <x-page-header :title="'Stem List - ' . $stem . '+?'" />
 
     <p class="mb-4 text-sm text-gray-600">
         Word list: <strong>{{ strtoupper($list->id) }}</strong>
         @if ($lists->count() > 1)
             (also:
             @foreach ($lists->reject(fn ($other) => $other->is($list)) as $other)
-                <a href="{{ route('word-lists.stem', [$stem, 'list' => $other->id]) }}">{{ strtoupper($other->id) }}</a>@unless ($loop->last), @endunless
-            @endforeach)
+                <a href="{{ route('word-lists.stem', [$stem, 'list' => $other->id]) }}">{{ strtoupper($other->id) }}</a>
+                @unless ($loop->last) , @endunless
+            @endforeach
+            )
         @endif
     </p>
 
@@ -26,7 +28,10 @@
                     <td class="px-3 py-1 align-top font-mono">{{ strtoupper($row['alphagram']) }}</td>
                     <td class="px-3 py-1 align-top font-mono">
                         @forelse ($row['words'] as $word)
-                            {{ strtoupper($word) }}@unless ($loop->last)<br>@endunless
+                            {{ strtoupper($word) }}
+                            @unless ($loop->last)
+                                <br />
+                            @endunless
                         @empty
                             -
                         @endforelse

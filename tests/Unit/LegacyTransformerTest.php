@@ -11,7 +11,7 @@ class LegacyTransformerTest extends TestCase
     public function test_players_are_trimmed_and_blank_emails_become_null(): void
     {
         $player = (new LegacyTransformer)->player([
-            'id' => '3', 'firstname' => 'Debra ', 'lastname' => ' Smith', 'email' => '',
+            'id'         => '3', 'firstname' => 'Debra ', 'lastname' => ' Smith', 'email' => '',
             'created_at' => '0000-00-00 00:00:00', 'updated_at' => null,
         ]);
 
@@ -25,7 +25,7 @@ class LegacyTransformerTest extends TestCase
     {
         $transformer = new LegacyTransformer;
         $row = [
-            'id' => 1, 'date' => '2024-04-25', 'player_id' => 18, 'opponent_id' => 129,
+            'id'           => 1, 'date' => '2024-04-25', 'player_id' => 18, 'opponent_id' => 129,
             'player_score' => 298, 'opponent_score' => 224, 'spread' => 99, 'matching_game' => 0,
         ];
 
@@ -96,8 +96,8 @@ class LegacyTransformerTest extends TestCase
         $transformer = new LegacyTransformer;
 
         $rating = $transformer->rating([
-            'id' => 1, 'player_id' => 2, 'date' => '0000-00-00', 'starting_rating' => 1200, 'games_played' => 4,
-            'games_won' => '2.00', 'total_opp_ratings' => 4800, 'kfactor' => 30, 'expected_wins' => '2.00',
+            'id'                 => 1, 'player_id' => 2, 'date' => '0000-00-00', 'starting_rating' => 1200, 'games_played' => 4,
+            'games_won'          => '2.00', 'total_opp_ratings' => 4800, 'kfactor' => 30, 'expected_wins' => '2.00',
             'performance_rating' => 1200, 'ending_rating' => 1200,
         ]);
         $this->assertSame(4800, $rating['total_opponents_ratings']);
@@ -105,7 +105,7 @@ class LegacyTransformerTest extends TestCase
         $this->assertNull($rating['date']);
 
         $resource = $transformer->resource([
-            'id' => 1, 'resourcegroup_id' => 3, 'title' => 'T', 'description' => null, 'url' => 'file://abc/x.pdf',
+            'id'     => 1, 'resourcegroup_id' => 3, 'title' => 'T', 'description' => null, 'url' => 'file://abc/x.pdf',
             'active' => 1, 'sort_order' => 2,
         ]);
         $this->assertSame(3, $resource['resource_group_id']);

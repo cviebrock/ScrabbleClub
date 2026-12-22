@@ -50,10 +50,10 @@ class MatchGame
     {
         return DB::transaction(function () use ($game): Game {
             $mirror = Game::create([
-                'date' => $game->date,
-                'player_id' => $game->opponent_id,
-                'opponent_id' => $game->player_id,
-                'player_score' => $game->opponent_score,
+                'date'           => $game->date,
+                'player_id'      => $game->opponent_id,
+                'opponent_id'    => $game->player_id,
+                'player_score'   => $game->opponent_score,
                 'opponent_score' => $game->player_score,
             ]);
 

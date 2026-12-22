@@ -1,0 +1,50 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "Pint/laravel_blade": true,
+        "binary_operator_spaces": {
+            "operators": {
+                "=>": "align_single_space_minimal"
+            }
+        },
+        "blank_line_before_statement": {
+            "statements": [
+                "case",
+                "continue",
+                "declare",
+                "default",
+                "return",
+                "throw",
+                "try",
+                "yield",
+                "yield_from"
+            ]
+        },
+        "class_definition": {
+            "multi_line_extends_each_single_line": true
+        },
+        "concat_space": {
+            "spacing": "one"
+        },
+        "empty_loop_body": {
+            "style": "braces"
+        },
+        "multiline_whitespace_before_semicolons": {
+            "strategy": "no_multi_line"
+        },
+        "no_superfluous_phpdoc_tags": {
+            "allow_mixed": true,
+            "remove_inheritdoc": false
+        },
+        "ordered_class_elements": {
+            "order": [
+                "use_trait"
+            ]
+        },
+        "phpdoc_types_order": {
+            "sort_algorithm": "alpha",
+            "null_adjustment": "always_last"
+        },
+        "yoda_style": false
+    }
+}

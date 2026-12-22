@@ -14,13 +14,13 @@ class ParseBingoListTest extends TestCase
     public static function lists(): array
     {
         return [
-            'nothing' => [null, []],
-            'blank' => ["  \n , \n", []],
-            'a word on its own' => ['Stoned', [['text' => 'Stoned', 'word' => 'stoned', 'score' => null]]],
-            'a word and a score' => ['stoned 72', [['text' => 'stoned 72', 'word' => 'stoned', 'score' => 72]]],
-            'a dash is not a separator' => ['shelter-68', [['text' => 'shelter-68', 'word' => null, 'score' => null]]],
+            'nothing'                          => [null, []],
+            'blank'                            => ["  \n , \n", []],
+            'a word on its own'                => ['Stoned', [['text' => 'Stoned', 'word' => 'stoned', 'score' => null]]],
+            'a word and a score'               => ['stoned 72', [['text' => 'stoned 72', 'word' => 'stoned', 'score' => 72]]],
+            'a dash is not a separator'        => ['shelter-68', [['text' => 'shelter-68', 'word' => null, 'score' => null]]],
             'a spaced dash is not a separator' => ['STONED - 72', [['text' => 'STONED - 72', 'word' => null, 'score' => null]]],
-            'commas and lines' => ["stoned 72, shelter\r\nplanet   68,", [
+            'commas and lines'                 => ["stoned 72, shelter\r\nplanet   68,", [
                 ['text' => 'stoned 72', 'word' => 'stoned', 'score' => 72],
                 ['text' => 'shelter', 'word' => 'shelter', 'score' => null],
                 ['text' => 'planet   68', 'word' => 'planet', 'score' => 68],

@@ -15,13 +15,13 @@ class HomeController extends Controller
         $night = $date === null ? null : new GameNightSummary($date);
 
         return view('home', [
-            'page' => Page::home(),
-            'night' => $night,
-            'nightOverall' => $night?->overall(),
-            'nightBingos' => $night?->bingos(),
-            'nightHighScores' => $night?->highScores(),
+            'page'                  => Page::home(),
+            'night'                 => $night,
+            'nightOverall'          => $night?->overall(),
+            'nightBingos'           => $night?->bingos(),
+            'nightHighScores'       => $night?->highScores(),
             'nightBestPerformances' => $night?->bestPerformances(),
-            'news' => News::query()->active()->latest('date')->latest('id')->limit(3)->get(),
+            'news'                  => News::query()->active()->latest('date')->latest('id')->limit(3)->get(),
         ]);
     }
 }

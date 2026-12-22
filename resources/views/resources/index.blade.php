@@ -3,9 +3,7 @@
 
     @forelse ($groups as $group)
         <section class="mb-8">
-            <h2 class="mb-2 text-2xl font-semibold">
-                {{ $group->name }}
-            </h2>
+            <h2 class="mb-2 text-2xl font-semibold">{{ $group->name }}</h2>
 
             <ul class="list-disc space-y-3 pl-6">
                 @foreach ($group->resources as $resource)

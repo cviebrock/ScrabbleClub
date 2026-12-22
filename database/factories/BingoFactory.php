@@ -17,11 +17,11 @@ class BingoFactory extends Factory
     public function definition(): array
     {
         return [
-            'date' => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
+            'date'      => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
             'player_id' => Player::factory(),
-            'word' => fake()->lexify(str_repeat('?', fake()->numberBetween(7, 8))),
-            'score' => fake()->numberBetween(60, 120),
-            'is_valid' => true,
+            'word'      => fake()->lexify(str_repeat('?', fake()->numberBetween(7, 8))),
+            'score'     => fake()->numberBetween(60, 120),
+            'is_valid'  => true,
         ];
     }
 

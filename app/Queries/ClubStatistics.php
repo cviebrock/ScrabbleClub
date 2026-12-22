@@ -25,12 +25,12 @@ class ClubStatistics
         $attendance = $this->attendance();
 
         return [
-            'total_games' => (int) $games->total_games,
-            'total_dates' => (int) $games->total_dates,
-            'average_score' => (float) $games->average_score,
+            'total_games'      => (int) $games->total_games,
+            'total_dates'      => (int) $games->total_dates,
+            'average_score'    => (float) $games->average_score,
             'players_per_date' => $attendance->isEmpty() ? 0.0 : $attendance->avg('players'),
-            'total_bingos' => (int) $bingos->total_bingos,
-            'valid_bingos' => (int) $bingos->valid_bingos,
+            'total_bingos'     => (int) $bingos->total_bingos,
+            'valid_bingos'     => (int) $bingos->valid_bingos,
         ];
     }
 
@@ -67,9 +67,9 @@ class ClubStatistics
             ->get();
 
         return [
-            'high_scores' => $top('player_score desc, opponent_score desc'),
-            'high_losses' => $top('opponent_score desc', 'spread > 0'),
-            'biggest_spreads' => $top('spread desc'),
+            'high_scores'      => $top('player_score desc, opponent_score desc'),
+            'high_losses'      => $top('opponent_score desc', 'spread > 0'),
+            'biggest_spreads'  => $top('spread desc'),
             'highest_combined' => $top('player_score + opponent_score desc', 'spread >= 0'),
         ];
     }

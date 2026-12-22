@@ -71,10 +71,10 @@ class GameController extends Controller
         abort_if($matched->isEmpty() && $unmatched->isEmpty(), 404);
 
         return view('admin.games.night', [
-            'date' => $night,
-            'matched' => $matched,
+            'date'      => $night,
+            'matched'   => $matched,
             'unmatched' => $unmatched,
-            'bingos' => Bingo::query()->with('player')->whereDate('date', $night)->orderBy('id')->get(),
+            'bingos'    => Bingo::query()->with('player')->whereDate('date', $night)->orderBy('id')->get(),
         ]);
     }
 
@@ -83,9 +83,9 @@ class GameController extends Controller
         $date = $request->query('date') ?? $request->session()->get('games.date') ?? $this->defaultDate()->toDateString();
 
         return view('admin.games.create', [
-            'date' => $date,
-            'players' => $this->players(),
-            'rows' => 8,
+            'date'             => $date,
+            'players'          => $this->players(),
+            'rows'             => 8,
             'bingoPlaceholder' => $this->bingoPlaceholder(),
         ]);
     }
@@ -99,16 +99,16 @@ class GameController extends Controller
 
         $request->session()->put('games.date', $date->toDateString());
 
-        $message = "Saved {$result['games']} ".Str::plural('game', $result['games'])." for {$player->full_name}";
+        $message = "Saved {$result['games']} " . Str::plural('game', $result['games']) . " for {$player->full_name}";
         $waiting = $result['games'] - $result['matched'];
-        $message .= " ({$result['matched']} matched".($waiting > 0 ? ", {$waiting} waiting for the other player's entry" : '').')';
+        $message .= " ({$result['matched']} matched" . ($waiting > 0 ? ", {$waiting} waiting for the other player's entry" : '') . ')';
 
         if ($result['bingos'] > 0) {
-            $message .= " and {$result['bingos']} ".Str::plural('bingo', $result['bingos']);
+            $message .= " and {$result['bingos']} " . Str::plural('bingo', $result['bingos']);
             $message .= $result['phonies'] > 0 ? " ({$result['phonies']} not in the word list, so counted as phonies)" : '';
         }
 
-        return redirect()->route('admin.games.create')->with('success', $message.'.');
+        return redirect()->route('admin.games.create')->with('success', $message . '.');
     }
 
     public function edit(Game $game): View
@@ -130,10 +130,10 @@ class GameController extends Controller
 
             if ($wasMatched) {
                 Game::query()->findOrFail($game->matching_game_id)->update([
-                    'date' => $data['date'],
-                    'player_id' => $data['opponent_id'],
-                    'opponent_id' => $data['player_id'],
-                    'player_score' => $data['opponent_score'],
+                    'date'           => $data['date'],
+                    'player_id'      => $data['opponent_id'],
+                    'opponent_id'    => $data['player_id'],
+                    'player_score'   => $data['opponent_score'],
                     'opponent_score' => $data['player_score'],
                 ]);
             } else {
@@ -148,7 +148,7 @@ class GameController extends Controller
             : ($game->matching_game_id === null ? 'Game updated. It is still waiting for a match.' : 'Game updated and matched with the other player’s entry.');
 
         return redirect()->route('admin.games.night', $game->date->toDateString())
-            ->with('success', $message.' Ratings from this night on may need recalculating.');
+            ->with('success', $message . ' Ratings from this night on may need recalculating.');
     }
 
     /**
@@ -179,7 +179,7 @@ class GameController extends Controller
             ? redirect()->route('admin.games.night', $date->toDateString())
             : redirect()->route('admin.games.index');
 
-        return $route->with('success', $message.' Ratings from this night on may need recalculating.');
+        return $route->with('success', $message . ' Ratings from this night on may need recalculating.');
     }
 
     /**
@@ -199,7 +199,7 @@ class GameController extends Controller
             ->inRandomOrder()
             ->limit(3)
             ->pluck('word')
-            ->map(fn (string $word): string => $word.' '.random_int(60, 100))
+            ->map(fn (string $word): string => $word . ' ' . random_int(60, 100))
             ->implode(', ');
     }
 

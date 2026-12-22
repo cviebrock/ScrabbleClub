@@ -1,7 +1,11 @@
 <x-layouts.app :title="$news->exists ? 'Edit news item' : 'New news item'">
     <x-page-header :title="$news->exists ? 'Edit news item' : 'New news item'" />
 
-    <form method="POST" action="{{ $news->exists ? route('admin.news.update', $news) : route('admin.news.store') }}" class="space-y-4">
+    <form
+        method="POST"
+        action="{{ $news->exists ? route('admin.news.update', $news) : route('admin.news.store') }}"
+        class="space-y-4"
+    >
         @csrf
         @if ($news->exists)
             @method('PUT')
@@ -14,7 +18,12 @@
 
         <x-form.input name="title" label="Title" :value="$news->title" required />
 
-        <livewire:markdown-editor name="body" label="Body" :body="old('body', $news->body ?? '')" :error="$errors->first('body')" />
+        <livewire:markdown-editor
+            name="body"
+            label="Body"
+            :body="old('body', $news->body ?? '')"
+            :error="$errors->first('body')"
+        />
 
         <x-form.checkbox name="is_active" label="Published" :checked="$news->is_active" />
 

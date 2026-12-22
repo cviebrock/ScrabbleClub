@@ -27,12 +27,12 @@ class StatisticsRequest extends FormRequest
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
         return [
-            'year' => ['nullable', 'integer', 'between:'.config('scrabble.first_year').','.config('scrabble.current_year')],
+            'year'      => ['nullable', 'integer', 'between:' . config('scrabble.first_year') . ',' . config('scrabble.current_year')],
             'min_games' => ['nullable', 'integer', 'min:0', 'max:10000'],
         ];
     }

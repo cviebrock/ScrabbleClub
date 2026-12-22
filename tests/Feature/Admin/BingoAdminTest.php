@@ -64,7 +64,7 @@ class BingoAdminTest extends TestCase
 
         $this->put(route('admin.bingos.update', $bingo), [
             'date' => '2024-05-02', 'player_id' => $player->id, 'word' => 'stonde', 'score' => '',
-        ])->assertSessionHas('success', fn (string $message) => str_contains($message, 'not a valid bingo according to the '.mb_strtoupper($list->id).' wordlist'));
+        ])->assertSessionHas('success', fn (string $message) => str_contains($message, 'not a valid bingo according to the ' . mb_strtoupper($list->id) . ' wordlist'));
 
         $this->assertFalse($bingo->fresh()->is_valid);
         $this->assertNull($bingo->fresh()->score);

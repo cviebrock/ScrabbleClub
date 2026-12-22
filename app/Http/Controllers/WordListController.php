@@ -40,16 +40,16 @@ class WordListController extends Controller
 
         $rows = collect(range('a', 'z'))->mapWithKeys(fn (string $letter): array => [
             strtoupper($letter) => [
-                'alphagram' => Word::alphagram($stem.$letter),
-                'words' => $wordsByAlphagram->get(Word::alphagram($stem.$letter), collect())->values(),
+                'alphagram' => Word::alphagram($stem . $letter),
+                'words'     => $wordsByAlphagram->get(Word::alphagram($stem . $letter), collect())->values(),
             ],
         ]);
 
         return view('word-lists.stem', [
-            'stem' => strtoupper($stem),
-            'list' => $list,
+            'stem'  => strtoupper($stem),
+            'list'  => $list,
             'lists' => WordList::query()->whereNotNull('effective_date')->orderBy('effective_date')->get(),
-            'rows' => $rows,
+            'rows'  => $rows,
         ]);
     }
 }

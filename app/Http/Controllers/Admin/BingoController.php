@@ -24,7 +24,7 @@ class BingoController extends Controller
     public function edit(Bingo $bingo): View
     {
         return view('admin.bingos.form', [
-            'bingo' => $bingo,
+            'bingo'   => $bingo,
             'players' => Player::query()->alphabetical()->get(['id', 'firstname', 'lastname']),
         ]);
     }

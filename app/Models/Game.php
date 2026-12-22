@@ -37,10 +37,10 @@ class Game extends Model
     protected function casts(): array
     {
         return [
-            'date' => 'date',
-            'player_score' => 'integer',
+            'date'           => 'date',
+            'player_score'   => 'integer',
             'opponent_score' => 'integer',
-            'spread' => 'integer',
+            'spread'         => 'integer',
         ];
     }
 

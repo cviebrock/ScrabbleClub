@@ -50,7 +50,7 @@ class Resource extends Model
     {
         return [
             'sort_order' => 'integer',
-            'is_active' => 'boolean',
+            'is_active'  => 'boolean',
         ];
     }
 
@@ -81,7 +81,7 @@ class Resource extends Model
      */
     public function filePath(): string
     {
-        return 'resources/'.$this->fileToken();
+        return 'resources/' . $this->fileToken();
     }
 
     /**

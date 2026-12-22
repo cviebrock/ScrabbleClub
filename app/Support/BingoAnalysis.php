@@ -199,19 +199,19 @@ class BingoAnalysis
                     if ($count / $secondSum < 0.15) {
                         $otherThird += $count;
                     } else {
-                        $leaves[] = $this->node(strtoupper($thirdLetter.$secondLetter.$last), $index, 3, value: $count);
+                        $leaves[] = $this->node(strtoupper($thirdLetter . $secondLetter . $last), $index, 3, value: $count);
                     }
                 }
 
                 if ($otherThird > 0) {
-                    $leaves[] = $this->otherSlice('~'.strtoupper($secondLetter.$last), 3, $otherThird);
+                    $leaves[] = $this->otherSlice('~' . strtoupper($secondLetter . $last), 3, $otherThird);
                 }
 
-                $children[] = $this->node(strtoupper($secondLetter.$last), $index, 2, children: $leaves);
+                $children[] = $this->node(strtoupper($secondLetter . $last), $index, 2, children: $leaves);
             }
 
             if ($otherSecond > 0) {
-                $children[] = $this->otherSlice('~'.strtoupper($last), 2, $otherSecond);
+                $children[] = $this->otherSlice('~' . strtoupper($last), 2, $otherSecond);
             }
 
             $tree[] = $this->node(strtoupper($last), $index, 1, children: $children);
@@ -247,7 +247,7 @@ class BingoAnalysis
             return $this->node($name, 0, $level, value: $value);
         }
 
-        return $this->node($name, 0, $level, children: [$this->otherSlice('~'.$name, $level + 1, $value)]);
+        return $this->node($name, 0, $level, children: [$this->otherSlice('~' . $name, $level + 1, $value)]);
     }
 
     /**
@@ -257,10 +257,10 @@ class BingoAnalysis
     private function node(string $name, int $index, int $level, ?int $value = null, ?array $children = null): array
     {
         return array_filter([
-            'name' => $name,
-            'value' => $value,
+            'name'      => $name,
+            'value'     => $value,
             'itemStyle' => ['color' => self::color($index, $level)],
-            'children' => $children,
+            'children'  => $children,
         ], fn (mixed $part): bool => $part !== null);
     }
 

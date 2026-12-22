@@ -10,7 +10,7 @@
             @endif
 
             @if ($news->isNotEmpty())
-                <h2 class="mb-4 mt-10 border-b border-gray-300 pb-1 text-2xl font-semibold">Latest News</h2>
+                <h2 class="mt-10 mb-4 border-b border-gray-300 pb-1 text-2xl font-semibold">Latest News</h2>
 
                 <div class="space-y-8">
                     @foreach ($news as $item)
@@ -42,8 +42,10 @@
                             <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBingos as $bingo)
                                     <tr @class(['bg-red-100' => ! $bingo->is_valid])>
-                                        <td class="whitespace-nowrap py-1 pr-2">{{ $bingo->player->full_name }}</td>
-                                        <td class="py-1 pr-2 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
+                                        <td class="py-1 pr-2 whitespace-nowrap">{{ $bingo->player->full_name }}</td>
+                                        <td class="py-1 pr-2 font-mono">
+                                            <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
+                                        </td>
                                         <td class="py-1 text-right tabular-nums">{{ $bingo->score }}</td>
                                     </tr>
                                 @endforeach
@@ -73,10 +75,16 @@
                             <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBestPerformances as $rating)
                                     <tr>
-                                        <td class="whitespace-nowrap py-1 pr-2">{{ $rating->player->full_name }}</td>
-                                        <td class="whitespace-nowrap py-1 pr-2 tabular-nums">{{ number_format($rating->games_won, 1) }}-{{ number_format($rating->games_played - $rating->games_won, 1) }}</td>
-                                        <td class="py-1 pr-2 text-right tabular-nums">{{ sprintf('%+d', $rating->delta) }}</td>
-                                        <td class="py-1 text-right tabular-nums text-gray-500">{{ $rating->performance_rating }}</td>
+                                        <td class="py-1 pr-2 whitespace-nowrap">{{ $rating->player->full_name }}</td>
+                                        <td class="py-1 pr-2 whitespace-nowrap tabular-nums">
+                                            {{ number_format($rating->games_won, 1) }}-{{ number_format($rating->games_played - $rating->games_won, 1) }}
+                                        </td>
+                                        <td class="py-1 pr-2 text-right tabular-nums">
+                                            {{ sprintf('%+d', $rating->delta) }}
+                                        </td>
+                                        <td class="py-1 text-right text-gray-500 tabular-nums">
+                                            {{ $rating->performance_rating }}
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -84,7 +92,10 @@
                     </div>
                 @endif
 
-                <a href="{{ route('club.summary', $night->date) }}" class="inline-block rounded bg-sky-600 px-3 py-1.5 font-medium text-white no-underline hover:bg-sky-700 hover:no-underline">Weekly Summaries →</a>
+                <a
+                    href="{{ route('club.summary', $night->date) }}"
+                    class="inline-block rounded bg-sky-600 px-3 py-1.5 font-medium text-white no-underline hover:bg-sky-700 hover:no-underline"
+                >Weekly Summaries →</a>
             </aside>
         @endif
     </div>

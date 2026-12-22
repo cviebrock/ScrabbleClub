@@ -29,9 +29,9 @@ class NewsAdminTest extends TestCase
     {
         return array_merge([
             'author_id' => $this->admin->id,
-            'date' => '2026-11-05',
-            'title' => 'A tournament',
-            'body' => 'Some **news**.',
+            'date'      => '2026-11-05',
+            'title'     => 'A tournament',
+            'body'      => 'Some **news**.',
             'is_active' => '1',
         ], $overrides);
     }
@@ -55,7 +55,7 @@ class NewsAdminTest extends TestCase
     {
         $this->get(route('admin.news.create'))
             ->assertOk()
-            ->assertSee('<option value="'.$this->admin->id.'" selected>', false);
+            ->assertSee('<option value="' . $this->admin->id . '" selected>', false);
     }
 
     public function test_every_field_is_required_and_the_author_must_exist(): void

@@ -24,8 +24,8 @@ class ParseBingoList
 
             if (preg_match('/^([A-Za-z]+)(?:\s+(\d+))?$/', $text, $matches) === 1) {
                 $entries[] = [
-                    'text' => $text,
-                    'word' => mb_strtolower($matches[1]),
+                    'text'  => $text,
+                    'word'  => mb_strtolower($matches[1]),
                     'score' => isset($matches[2]) ? (int) $matches[2] : null,
                 ];
             } else {

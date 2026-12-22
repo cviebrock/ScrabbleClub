@@ -13,7 +13,7 @@ class PlayerBingoController extends Controller
     {
         return view('players.bingos', [
             'player' => $player,
-            'year' => $request->year(),
+            'year'   => $request->year(),
             'bingos' => (new PlayerProfile($player, $request->year()))->bingoList(),
         ]);
     }

@@ -1,7 +1,7 @@
 @props(['rows', 'heading', 'sortable' => false])
 
 <table @if ($sortable) x-data="sortableTable" @endif class="w-full border border-gray-300 text-sm">
-    <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
+    <thead class="bg-gray-100 text-left text-xs tracking-wide text-gray-600 uppercase">
         <tr>
             <x-sortable-th :sortable="$sortable">{{ $heading }}</x-sortable-th>
             <x-sortable-th :sortable="$sortable" class="text-right">Times Played</x-sortable-th>

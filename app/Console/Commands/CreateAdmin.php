@@ -12,7 +12,10 @@ use Illuminate\Validation\Rules\Password;
 use function Laravel\Prompts\password;
 use function Laravel\Prompts\text;
 
-#[Signature('app:create-admin {email? : The administrator\'s email address} {--name= : Their name (new users only)} {--password= : Their password (prompted for when omitted)}')]
+#[Signature('app:create-admin
+    {email? : The administrator\'s email address}
+    {--name= : Their name (new users only)}
+    {--password= : Their password (prompted for when omitted)}')]
 #[Description('Create an administrator, or set a new password for an existing one')]
 class CreateAdmin extends Command
 {

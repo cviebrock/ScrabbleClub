@@ -21,7 +21,7 @@
             <div>
                 <h2 class="mb-2 text-2xl font-semibold">Common Bingos</h2>
                 <table class="w-full border border-gray-300 text-sm">
-                    <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
+                    <thead class="bg-gray-100 text-left text-xs tracking-wide text-gray-600 uppercase">
                         <tr>
                             <x-sortable-th :sortable="false">Bingo</x-sortable-th>
                             <x-sortable-th :sortable="false" class="text-right">Times Played</x-sortable-th>
@@ -31,7 +31,9 @@
                     <tbody>
                         @foreach ($commonest as $bingo)
                             <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
-                                <td class="px-3 py-1 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
+                                <td class="px-3 py-1 font-mono">
+                                    <x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}
+                                </td>
                                 <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->times_played }}</td>
                                 <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->average_score ?: '—' }}</td>
                             </tr>
@@ -57,9 +59,21 @@
         </div>
 
         <h2 class="mb-2 text-2xl font-semibold">Letter Frequency</h2>
-        <x-chart type="letters" class="mb-8" height="350px" aria-label="How often each letter appears in bingos" :options="$letters" />
+        <x-chart
+            type="letters"
+            class="mb-8"
+            height="350px"
+            aria-label="How often each letter appears in bingos"
+            :options="$letters"
+        />
 
         <h2 class="mb-2 text-2xl font-semibold">Common Endings</h2>
-        <x-chart type="tails" class="mb-8" height="640px" aria-label="The most common endings of bingos" :options="$tails" />
+        <x-chart
+            type="tails"
+            class="mb-8"
+            height="640px"
+            aria-label="The most common endings of bingos"
+            :options="$tails"
+        />
     @endif
 </x-layouts.app>

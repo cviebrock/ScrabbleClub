@@ -38,9 +38,9 @@ class GameAdminTest extends TestCase
     private function entry(array $overrides = []): array
     {
         return [
-            'date' => '2026-03-05',
+            'date'      => '2026-03-05',
             'player_id' => $this->alice->id,
-            'games' => [
+            'games'     => [
                 ['opponent_id' => $this->bob->id, 'player_score' => 400, 'opponent_score' => 300],
                 ['opponent_id' => '', 'player_score' => '', 'opponent_score' => ''],
             ],
@@ -84,7 +84,7 @@ class GameAdminTest extends TestCase
         $this->post(route('admin.games.store'), $this->entry());
         $this->post(route('admin.games.store'), $this->entry([
             'player_id' => $this->bob->id,
-            'games' => [['opponent_id' => $this->alice->id, 'player_score' => 300, 'opponent_score' => 400]],
+            'games'     => [['opponent_id' => $this->alice->id, 'player_score' => 300, 'opponent_score' => 400]],
         ]))->assertSessionHas('success');
 
         [$first, $second] = Game::orderBy('id')->get();
@@ -98,7 +98,7 @@ class GameAdminTest extends TestCase
         $this->post(route('admin.games.store'), $this->entry());
         $this->post(route('admin.games.store'), $this->entry([
             'player_id' => $this->bob->id,
-            'games' => [['opponent_id' => $this->alice->id, 'player_score' => 301, 'opponent_score' => 400]],
+            'games'     => [['opponent_id' => $this->alice->id, 'player_score' => 301, 'opponent_score' => 400]],
         ]));
 
         $this->assertSame(2, Game::whereNull('matching_game_id')->count());
@@ -114,7 +114,7 @@ class GameAdminTest extends TestCase
         ]));
         $this->post(route('admin.games.store'), $this->entry([
             'player_id' => $this->bob->id,
-            'games' => [['opponent_id' => $this->alice->id, 'player_score' => 300, 'opponent_score' => 400]],
+            'games'     => [['opponent_id' => $this->alice->id, 'player_score' => 300, 'opponent_score' => 400]],
         ]));
 
         $this->assertSame(2, Game::whereNotNull('matching_game_id')->count());
@@ -144,9 +144,9 @@ class GameAdminTest extends TestCase
         $this->post(route('admin.games.store'), $this->entry(['games' => []]))->assertSessionHasErrors('games');
 
         $this->post(route('admin.games.store'), $this->entry([
-            'date' => '5 March',
+            'date'      => '5 March',
             'player_id' => 999999,
-            'games' => [
+            'games'     => [
                 ['opponent_id' => $this->alice->id, 'player_score' => 400, 'opponent_score' => 300],
                 ['opponent_id' => $this->bob->id, 'player_score' => '', 'opponent_score' => 'x'],
             ],
@@ -334,7 +334,7 @@ class GameAdminTest extends TestCase
         $game = Game::factory()->matched()->create(['date' => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id, 'player_score' => 400, 'opponent_score' => 300]);
 
         $this->put(route('admin.games.update', $game), [
-            'date' => '2026-03-12', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id,
+            'date'         => '2026-03-12', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id,
             'player_score' => 410, 'opponent_score' => 305,
         ])->assertRedirect(route('admin.games.night', '2026-03-12'));
 
@@ -353,7 +353,7 @@ class GameAdminTest extends TestCase
         $game = Game::factory()->create(['date' => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id, 'player_score' => 401, 'opponent_score' => 300]);
 
         $this->put(route('admin.games.update', $game), [
-            'date' => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id,
+            'date'         => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->bob->id,
             'player_score' => 400, 'opponent_score' => 300,
         ])->assertRedirect();
 
@@ -366,7 +366,7 @@ class GameAdminTest extends TestCase
         $game = Game::factory()->create();
 
         $this->put(route('admin.games.update', $game), [
-            'date' => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->alice->id,
+            'date'         => '2026-03-05', 'player_id' => $this->alice->id, 'opponent_id' => $this->alice->id,
             'player_score' => 400, 'opponent_score' => 300,
         ])->assertSessionHasErrors('opponent_id');
     }

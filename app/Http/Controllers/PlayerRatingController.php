@@ -12,8 +12,8 @@ class PlayerRatingController extends Controller
     public function __invoke(Player $player, StatisticsRequest $request): View
     {
         return view('players.ratings', [
-            'player' => $player,
-            'year' => $request->year(),
+            'player'  => $player,
+            'year'    => $request->year(),
             'ratings' => (new PlayerProfile($player, $request->year()))->ratings(),
         ]);
     }

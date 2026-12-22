@@ -45,9 +45,9 @@ class WordListAdminTest extends TestCase
     private function upload(string $contents, array $overrides = []): TestResponse
     {
         return $this->post(route('admin.word-lists.store'), [
-            'list' => 'wow28',
+            'list'           => 'wow28',
             'effective_date' => '2028-01-01',
-            'file' => UploadedFile::fake()->createWithContent('words.txt', $contents),
+            'file'           => UploadedFile::fake()->createWithContent('words.txt', $contents),
             ...$overrides,
         ]);
     }

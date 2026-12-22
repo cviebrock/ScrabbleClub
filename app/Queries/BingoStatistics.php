@@ -23,11 +23,11 @@ class BingoStatistics
         $total = (int) $row->total;
 
         return [
-            'total' => $total,
+            'total'         => $total,
             'average_score' => (float) $row->average_score,
-            'valid' => (int) $row->valid,
-            'phonies' => $total - (int) $row->valid,
-            'phoniness' => $total === 0 ? 0.0 : 100 * (1 - $row->valid / $total),
+            'valid'         => (int) $row->valid,
+            'phonies'       => $total - (int) $row->valid,
+            'phoniness'     => $total === 0 ? 0.0 : 100 * (1 - $row->valid / $total),
         ];
     }
 
@@ -56,10 +56,10 @@ class BingoStatistics
             ->selectRaw('word, count(*) as times_played, round(avg(score)) as average_score, bool_and(is_valid) as is_valid')
             ->get()
             ->map(fn (object $row): object => (object) [
-                'word' => mb_strtoupper($row->word),
-                'times_played' => (int) $row->times_played,
+                'word'          => mb_strtoupper($row->word),
+                'times_played'  => (int) $row->times_played,
                 'average_score' => $row->average_score === null ? null : (int) $row->average_score,
-                'is_valid' => (bool) $row->is_valid,
+                'is_valid'      => (bool) $row->is_valid,
             ]);
 
         return $commonest;

@@ -28,14 +28,14 @@ class PlayerVersusController extends Controller
         $played = $games->count();
 
         return view('players.versus', [
-            'games' => $games,
-            'played' => $played,
-            'wins' => $wins,
-            'ties' => $ties,
-            'losses' => $played - $wins - $ties,
-            'averageScore' => $played ? round($games->avg('player_score')) : null,
+            'games'          => $games,
+            'played'         => $played,
+            'wins'           => $wins,
+            'ties'           => $ties,
+            'losses'         => $played - $wins - $ties,
+            'averageScore'   => $played ? round($games->avg('player_score')) : null,
             'averageAgainst' => $played ? round($games->avg('opponent_score')) : null,
-            'averageSpread' => $played ? round($games->avg('spread')) : null,
+            'averageSpread'  => $played ? round($games->avg('spread')) : null,
         ]);
     }
 }

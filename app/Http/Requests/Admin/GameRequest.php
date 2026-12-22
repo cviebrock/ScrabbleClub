@@ -13,15 +13,15 @@ class GameRequest extends FormRequest
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
         return [
-            'date' => ['required', 'date_format:Y-m-d'],
-            'player_id' => ['required', 'integer', 'exists:players,id'],
-            'opponent_id' => ['required', 'integer', 'exists:players,id', 'different:player_id'],
-            'player_score' => ['required', 'integer', 'min:0', 'max:1000'],
+            'date'           => ['required', 'date_format:Y-m-d'],
+            'player_id'      => ['required', 'integer', 'exists:players,id'],
+            'opponent_id'    => ['required', 'integer', 'exists:players,id', 'different:player_id'],
+            'player_score'   => ['required', 'integer', 'min:0', 'max:1000'],
             'opponent_score' => ['required', 'integer', 'min:0', 'max:1000'],
         ];
     }

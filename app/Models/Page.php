@@ -52,7 +52,7 @@ class Page extends Model
      */
     public function bodyHtmlWith(string $markdown): HtmlString
     {
-        return new HtmlString(Str::markdown(rtrim($this->body).' '.$markdown, ['html_input' => 'allow']));
+        return new HtmlString(Str::markdown(rtrim($this->body) . ' ' . $markdown, ['html_input' => 'allow']));
     }
 
     /**

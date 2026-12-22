@@ -18,11 +18,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['date', 'player_id', 'word', 'score', 'is_valid'])]
 class Bingo extends Model
 {
-    /** The lowest score a bingo can have: seven tiles plus the 50-point bonus. */
-    public const MINIMUM_SCORE = 55;
-
     /** @use HasFactory<BingoFactory> */
     use HasFactory;
+
+    /** The lowest score a bingo can have: seven tiles plus the 50-point bonus. */
+    public const MINIMUM_SCORE = 55;
 
     /**
      * @return array<string, string>
@@ -30,8 +30,8 @@ class Bingo extends Model
     protected function casts(): array
     {
         return [
-            'date' => 'date',
-            'score' => 'integer',
+            'date'     => 'date',
+            'score'    => 'integer',
             'is_valid' => 'boolean',
         ];
     }

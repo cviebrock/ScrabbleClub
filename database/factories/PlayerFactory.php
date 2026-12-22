@@ -16,9 +16,9 @@ class PlayerFactory extends Factory
     public function definition(): array
     {
         return [
-            'firstname' => fake()->firstName(),
-            'lastname' => fake()->lastName(),
-            'email' => fake()->unique()->safeEmail(),
+            'firstname'      => fake()->firstName(),
+            'lastname'       => fake()->lastName(),
+            'email'          => fake()->unique()->safeEmail(),
             'initial_rating' => (int) config('scrabble.initial_rating'),
         ];
     }

@@ -4,16 +4,27 @@
         <x-page-header title="Review Word List" />
 
         <p class="mb-4 text-gray-700">
-            <strong>{{ $pending['name'] }}</strong> is a valid word list file. If you continue, <strong>{{ $name }}</strong>
-            {{ $summary['replacesExisting'] ? 'will be replaced with these words' : 'will be created' }} and will take effect on <strong>{{ $effective->format('d-M-Y') }}</strong>.
+            <strong>{{ $pending['name'] }}</strong> is a valid word list file. If you continue,
+            <strong>{{ $name }}</strong>
+            {{ $summary['replacesExisting'] ? 'will be replaced with these words' : 'will be created' }} and will take
+            effect on <strong>{{ $effective->format('d-M-Y') }}</strong>.
         </p>
 
         <table class="mb-4 w-full max-w-md border border-gray-300 text-sm">
             <tbody class="divide-y divide-gray-200">
-                <tr><th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">Total words</th><td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['total']) }}</td></tr>
+                <tr>
+                    <th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">Total words</th>
+                    <td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['total']) }}</td>
+                </tr>
                 @if ($summary['baseline'])
-                    <tr><th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">New words added</th><td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['added']) }}</td></tr>
-                    <tr><th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">Old words removed</th><td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['removed']) }}</td></tr>
+                    <tr>
+                        <th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">New words added</th>
+                        <td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['added']) }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="bg-gray-50 px-3 py-2 text-left font-medium">Old words removed</th>
+                        <td class="px-3 py-2 text-right tabular-nums">{{ number_format($summary['removed']) }}</td>
+                    </tr>
                 @endif
             </tbody>
         </table>
@@ -31,8 +42,9 @@
 
         @if ($laterBingos > 0)
             <p class="mb-4 rounded border border-yellow-300 bg-yellow-50 px-3 py-2 text-sm text-yellow-900">
-                {{ number_format($laterBingos) }} {{ \Illuminate\Support\Str::plural('bingo', $laterBingos) }} already entered on or after {{ $effective->format('d-M-Y') }} keep their current valid or phoney marking.
-                Bingos entered from now on are checked against the list in effect on their date.
+                {{ number_format($laterBingos) }} {{ \Illuminate\Support\Str::plural('bingo', $laterBingos) }} already
+                entered on or after {{ $effective->format('d-M-Y') }} keep their current valid or phoney marking. Bingos
+                entered from now on are checked against the list in effect on their date.
             </p>
         @endif
 

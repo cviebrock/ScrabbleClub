@@ -31,8 +31,8 @@ class Rating extends Model
     protected function casts(): array
     {
         return [
-            'date' => 'date',
-            'games_won' => 'decimal:2',
+            'date'          => 'date',
+            'games_won'     => 'decimal:2',
             'expected_wins' => 'decimal:2',
         ];
     }

@@ -18,11 +18,11 @@ class ClubStatisticsController extends Controller
         $statistics = new ClubStatistics($request->year());
 
         return view('club.index', [
-            'year' => $request->year(),
-            'overall' => $statistics->overall(),
+            'year'       => $request->year(),
+            'overall'    => $statistics->overall(),
             'attendance' => $statistics->attendance(),
-            'records' => $statistics->records(),
-            'bingos' => $statistics->bestBingos(),
+            'records'    => $statistics->records(),
+            'bingos'     => $statistics->bestBingos(),
         ]);
     }
 }

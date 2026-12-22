@@ -20,10 +20,10 @@ class UpdateRatingsTest extends TestCase
     private function playedGame(string $date, Player $player, Player $opponent, int $playerScore, int $opponentScore): Game
     {
         return Game::factory()->matched()->create([
-            'date' => $date,
-            'player_id' => $player->id,
-            'opponent_id' => $opponent->id,
-            'player_score' => $playerScore,
+            'date'           => $date,
+            'player_id'      => $player->id,
+            'opponent_id'    => $opponent->id,
+            'player_score'   => $playerScore,
             'opponent_score' => $opponentScore,
         ]);
     }
@@ -36,15 +36,15 @@ class UpdateRatingsTest extends TestCase
     {
         // High ids, so they cannot collide with the explicit player ids used by the historical nights.
         $sentinel = $this->sentinel ??= Game::factory()->create([
-            'date' => '1999-01-01',
-            'player_id' => Player::factory()->create(['id' => 900001]),
+            'date'        => '1999-01-01',
+            'player_id'   => Player::factory()->create(['id' => 900001]),
             'opponent_id' => Player::factory()->create(['id' => 900002]),
         ]);
 
         Game::query()->insert(array_fill(0, $count, [
-            'date' => '2000-01-01', 'player_id' => $player->id, 'opponent_id' => $sentinel->player_id,
+            'date'         => '2000-01-01', 'player_id' => $player->id, 'opponent_id' => $sentinel->player_id,
             'player_score' => 0, 'opponent_score' => 0, 'spread' => 0, 'matching_game_id' => $sentinel->id,
-            'created_at' => now(), 'updated_at' => now(),
+            'created_at'   => now(), 'updated_at' => now(),
         ]));
     }
 
@@ -171,7 +171,7 @@ class UpdateRatingsTest extends TestCase
      */
     public static function historicalNights(): array
     {
-        $nights = json_decode((string) file_get_contents(__DIR__.'/../Fixtures/historical_ratings.json'), true, flags: JSON_THROW_ON_ERROR);
+        $nights = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/historical_ratings.json'), true, flags: JSON_THROW_ON_ERROR);
 
         return collect($nights)->mapWithKeys(fn (array $night): array => [$night['date'] => [$night]])->all();
     }
@@ -180,7 +180,7 @@ class UpdateRatingsTest extends TestCase
      * Each night in the fixture is a real night from the club's history, with the ratings the old
      * site worked out for it. Recalculating the night must reproduce them exactly.
      *
-     * @param  array{date: string, players: array<int, array{initial_rating: int, games_before: int}>, games: list<array{int, int, int, int}>, expected: list<array<string, int|float>>}  $night
+     * @param  array{date: string, players: array<int, array{initial_rating: int, games_before: int}>, games: list<array{int, int, int, int}>, expected: list<array<string, float|int>>}  $night
      */
     #[DataProvider('historicalNights')]
     public function test_it_reproduces_the_ratings_of_real_nights(array $night): void
@@ -197,7 +197,7 @@ class UpdateRatingsTest extends TestCase
 
         foreach ($night['games'] as [$playerId, $opponentId, $playerScore, $opponentScore]) {
             Game::create([
-                'date' => $date, 'player_id' => $playerId, 'opponent_id' => $opponentId,
+                'date'         => $date, 'player_id' => $playerId, 'opponent_id' => $opponentId,
                 'player_score' => $playerScore, 'opponent_score' => $opponentScore,
             ]);
         }

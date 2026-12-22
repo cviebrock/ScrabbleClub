@@ -36,7 +36,7 @@ class WordListFile
                 continue;
             }
 
-            if (preg_match('/^[A-Za-z]{1,'.self::MAX_WORD_LENGTH.'}$/', $word) !== 1) {
+            if (preg_match('/^[A-Za-z]{1,' . self::MAX_WORD_LENGTH . '}$/', $word) !== 1) {
                 $invalidCount++;
 
                 if (count($invalid) < 10) {
@@ -60,10 +60,10 @@ class WordListFile
         fclose($handle);
 
         return [
-            'words' => array_map('strval', array_keys($words)),
-            'invalid' => $invalid,
+            'words'        => array_map('strval', array_keys($words)),
+            'invalid'      => $invalid,
             'invalidCount' => $invalidCount,
-            'duplicates' => $duplicates,
+            'duplicates'   => $duplicates,
         ];
     }
 }

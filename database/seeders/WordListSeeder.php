@@ -17,7 +17,7 @@ class WordListSeeder extends Seeder
         $lists = [
             'nwl2018' => '2019-03-01',
             'nwl2020' => '2021-01-06',
-            'wow24' => '2024-01-01',
+            'wow24'   => '2024-01-01',
         ];
 
         foreach ($lists as $id => $effectiveDate) {

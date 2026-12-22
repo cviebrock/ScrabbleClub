@@ -17,8 +17,8 @@ class GameRatingController extends Controller
         $night = $this->night($date);
 
         return view('admin.games.ratings', [
-            'date' => $night,
-            'ratings' => Rating::query()->with('player')->whereDate('date', $night)->get()->sortByDesc('delta')->values(),
+            'date'           => $night,
+            'ratings'        => Rating::query()->with('player')->whereDate('date', $night)->get()->sortByDesc('delta')->values(),
             'unmatchedGames' => Game::query()->whereDate('date', $night)->whereNull('matching_game_id')->count(),
         ]);
     }

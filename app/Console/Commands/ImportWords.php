@@ -60,7 +60,7 @@ class ImportWords extends Command
 
         $result = app(ImportWordList::class)->handle($list, $read['words'], removeMissing: (bool) $this->option('replace'));
 
-        $this->info("Word list {$list->id}: {$result['loaded']} words loaded".($read['invalidCount'] > 0 ? ", {$read['invalidCount']} lines skipped as not letters-only or too long" : '').'.');
+        $this->info("Word list {$list->id}: {$result['loaded']} words loaded" . ($read['invalidCount'] > 0 ? ", {$read['invalidCount']} lines skipped as not letters-only or too long" : '') . '.');
 
         if ($this->option('replace')) {
             $this->info("{$result['removed']} words that were not in the file were removed.");

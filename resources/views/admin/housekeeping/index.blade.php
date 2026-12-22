@@ -6,7 +6,9 @@
             <h2 class="mb-2 text-xl font-semibold">Site Content</h2>
             <ul class="list-disc space-y-1 pl-6">
                 @foreach ($pages as $page)
-                    <li><a href="{{ route('admin.pages.edit', $page) }}">{{ match ($page->uri) { 'home' => 'Home Page', 'about' => 'About Page', default => 'Privacy Policy' } }}</a></li>
+                    <li>
+                        <a href="{{ route('admin.pages.edit', $page) }}">{{ match ($page->uri) { 'home' => 'Home Page', 'about' => 'About Page', default => 'Privacy Policy' } }}</a>
+                    </li>
                 @endforeach
             </ul>
         </section>
@@ -24,8 +26,13 @@
                 <li>
                     <a href="{{ route('admin.housekeeping.bingos') }}">Export Full Bingo Listing (CSV)</a>
                     @if ($years->isNotEmpty())
-                        <br><span class="text-sm text-gray-600">or just for
-                            @foreach ($years as $year)<a href="{{ route('admin.housekeeping.bingos', $year) }}">{{ $year }}</a>@if (! $loop->last), @endif @endforeach
+                        <br
+                        /><span class="text-sm text-gray-600"
+                            >or just for
+                            @foreach ($years as $year)
+                                <a href="{{ route('admin.housekeeping.bingos', $year) }}">{{ $year }}</a>
+                                @if (! $loop->last) , @endif
+                            @endforeach
                         </span>
                     @endif
                 </li>

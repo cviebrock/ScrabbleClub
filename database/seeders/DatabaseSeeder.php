@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         if (app()->isLocal()) {
             User::factory()->create([
-                'name' => 'Test Admin',
+                'name'  => 'Test Admin',
                 'email' => 'admin@example.com',
             ]);
         }

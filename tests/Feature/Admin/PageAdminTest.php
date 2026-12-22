@@ -35,7 +35,7 @@ class PageAdminTest extends TestCase
         $this->get(route('home'))
             ->assertSee('Club Home')
             ->assertSee('<strong>Thursdays</strong>', false)
-            ->assertSee('<a href="'.route('about').'">Find out more …</a>', false);
+            ->assertSee('<a href="' . route('about') . '">Find out more …</a>', false);
     }
 
     public function test_the_find_out_more_link_follows_the_text_in_the_same_paragraph(): void

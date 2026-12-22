@@ -16,9 +16,9 @@ class PageFactory extends Factory
     public function definition(): array
     {
         return [
-            'uri' => fake()->unique()->slug(2),
+            'uri'   => fake()->unique()->slug(2),
             'title' => rtrim(fake()->sentence(3), '.'),
-            'body' => implode("\n\n", fake()->paragraphs(2)),
+            'body'  => implode("\n\n", fake()->paragraphs(2)),
         ];
     }
 

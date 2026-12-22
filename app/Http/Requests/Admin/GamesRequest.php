@@ -38,18 +38,18 @@ class GamesRequest extends FormRequest
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
         return [
-            'date' => ['required', 'date_format:Y-m-d'],
-            'player_id' => ['required', 'integer', 'exists:players,id'],
-            'games' => ['required', 'array'],
-            'games.*.opponent_id' => ['required', 'integer', 'exists:players,id', 'different:player_id'],
-            'games.*.player_score' => ['required', 'integer', 'min:0', 'max:1000'],
+            'date'                   => ['required', 'date_format:Y-m-d'],
+            'player_id'              => ['required', 'integer', 'exists:players,id'],
+            'games'                  => ['required', 'array'],
+            'games.*.opponent_id'    => ['required', 'integer', 'exists:players,id', 'different:player_id'],
+            'games.*.player_score'   => ['required', 'integer', 'min:0', 'max:1000'],
             'games.*.opponent_score' => ['required', 'integer', 'min:0', 'max:1000'],
-            'bingos' => ['nullable', 'string', 'max:2000'],
+            'bingos'                 => ['nullable', 'string', 'max:2000'],
         ];
     }
 
@@ -59,11 +59,11 @@ class GamesRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'games.required' => 'Enter at least one game.',
-            'games.*.opponent_id.required' => 'Choose the opponent.',
-            'games.*.opponent_id.exists' => 'Choose the opponent from the list.',
-            'games.*.opponent_id.different' => 'A player cannot play themselves.',
-            'games.*.player_score.required' => 'Enter the score.',
+            'games.required'                  => 'Enter at least one game.',
+            'games.*.opponent_id.required'    => 'Choose the opponent.',
+            'games.*.opponent_id.exists'      => 'Choose the opponent from the list.',
+            'games.*.opponent_id.different'   => 'A player cannot play themselves.',
+            'games.*.player_score.required'   => 'Enter the score.',
             'games.*.opponent_score.required' => 'Enter the score.',
         ];
     }
@@ -88,7 +88,7 @@ class GamesRequest extends FormRequest
                 if ($entry['word'] === null || strlen($entry['word']) < 2 || strlen($entry['word']) > 15) {
                     $validator->errors()->add('bingos', "“{$entry['text']}” is not a bingo. Enter a word and optionally its score after a space, for example “stoned 72”.");
                 } elseif ($entry['score'] !== null && ($entry['score'] < Bingo::MINIMUM_SCORE || $entry['score'] > 1000)) {
-                    $validator->errors()->add('bingos', "“{$entry['text']}” has an impossible score: a bingo scores at least ".Bingo::MINIMUM_SCORE.' and at most 1000.');
+                    $validator->errors()->add('bingos', "“{$entry['text']}” has an impossible score: a bingo scores at least " . Bingo::MINIMUM_SCORE . ' and at most 1000.');
                 }
             }
 
@@ -114,8 +114,8 @@ class GamesRequest extends FormRequest
     public function gameRows(): array
     {
         return array_values(array_map(fn (array $row): array => [
-            'opponent_id' => (int) $row['opponent_id'],
-            'player_score' => (int) $row['player_score'],
+            'opponent_id'    => (int) $row['opponent_id'],
+            'player_score'   => (int) $row['player_score'],
             'opponent_score' => (int) $row['opponent_score'],
         ], $this->validated('games')));
     }

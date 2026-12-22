@@ -26,8 +26,8 @@ class ImportLegacyTest extends TestCase
     {
         $stamps = ['created_at' => '2024-01-01 10:00:00', 'updated_at' => '2024-01-01 10:00:00'];
         $game = fn (int $id, int $player, int $opponent, int $score, int $against, int $partner) => [
-            'id' => $id, 'date' => '2024-04-25', 'player_id' => $player, 'opponent_id' => $opponent,
-            'player_score' => $score, 'opponent_score' => $against, 'spread' => $score - $against,
+            'id'            => $id, 'date' => '2024-04-25', 'player_id' => $player, 'opponent_id' => $opponent,
+            'player_score'  => $score, 'opponent_score' => $against, 'spread' => $score - $against,
             'matching_game' => $partner, ...$stamps,
         ];
 

@@ -86,9 +86,9 @@ class AuthTest extends TestCase
             $this->get(route('password.reset', ['token' => $notification->token, 'email' => $user->email]))->assertOk();
 
             $this->post(route('password.store'), [
-                'token' => $notification->token,
-                'email' => $user->email,
-                'password' => 'a-brand-new-password',
+                'token'                 => $notification->token,
+                'email'                 => $user->email,
+                'password'              => 'a-brand-new-password',
                 'password_confirmation' => 'a-brand-new-password',
             ])->assertRedirect(route('login'));
 
@@ -125,10 +125,10 @@ class AuthTest extends TestCase
         $this->actingAs($user)->get(route('account.edit'))->assertOk()->assertSee('Old Name');
 
         $this->actingAs($user)->put(route('account.update'), [
-            'name' => 'New Name',
-            'email' => 'new@example.com',
-            'current_password' => 'password',
-            'password' => 'another-long-password',
+            'name'                  => 'New Name',
+            'email'                 => 'new@example.com',
+            'current_password'      => 'password',
+            'password'              => 'another-long-password',
             'password_confirmation' => 'another-long-password',
         ])->assertRedirect(route('account.edit'));
 

@@ -21,16 +21,16 @@ class RatingFactory extends Factory
         $played = fake()->numberBetween(3, 5);
 
         return [
-            'player_id' => Player::factory(),
-            'date' => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
-            'starting_rating' => $starting,
-            'games_played' => $played,
-            'games_won' => fake()->numberBetween(0, $played * 2) / 2,
+            'player_id'               => Player::factory(),
+            'date'                    => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
+            'starting_rating'         => $starting,
+            'games_played'            => $played,
+            'games_won'               => fake()->numberBetween(0, $played * 2) / 2,
             'total_opponents_ratings' => $played * 1200,
-            'k_factor' => 30,
-            'expected_wins' => $played / 2,
-            'performance_rating' => $ending,
-            'ending_rating' => $ending,
+            'k_factor'                => 30,
+            'expected_wins'           => $played / 2,
+            'performance_rating'      => $ending,
+            'ending_rating'           => $ending,
         ];
     }
 }

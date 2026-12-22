@@ -21,11 +21,11 @@ class ResourceFactory extends Factory
     {
         return [
             'resource_group_id' => ResourceGroup::factory(),
-            'title' => rtrim(fake()->sentence(3), '.'),
-            'description' => fake()->sentence(),
-            'url' => fake()->url(),
-            'sort_order' => fake()->numberBetween(1, 1000),
-            'is_active' => true,
+            'title'             => rtrim(fake()->sentence(3), '.'),
+            'description'       => fake()->sentence(),
+            'url'               => fake()->url(),
+            'sort_order'        => fake()->numberBetween(1, 1000),
+            'is_active'         => true,
         ];
     }
 
@@ -39,7 +39,7 @@ class ResourceFactory extends Factory
      */
     public function file(string $name = 'document.pdf'): static
     {
-        return $this->state(fn (): array => ['url' => 'file://'.Str::random(16).'/'.$name]);
+        return $this->state(fn (): array => ['url' => 'file://' . Str::random(16) . '/' . $name]);
     }
 
     public function inactive(): static

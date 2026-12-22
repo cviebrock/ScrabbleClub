@@ -43,8 +43,8 @@ class WordListController extends Controller
         if ($read['invalidCount'] > 0) {
             $examples = collect($read['invalid'])->take(5)->map(fn (array $bad): string => "line {$bad['line']}: “{$bad['text']}”")->implode('; ');
 
-            return back()->withInput()->withErrors(['file' => "{$read['invalidCount']} ".Str::plural('line', $read['invalidCount'])
-                .' could not be read as a word. Each line must hold one word of letters only, up to '.WordListFile::MAX_WORD_LENGTH." letters. For example {$examples}."]);
+            return back()->withInput()->withErrors(['file' => "{$read['invalidCount']} " . Str::plural('line', $read['invalidCount'])
+                . ' could not be read as a word. Each line must hold one word of letters only, up to ' . WordListFile::MAX_WORD_LENGTH . " letters. For example {$examples}."]);
         }
 
         if ($read['words'] === []) {
@@ -55,10 +55,10 @@ class WordListController extends Controller
         $path = $request->file('file')->storeAs('word-list-uploads', "{$token}.txt");
 
         Cache::put("word-list-upload.{$token}", [
-            'list' => $request->validated('list'),
+            'list'           => $request->validated('list'),
             'effective_date' => $request->validated('effective_date'),
-            'path' => $path,
-            'name' => $request->file('file')->getClientOriginalName(),
+            'path'           => $path,
+            'name'           => $request->file('file')->getClientOriginalName(),
         ], now()->addMinutes(self::PENDING_MINUTES));
 
         return redirect()->route('admin.word-lists.review', $token);
@@ -76,11 +76,11 @@ class WordListController extends Controller
         $effective = CarbonImmutable::createFromFormat('!Y-m-d', $pending['effective_date']);
 
         return view('admin.word-lists.review', [
-            'token' => $token,
-            'pending' => $pending,
-            'effective' => $effective,
-            'read' => $read,
-            'summary' => $import->summarize($pending['list'], $effective, $read['words']),
+            'token'       => $token,
+            'pending'     => $pending,
+            'effective'   => $effective,
+            'read'        => $read,
+            'summary'     => $import->summarize($pending['list'], $effective, $read['words']),
             'laterBingos' => Bingo::query()->where('date', '>=', $effective->toDateString())->count(),
         ]);
     }

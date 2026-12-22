@@ -34,10 +34,10 @@ class ImportWordList
         $after = array_flip($words);
 
         return [
-            'total' => count($words),
-            'added' => count(array_diff_key($after, $before)),
-            'removed' => count(array_diff_key($before, $after)),
-            'baseline' => $baseline->id,
+            'total'            => count($words),
+            'added'            => count(array_diff_key($after, $before)),
+            'removed'          => count(array_diff_key($before, $after)),
+            'baseline'         => $baseline->id,
             'replacesExisting' => $baseline->id === $listId,
         ];
     }
@@ -66,10 +66,10 @@ class ImportWordList
             foreach (array_chunk($words, self::CHUNK) as $chunk) {
                 DB::table('words')->upsert(array_map(fn (string $word): array => [
                     'word_list_id' => $list->id,
-                    'word' => $word,
-                    'alphagram' => $this->alphagram($word),
-                    'created_at' => $now,
-                    'updated_at' => $now,
+                    'word'         => $word,
+                    'alphagram'    => $this->alphagram($word),
+                    'created_at'   => $now,
+                    'updated_at'   => $now,
                 ], $chunk), ['word_list_id', 'word'], ['alphagram', 'updated_at']);
             }
 

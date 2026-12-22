@@ -20,8 +20,8 @@ class WordFactory extends Factory
 
         return [
             'word_list_id' => WordList::factory(),
-            'word' => $word,
-            'alphagram' => Word::alphagram($word),
+            'word'         => $word,
+            'alphagram'    => Word::alphagram($word),
         ];
     }
 
@@ -31,7 +31,7 @@ class WordFactory extends Factory
     public function spelling(string $word): static
     {
         return $this->state(fn (): array => [
-            'word' => strtolower($word),
+            'word'      => strtolower($word),
             'alphagram' => Word::alphagram($word),
         ]);
     }

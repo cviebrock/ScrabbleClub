@@ -13,15 +13,15 @@ class NewsRequest extends FormRequest
     }
 
     /**
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string|ValidationRule>
      */
     public function rules(): array
     {
         return [
             'author_id' => ['required', 'integer', 'exists:users,id'],
-            'date' => ['required', 'date'],
-            'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string'],
+            'date'      => ['required', 'date'],
+            'title'     => ['required', 'string', 'max:255'],
+            'body'      => ['required', 'string'],
             'is_active' => ['boolean'],
         ];
     }

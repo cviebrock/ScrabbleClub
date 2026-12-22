@@ -16,7 +16,7 @@ class WordListFactory extends Factory
     public function definition(): array
     {
         return [
-            'id' => fake()->unique()->lexify('list-????'),
+            'id'             => fake()->unique()->lexify('list-????'),
             'effective_date' => fake()->date(),
         ];
     }
