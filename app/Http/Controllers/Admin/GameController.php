@@ -46,7 +46,7 @@ class GameController extends Controller
             ->whereNotNull('date')
             ->groupBy('date')
             ->get()
-            ->keyBy(fn (object $row): string => substr((string) $row->date, 0, 10));
+            ->keyBy('date');
 
         return view('admin.games.index', ['nights' => $nights, 'ratings' => $ratings]);
     }

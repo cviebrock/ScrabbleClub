@@ -24,7 +24,7 @@ class GameNightSummary
     {
         $date = Game::query()->complete()->max('date');
 
-        return $date === null ? null : substr((string) $date, 0, 10);
+        return $date === null ? null : (string) $date;
     }
 
     /**
@@ -35,7 +35,7 @@ class GameNightSummary
     public static function dates(): array
     {
         return Game::query()->complete()->toBase()->distinct()->orderByDesc('date')->pluck('date')
-            ->map(fn ($date): string => substr((string) $date, 0, 10))
+            ->map(fn ($date): string => (string) $date)
             ->all();
     }
 
