@@ -115,6 +115,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('word-lists', [Admin\WordListController::class, 'index'])->name('word-lists.index');
         Route::post('word-lists', [Admin\WordListController::class, 'store'])->name('word-lists.store');
+        Route::delete('word-lists/{wordList}', [Admin\WordListController::class, 'destroy'])->name('word-lists.destroy');
         Route::get('word-lists/review/{token}', [Admin\WordListController::class, 'review'])->name('word-lists.review');
         Route::post('word-lists/review/{token}', [Admin\WordListController::class, 'confirm'])->name('word-lists.confirm');
         Route::delete('word-lists/review/{token}', [Admin\WordListController::class, 'cancel'])->name('word-lists.cancel');

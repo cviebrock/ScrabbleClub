@@ -6,12 +6,14 @@ use App\Actions\ImportWordList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\WordListRequest;
 use App\Models\Bingo;
+use App\Models\Word;
 use App\Models\WordList;
 use App\Support\WordListFile;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
@@ -106,12 +108,30 @@ class WordListController extends Controller
 
         return redirect()->route('admin.word-lists.index')->with('success', sprintf(
             'Word list %s loaded: %s words (%s added, %s removed). It takes effect on %s.',
-            mb_strtoupper($list->id),
+            $list->id,
             Number::format($summary['total']),
             Number::format($summary['added']),
             Number::format($summary['removed']),
             $effective->format('d-M-Y'),
         ));
+    }
+
+    /**
+     * Removes the list and its words.
+     */
+    public function destroy(WordList $wordList): RedirectResponse
+    {
+        if (! $wordList->canBeDeleted()) {
+            return redirect()->route('admin.word-lists.index')
+                ->with('error', "Word list {$wordList->id} has been in effect for more than a month, or has been replaced, so it cannot be deleted.");
+        }
+
+        DB::transaction(function () use ($wordList): void {
+            Word::query()->where('word_list_id', $wordList->id)->delete();
+            $wordList->delete();
+        });
+
+        return redirect()->route('admin.word-lists.index')->with('success', "Word list {$wordList->id} deleted.");
     }
 
     public function cancel(string $token): RedirectResponse

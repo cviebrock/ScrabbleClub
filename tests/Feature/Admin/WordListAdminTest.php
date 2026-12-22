@@ -65,7 +65,9 @@ class WordListAdminTest extends TestCase
 
         $this->get(route('admin.word-lists.index'))
             ->assertOk()
-            ->assertSeeInOrder(['WOW99', 'WOW24', 'in effect now', 'NWL2020'])
+            ->assertSeeInOrder(['wow99', 'wow24', 'in effect now', 'nwl2020'])
+            ->assertSee('Effective Date')
+            ->assertDontSee('WOW24')
             ->assertSee('(upcoming)');
     }
 
@@ -81,10 +83,10 @@ class WordListAdminTest extends TestCase
 
         $this->get($response->headers->get('Location'))
             ->assertOk()
-            ->assertSee('WOW28')
+            ->assertSee('wow28')
             ->assertSee('01-Jan-2028')
             ->assertSeeInOrder(['Total words', '5', 'New words added', '2', 'Old words removed', '1'])
-            ->assertSee('compared with WOW24')
+            ->assertSee('compared with wow24')
             ->assertSee('1 repeated line');
     }
 
@@ -96,7 +98,7 @@ class WordListAdminTest extends TestCase
 
         $this->post(route('admin.word-lists.confirm', $token))
             ->assertRedirect(route('admin.word-lists.index'))
-            ->assertSessionHas('success', fn (string $message): bool => str_contains($message, 'WOW28 loaded: 3 words (1 added, 1 removed)'));
+            ->assertSessionHas('success', fn (string $message): bool => str_contains($message, 'wow28 loaded: 3 words (1 added, 1 removed)'));
 
         $list = WordList::findOrFail('wow28');
         $this->assertSame('2028-01-01', $list->effective_date->toDateString());
@@ -115,7 +117,7 @@ class WordListAdminTest extends TestCase
         $this->existingList('wow30', '2030-01-01', ['aa']);
 
         $this->get($this->upload("aa\nqi\nza\n")->headers->get('Location'))
-            ->assertSee('compared with WOW24')
+            ->assertSee('compared with wow24')
             ->assertSeeInOrder(['New words added', '1', 'Old words removed', '0']);
     }
 
@@ -197,11 +199,67 @@ class WordListAdminTest extends TestCase
         $this->get(route('admin.word-lists.review', $token))->assertRedirect(route('admin.word-lists.index'))->assertSessionHas('error');
     }
 
+    public function test_a_list_that_has_not_taken_effect_can_be_deleted_with_its_words(): void
+    {
+        $this->existingList('wow24', '2024-01-01', ['aa']);
+        $upcoming = $this->existingList('wow99', now()->addYear()->toDateString(), ['aa', 'qi']);
+
+        $this->get(route('admin.word-lists.index'))->assertSee(route('admin.word-lists.destroy', $upcoming), false);
+
+        $this->delete(route('admin.word-lists.destroy', $upcoming))
+            ->assertRedirect(route('admin.word-lists.index'))
+            ->assertSessionHas('success', 'Word list wow99 deleted.');
+
+        $this->assertNull(WordList::find('wow99'));
+        $this->assertSame(0, Word::query()->where('word_list_id', 'wow99')->count());
+        $this->assertSame(1, Word::query()->where('word_list_id', 'wow24')->count());
+    }
+
+    public function test_the_list_in_effect_can_be_deleted_for_its_first_month_only(): void
+    {
+        $this->existingList('wow24', '2024-01-01', ['aa']);
+        $recent = $this->existingList('wow28', now()->subDays(20)->toDateString(), ['aa']);
+
+        $this->assertTrue($recent->canBeDeleted());
+        $this->delete(route('admin.word-lists.destroy', $recent))->assertSessionHas('success');
+        $this->assertNull(WordList::find('wow28'));
+
+        $this->travel(2)->months();
+        $this->assertTrue(WordList::findOrFail('wow24')->isInEffect());
+        $this->assertFalse(WordList::findOrFail('wow24')->canBeDeleted());
+    }
+
+    public function test_a_list_in_effect_for_more_than_a_month_or_replaced_cannot_be_deleted(): void
+    {
+        $old = $this->existingList('nwl2020', '2021-01-06', ['aa']);
+        $current = $this->existingList('wow24', now()->subMonths(2)->toDateString(), ['aa']);
+
+        foreach ([$old, $current] as $list) {
+            $this->get(route('admin.word-lists.index'))->assertDontSee(route('admin.word-lists.destroy', $list), false);
+
+            $this->delete(route('admin.word-lists.destroy', $list))
+                ->assertRedirect(route('admin.word-lists.index'))
+                ->assertSessionHas('error');
+
+            $this->assertModelExists($list);
+            $this->assertSame(1, $list->words()->count());
+        }
+    }
+
+    public function test_a_list_that_replaced_another_less_than_a_month_ago_leaves_the_old_one_protected(): void
+    {
+        $old = $this->existingList('wow24', now()->subMonths(3)->toDateString(), ['aa']);
+        $this->existingList('wow28', now()->subDays(5)->toDateString(), ['aa']);
+
+        $this->assertFalse($old->canBeDeleted());
+    }
+
     public function test_guests_are_sent_to_the_login_page(): void
     {
         auth()->logout();
 
         $this->get(route('admin.word-lists.index'))->assertRedirect(route('login'));
         $this->post(route('admin.word-lists.store'))->assertRedirect(route('login'));
+        $this->delete(route('admin.word-lists.destroy', 'wow24'))->assertRedirect(route('login'));
     }
 }

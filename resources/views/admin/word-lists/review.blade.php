@@ -1,4 +1,4 @@
-@php($name = mb_strtoupper($pending['list']))
+@php($name = $pending['list'])
 <x-layouts.app title="Review word list">
     <div class="mx-auto max-w-xl">
         <x-page-header title="Review Word List" />
@@ -20,7 +20,7 @@
 
         <p class="mb-4 text-sm text-gray-600">
             @if ($summary['baseline'])
-                Added and removed words are compared with {{ mb_strtoupper($summary['baseline']) }}{{ $summary['replacesExisting'] ? ', the list being replaced' : ', the list in effect before it' }}.
+                Added and removed words are compared with {{ $summary['baseline'] }}{{ $summary['replacesExisting'] ? ', the list being replaced' : ', the list in effect before it' }}.
             @else
                 There is no other word list to compare with, so every word is new.
             @endif

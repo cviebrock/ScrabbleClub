@@ -5,17 +5,22 @@
         <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
             <tr>
                 <th class="border-b border-gray-300 px-3 py-2">Word List</th>
-                <th class="border-b border-gray-300 px-3 py-2">Takes Effect</th>
+                <th class="border-b border-gray-300 px-3 py-2">Effective Date</th>
                 <th class="border-b border-gray-300 px-3 py-2 text-right">Words</th>
+                <th class="border-b border-gray-300 px-3 py-2"><span class="sr-only">Actions</span></th>
             </tr>
         </thead>
         <tbody>
-            @php($current = $lists->first(fn ($list) => $list->effective_date !== null && $list->effective_date->lte(today())))
             @foreach ($lists as $list)
                 <tr class="odd:bg-white even:bg-gray-50">
-                    <td class="px-3 py-1 font-medium">{{ mb_strtoupper($list->id) }} @if ($current?->is($list))<span class="ml-1 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">in effect now</span>@endif</td>
+                    <td class="px-3 py-1 font-medium">{{ $list->id }} @if ($list->isInEffect())<span class="ml-1 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">in effect now</span>@endif</td>
                     <td class="px-3 py-1">{{ $list->effective_date?->format('d-M-Y') ?? 'Not set' }}@if ($list->effective_date?->isFuture()) <span class="text-gray-500">(upcoming)</span>@endif</td>
                     <td class="px-3 py-1 text-right tabular-nums">{{ number_format($list->words_count) }}</td>
+                    <td class="whitespace-nowrap px-3 py-1 text-right">
+                        @if ($list->canBeDeleted())
+                            <x-confirm-delete :action="route('admin.word-lists.destroy', $list)" :message="'Delete the word list '.$list->id.' and its '.number_format($list->words_count).' words?'" />
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </tbody>
