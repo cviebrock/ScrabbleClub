@@ -17,11 +17,11 @@
         <p>There are no statistics available for this time period.</p>
     @else
         <div class="overflow-x-auto">
-            <table x-data="sortableTable" class="w-full border border-gray-300 text-[13px]">
+            <table x-data="sortableTable({ column: 4, descending: true })" class="w-full border border-gray-300 text-[13px]">
                 <thead class="bg-gray-100 text-left text-[11px] uppercase text-gray-600">
                     <tr>
                         @foreach (['Name' => '', 'Club Rating' => 'text-right', 'Games' => 'text-right', 'Record' => '', 'Win %' => 'text-right', 'Avg. Score' => 'text-right', 'Avg. Against' => 'text-right', 'Avg. Spread' => 'text-right', 'High Score' => 'text-right', 'Bingos/ Game' => 'text-right', 'Phoney Bingos' => 'text-right'] as $heading => $align)
-                            <th class="sortable border-b border-gray-300 px-1 py-2 {{ $align }}" @click="sort($el.cellIndex)">{{ $heading }}</th>
+                            <th class="sortable border-b border-gray-300 px-1 py-2 {{ $align }}" @if ($heading === 'Win %') aria-sort="descending" @endif @click="sort($el.cellIndex)">{{ $heading }}</th>
                         @endforeach
                     </tr>
                 </thead>
