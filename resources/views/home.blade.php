@@ -29,7 +29,7 @@
                     <span class="block text-xs font-normal text-gray-500 uppercase">{{ \App\Support\DisplayDate::format($night->date) }}</span>
                 </h2>
 
-                <x-stat-table class="max-w-none">
+                <x-stat-table class="max-w-none" divider-styles="divide-sky-200">
                     <x-stat-row label="Players">{{ $nightOverall['total_players'] }}</x-stat-row>
                     <x-stat-row label="Games">{{ $nightOverall['total_games'] }}</x-stat-row>
                     <x-stat-row label="Average Score">{{ round($nightOverall['average_score']) }}</x-stat-row>
