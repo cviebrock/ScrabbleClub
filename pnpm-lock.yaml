@@ -169,6 +169,9 @@ importers:
       echarts:
         specifier: ^6.1.0
         version: 6.1.0
+      string_score:
+        specifier: ^0.1.22
+        version: 0.1.22
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.0.0
@@ -800,6 +803,9 @@ packages:
   string-width@8.3.0:
     resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
     engines: {node: '>=20'}
+
+  string_score@0.1.22:
+    resolution: {integrity: sha512-ohiw3UYj4PcqYqDWfU87f8ZeA9CYAp9QEDe2uGb4ZrH0wZMiHA/oeNxcnduDr3sYUnbSTEa62hIDTzv5iqHlLg==}
 
   strip-ansi@7.2.0:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
@@ -1436,6 +1442,8 @@ snapshots:
       get-east-asian-width: 1.7.0
       strip-ansi: 7.2.0
     optional: true
+
+  string_score@0.1.22: {}
 
   strip-ansi@7.2.0:
     dependencies:

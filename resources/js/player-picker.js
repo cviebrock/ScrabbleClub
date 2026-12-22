@@ -1,4 +1,4 @@
-import { rank } from './quicksilver';
+import { rank } from './player-match';
 
 /**
  * A type-ahead player picker. Type any letters of a name (`cv` finds Colin Viebrock) and the best
