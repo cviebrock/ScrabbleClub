@@ -35,6 +35,10 @@
     .markdown h3 {
         @apply mt-6 text-xl font-semibold;
     }
+    /* Whatever comes first starts at the top of its column, so side-by-side columns line up. */
+    .markdown > :first-child {
+        @apply mt-0;
+    }
     .markdown ul {
         @apply list-disc space-y-1 pl-6;
     }
