@@ -23,7 +23,7 @@
             ['Games', 'admin.games.index'],
             ['News', 'admin.news.index'],
             ['Bingos', 'admin.bingos.index'],
-            ['Resources', 'admin.resources.index'],
+            ['Resources', 'admin.resource-groups.index'],
             ['Housekeeping', 'admin.housekeeping'],
         ];
     }

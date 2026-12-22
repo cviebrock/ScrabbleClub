@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\BingoStatisticsController;
 use App\Http\Controllers\ClubStatisticsController;
@@ -72,6 +73,18 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::resource('players', Admin\PlayerController::class)->except('show');
+        Route::resource('news', Admin\NewsController::class)->except('show');
+
+        Route::resource('resource-groups', Admin\ResourceGroupController::class)->except('show');
+        Route::patch('resource-groups/{resource_group}/move/{direction}', [Admin\ResourceGroupController::class, 'move'])
+            ->where('direction', 'up|down')->name('resource-groups.move');
+        Route::resource('resource-groups.resources', Admin\ResourceController::class)->shallow()->except(['index', 'show']);
+        Route::patch('resources/{resource}/move/{direction}', [Admin\ResourceController::class, 'move'])
+            ->where('direction', 'up|down')->name('resources.move');
+
+        Route::resource('bingos', Admin\BingoController::class)->only(['index', 'edit', 'update', 'destroy']);
     });
 });
 

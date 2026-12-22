@@ -68,11 +68,11 @@ class AuthTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('login'))->assertRedirect();
     }
 
-    public function test_admin_dashboard_redirects_when_there_is_nothing_to_administer(): void
+    public function test_admin_dashboard_redirects_to_the_first_admin_section(): void
     {
         $this->actingAs(User::factory()->create())
             ->get(route('admin.dashboard'))
-            ->assertRedirect(route('home'));
+            ->assertRedirect(route('admin.players.index'));
     }
 
     public function test_password_reset_flow(): void

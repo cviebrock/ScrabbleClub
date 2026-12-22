@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSortOrder;
 use Database\Factories\ResourceGroupFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class ResourceGroup extends Model
 {
     /** @use HasFactory<ResourceGroupFactory> */
-    use HasFactory;
+    use HasFactory, HasSortOrder;
 
     /**
      * @return array<string, string>

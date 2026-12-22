@@ -1,0 +1,57 @@
+<?php
+
+use App\Models\News;
+use Illuminate\Support\HtmlString;
+use Livewire\Attributes\Computed;
+use Livewire\Component;
+
+/**
+ * A Markdown textarea that is submitted with the surrounding form and previews what it will
+ * look like. Usage: `<livewire:markdown-editor name="body" label="Body" :body="$text" />`.
+ */
+new class extends Component
+{
+    public string $name = 'body';
+
+    public string $label = 'Body';
+
+    public string $body = '';
+
+    public string $error = '';
+
+    #[Computed]
+    public function preview(): HtmlString
+    {
+        return (new News(['body' => $this->body]))->body_html;
+    }
+};
+?>
+
+<div class="space-y-1">
+    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700">{{ $label }}</label>
+
+    <textarea name="{{ $name }}" id="{{ $name }}" rows="12" wire:model.live.debounce.400ms="body"
+              @class([
+                  'block w-full rounded border px-3 py-2 font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500',
+                  'border-gray-300' => $error === '',
+                  'border-red-500' => $error !== '',
+              ])></textarea>
+
+    <p class="text-xs text-gray-500">
+        Written in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>. The preview updates as you type.
+    </p>
+
+    @if ($error !== '')
+        <p class="text-sm text-red-600">{{ $error }}</p>
+    @endif
+
+    <div class="mt-4 rounded border border-gray-200 bg-gray-50 p-4">
+        <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Preview</h2>
+
+        @if (trim($body) === '')
+            <p class="text-sm text-gray-400">Nothing to preview yet.</p>
+        @else
+            <div class="markdown">{{ $this->preview }}</div>
+        @endif
+    </div>
+</div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSortOrder;
 use Database\Factories\ResourceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
 class Resource extends Model
 {
     /** @use HasFactory<ResourceFactory> */
-    use HasFactory;
+    use HasFactory, HasSortOrder;
 
     private const FILE_PREFIX = 'file://';
 
@@ -30,6 +31,16 @@ class Resource extends Model
                 Storage::disk('local')->delete($resource->filePath());
             }
         });
+    }
+
+    /**
+     * Resources are ordered within their group.
+     *
+     * @return Builder<static>
+     */
+    protected function sortSiblings(): Builder
+    {
+        return static::query()->where('resource_group_id', $this->resource_group_id);
     }
 
     /**
