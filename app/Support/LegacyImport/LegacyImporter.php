@@ -16,6 +16,8 @@ class LegacyImporter
     private const CHUNK = 500;
 
     /** Tables owned by the legacy import, in the order they are wiped (CASCADE handles the rest). */
+    private const PLACEHOLDER_RATING_DATE = '1970-01-01';
+
     private const OWNED_TABLES = ['ratings', 'bingos', 'games', 'news', 'resources', 'resource_groups', 'pages', 'players'];
 
     public const SOURCE_TABLES = ['players', 'games', 'bingos', 'news', 'pages', 'ratings', 'resourcegroups', 'resources'];
@@ -24,6 +26,9 @@ class LegacyImporter
 
     /** @var array<int, true> */
     private array $playerIds = [];
+
+    /** @var array<int, int> Initial ratings recorded as placeholder rows, by player id. */
+    private array $placeholderRatings = [];
 
     public function __construct(private readonly LegacyTransformer $transform = new LegacyTransformer) {}
 
@@ -34,6 +39,7 @@ class LegacyImporter
     {
         $this->report = new ImportReport;
         $this->playerIds = [];
+        $this->placeholderRatings = [];
 
         DB::beginTransaction();
 
@@ -308,6 +314,15 @@ class LegacyImporter
         foreach ($source->rows('ratings') as $row) {
             $rating = $this->transform->rating($row);
 
+            // The old site recorded a new player's initial rating as a placeholder rating on 1970-01-01.
+            // It is not a rated night: it becomes the player's initial_rating instead.
+            if ($rating['date'] === self::PLACEHOLDER_RATING_DATE && $rating['games_played'] === null) {
+                $this->placeholderRatings[$rating['player_id']] = (int) $rating['ending_rating'];
+                $this->report->skipped('ratings', "Rating {$rating['id']} is the placeholder initial rating of player {$rating['player_id']}; it became their initial rating.", expected: true);
+
+                continue;
+            }
+
             if (! isset($this->playerIds[$rating['player_id']])) {
                 $this->report->skipped(
                     'ratings',
@@ -324,6 +339,12 @@ class LegacyImporter
         $this->insert('ratings', $rows);
 
         $this->setInitialRatings();
+
+        foreach ($this->placeholderRatings as $playerId => $rating) {
+            if (isset($this->playerIds[$playerId])) {
+                DB::table('players')->where('id', $playerId)->update(['initial_rating' => $rating]);
+            }
+        }
     }
 
     /**

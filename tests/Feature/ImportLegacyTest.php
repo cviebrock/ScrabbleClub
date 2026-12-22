@@ -58,6 +58,7 @@ class ImportLegacyTest extends TestCase
             ],
             'ratings' => [
                 ['id' => 1, 'player_id' => 1, 'date' => '2024-04-25', 'starting_rating' => 1200, 'games_played' => 4, 'games_won' => '2.00', 'total_opp_ratings' => 4800, 'kfactor' => 30, 'expected_wins' => '2.00', 'performance_rating' => 1200, 'ending_rating' => 1200, ...$stamps],
+                ['id' => 3, 'player_id' => 2, 'date' => '1970-01-01', 'starting_rating' => null, 'games_played' => null, 'games_won' => null, 'total_opp_ratings' => null, 'kfactor' => null, 'expected_wins' => null, 'performance_rating' => null, 'ending_rating' => 1400, ...$stamps],
                 ['id' => 2, 'player_id' => 146, 'date' => '2024-04-25', 'starting_rating' => 1200, 'games_played' => 4, 'games_won' => '2.00', 'total_opp_ratings' => 4800, 'kfactor' => 30, 'expected_wins' => '2.00', 'performance_rating' => 1200, 'ending_rating' => 1200, ...$stamps],
             ],
             'resourcegroups' => [
@@ -90,7 +91,10 @@ class ImportLegacyTest extends TestCase
 
         // A player starts on the rating of their first rated night; the others on the club default.
         $this->assertSame(1200, DB::table('players')->where('id', 1)->value('initial_rating'));
-        $this->assertSame(1000, DB::table('players')->where('id', 2)->value('initial_rating'));
+        $this->assertSame(1400, DB::table('players')->where('id', 2)->value('initial_rating'));
+
+        // The old site's placeholder rating on 1970-01-01 is not imported as a rating.
+        $this->assertSame(0, DB::table('ratings')->whereDate('date', '1970-01-01')->count());
 
         $this->assertSame(5, Game::count());
         $this->assertSame(2, Game::find(1)->matching_game_id);
@@ -104,7 +108,7 @@ class ImportLegacyTest extends TestCase
         $this->assertSame(2, DB::table('bingos')->count());
 
         $this->assertSame(1, DB::table('ratings')->count());
-        $this->assertSame(1, $this->expectedSkips($report));
+        $this->assertSame(2, $this->expectedSkips($report));
         $this->assertSame('home', DB::table('pages')->value('uri'));
         $this->assertSame('Hello®', DB::table('news')->value('title'));
 
