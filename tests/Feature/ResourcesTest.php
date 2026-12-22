@@ -23,7 +23,7 @@ class ResourcesTest extends TestCase
         $this->get(route('resources.index'))
             ->assertOk()
             ->assertSeeInOrder(['Rules', 'First', 'Second'])
-            ->assertSee(route('resources.download', $file), false)
+            ->assertSee($file->address(), false)
             ->assertSee('https://example.com/b', false)
             ->assertDontSee('Retired');
     }
@@ -36,42 +36,66 @@ class ResourcesTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('resources.index'))->assertDontSee('Private Downloads');
     }
 
-    public function test_a_public_file_downloads_with_its_original_name(): void
+    public function test_old_addresses_redirect_permanently(): void
+    {
+        $this->get('/about/resources')->assertStatus(301)->assertRedirect('/resources');
+        $this->get('/logout')->assertStatus(301)->assertRedirect('/');
+    }
+
+    public function test_a_private_image_is_shown_from_its_secret_address(): void
+    {
+        Storage::fake('local');
+        $resource = Resource::factory()->for(ResourceGroup::factory()->private())->create(['url' => 'file://abc123/Court Photo.png']);
+        Storage::disk('local')->put('resources/abc123', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='));
+
+        $this->assertSame(url("/download/{$resource->id}/abc123/Court%20Photo.png"), $resource->address());
+
+        $this->get("/download/{$resource->id}/abc123/Court%20Photo.png")
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Content-Disposition', 'inline; filename="Court Photo.png"');
+    }
+
+    public function test_other_file_types_from_the_secret_address_are_downloads(): void
     {
         Storage::fake('local');
         $resource = Resource::factory()->file('Rankings.pdf')->create(['url' => 'file://abc123/Rankings.pdf']);
         Storage::disk('local')->put('resources/abc123', 'pdf contents');
 
-        $this->get(route('resources.download', $resource))
-            ->assertOk()
-            ->assertDownload('Rankings.pdf');
+        $this->get($resource->address())->assertOk()->assertDownload('Rankings.pdf');
     }
 
-    public function test_files_in_private_groups_can_still_be_downloaded_by_anyone_with_the_address(): void
+    public function test_the_secret_address_needs_the_right_token_and_name_and_an_active_file(): void
     {
         Storage::fake('local');
+        $resource = Resource::factory()->file('Rankings.pdf')->create(['url' => 'file://abc123/Rankings.pdf']);
+        Storage::disk('local')->put('resources/abc123', 'pdf contents');
+
+        $this->get("/download/{$resource->id}/wrong/Rankings.pdf")->assertNotFound();
+        $this->get("/download/{$resource->id}/abc123/Other.pdf")->assertNotFound();
+        $this->get("/download/{$resource->id}/wrong/Rankings.pdf")->assertNotFound();
+
+        $resource->update(['is_active' => false]);
+        $this->get("/download/{$resource->id}/abc123/Rankings.pdf")->assertNotFound();
+
+        $missing = Resource::factory()->file('Gone.pdf')->create(['url' => 'file://nofile/Gone.pdf']);
+        $this->get($missing->address())->assertNotFound();
+
+        $link = Resource::factory()->link()->create();
+        $this->get("/download/{$link->id}/abc123/Rankings.pdf")->assertNotFound();
+    }
+
+    public function test_the_resource_list_in_the_admin_shows_each_resources_address(): void
+    {
         $group = ResourceGroup::factory()->private()->create();
-        $resource = Resource::factory()->for($group)->create(['url' => 'file://abc123/Picture.png']);
-        Storage::disk('local')->put('resources/abc123', 'image');
+        $file = Resource::factory()->for($group)->create(['url' => 'file://abc123/Court.png']);
+        $link = Resource::factory()->for($group)->link()->create(['url' => 'https://example.com/b']);
 
-        $this->get(route('resources.download', $resource))->assertOk()->assertDownload('Picture.png');
-    }
-
-    public function test_downloads_of_links_inactive_resources_and_missing_files_are_not_found(): void
-    {
-        Storage::fake('local');
-
-        $this->get(route('resources.download', Resource::factory()->link()->create()))->assertNotFound();
-        $this->get(route('resources.download', Resource::factory()->file()->inactive()->create()))->assertNotFound();
-        $this->get(route('resources.download', Resource::factory()->file()->create()))->assertNotFound();
-    }
-
-    public function test_old_addresses_redirect_permanently(): void
-    {
-        $resource = Resource::factory()->file('x.pdf')->create();
-
-        $this->get('/about/resources')->assertStatus(301)->assertRedirect('/resources');
-        $this->get('/logout')->assertStatus(301)->assertRedirect('/');
-        $this->get("/download/{$resource->id}/token/x.pdf")->assertStatus(301)->assertRedirect(route('resources.download', $resource));
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.resource-groups.index'))
+            ->assertOk()
+            ->assertSee(url("/download/{$file->id}/abc123/Court.png"), false)
+            ->assertSee('https://example.com/b', false);
     }
 }

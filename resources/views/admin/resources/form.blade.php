@@ -30,8 +30,8 @@
                 @if ($resource->exists && $resource->isFile())
                     <p class="text-sm text-gray-600">
                         Currently the file
-                        <a href="{{ route('resources.download', $resource) }}">{{ $resource->fileName() }}</a>. Choose
-                        another file or enter a URL to replace it, or leave both blank to keep it.
+                        <a href="{{ $resource->address() }}">{{ $resource->fileName() }}</a>. Choose another file or
+                        enter a URL to replace it, or leave both blank to keep it.
                     </p>
                 @endif
 

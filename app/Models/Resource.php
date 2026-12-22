@@ -92,7 +92,17 @@ class Resource extends Model
         return (string) str($this->url)->after(self::FILE_PREFIX)->after('/');
     }
 
-    private function fileToken(): string
+    /**
+     * The secret address of an uploaded file (`/download/{id}/{token}/{name}`), which can be shared or used in an `<img>`; or a link's own URL.
+     */
+    public function address(): string
+    {
+        return $this->isFile()
+            ? route('resources.file', [$this, $this->fileToken(), $this->fileName()])
+            : $this->url;
+    }
+
+    public function fileToken(): string
     {
         return (string) str($this->url)->after(self::FILE_PREFIX)->before('/');
     }

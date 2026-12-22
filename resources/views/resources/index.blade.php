@@ -9,7 +9,7 @@
                 @foreach ($group->resources as $resource)
                     <li>
                         @if ($resource->isFile())
-                            <a href="{{ route('resources.download', $resource) }}">{{ $resource->title }}</a>
+                            <a href="{{ $resource->address() }}">{{ $resource->title }}</a>
                         @else
                             <a href="{{ $resource->url }}" target="_blank" rel="noopener">{{ $resource->title }}</a>
                         @endif

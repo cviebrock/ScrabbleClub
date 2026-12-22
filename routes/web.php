@@ -19,7 +19,7 @@ use App\Http\Controllers\PlayerGameController;
 use App\Http\Controllers\PlayerRatingController;
 use App\Http\Controllers\PlayerVersusController;
 use App\Http\Controllers\ResourceController;
-use App\Http\Controllers\ResourceDownloadController;
+use App\Http\Controllers\ResourceFileController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WordListController;
 use App\Models\Page;
@@ -47,7 +47,8 @@ Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news}/{slug?}', [NewsController::class, 'show'])->whereNumber('news')->name('news.show');
 
 Route::get('/resources', [ResourceController::class, 'index'])->name('resources.index');
-Route::get('/resources/{resource}/download', ResourceDownloadController::class)->whereNumber('resource')->name('resources.download');
+Route::get('/download/{resource}/{token}/{name}', ResourceFileController::class)
+    ->whereNumber('resource')->where('name', '.*')->name('resources.file');
 
 Route::get('/wordlists', [WordListController::class, 'index'])->name('word-lists.index');
 Route::get('/wordlists/stem/{stem}', [WordListController::class, 'stem'])->where('stem', '[A-Za-z]{5,7}')->name('word-lists.stem');
@@ -55,8 +56,6 @@ Route::get('/wordlists/stem/{stem}', [WordListController::class, 'stem'])->where
 // Addresses used by the old site.
 Route::permanentRedirect('/about/resources', '/resources');
 Route::permanentRedirect('/logout', '/');
-Route::get('/download/{resource}/{token}/{name}', [LegacyRedirectController::class, 'download'])
-    ->whereNumber('resource')->where('name', '.*');
 
 // The old site's automatic /controller/action/id addresses. Query strings (?year=, ?page=) are kept.
 Route::get('/players/details/{player}', [LegacyRedirectController::class, 'player'])->whereNumber('player')->defaults('to', 'players.show');

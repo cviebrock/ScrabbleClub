@@ -105,7 +105,7 @@ class ResourceAdminTest extends TestCase
         $this->assertSame('rules.pdf', $resource->fileName());
         Storage::disk('local')->assertExists($resource->filePath());
 
-        $this->get(route('resources.download', $resource))->assertOk()->assertDownload('rules.pdf');
+        $this->get($resource->address())->assertOk()->assertDownload('rules.pdf');
     }
 
     public function test_uploads_are_limited_to_two_megabytes(): void

@@ -54,20 +54,12 @@
                                         <span class="ml-1 text-xs">(hidden)</span>
                                     @endunless
                                 </td>
-                                <td
-                                    class="max-w-xs truncate px-3 py-1"
-                                    title="{{ $resource->isFile() ? $resource->fileName() : $resource->url }}"
-                                >
-                                    @if ($resource->isFile())
-                                        <a href="{{ route('resources.download', $resource) }}">{{ $resource->fileName() }}</a>
-                                        <span class="text-xs text-gray-500">file</span>
-                                    @else
-                                        <a
-                                            href="{{ $resource->url }}"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >{{ $resource->url }}</a>
-                                    @endif
+                                <td class="max-w-xs truncate px-3 py-1" title="{{ $resource->address() }}">
+                                    <a
+                                        href="{{ $resource->address() }}"
+                                        target="_blank"
+                                        rel="noopener"
+                                    >{{ $resource->isFile() ? $resource->fileName() : $resource->url }}</a>
                                 </td>
                                 <td class="px-3 py-1">
                                     <x-move-buttons
