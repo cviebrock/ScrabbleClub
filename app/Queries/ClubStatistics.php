@@ -82,7 +82,7 @@ class ClubStatistics
      */
     public function bestBingos(): Collection
     {
-        return $this->bingos()->with('player')->orderByRaw('score desc nulls last')->orderByDesc('date')->limit(10)->get();
+        return $this->bingos()->with('player')->highestScoreFirst()->orderByDesc('date')->limit(10)->get();
     }
 
     /**

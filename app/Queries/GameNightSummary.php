@@ -62,7 +62,7 @@ class GameNightSummary
      */
     public function bingos(int $limit = 5): Collection
     {
-        return Bingo::query()->with('player')->where('date', $this->date)->orderByRaw('score desc nulls last')->orderBy('id')->limit($limit)->get();
+        return Bingo::query()->with('player')->where('date', $this->date)->highestScoreFirst()->orderBy('id')->limit($limit)->get();
     }
 
     /**

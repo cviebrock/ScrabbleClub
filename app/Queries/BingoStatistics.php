@@ -37,7 +37,7 @@ class BingoStatistics
      */
     public function best(int $limit = 30): Collection
     {
-        return $this->bingos()->with('player')->orderByRaw('score desc nulls last')->orderByDesc('date')->limit($limit)->get();
+        return $this->bingos()->with('player')->highestScoreFirst()->orderByDesc('date')->limit($limit)->get();
     }
 
     /**

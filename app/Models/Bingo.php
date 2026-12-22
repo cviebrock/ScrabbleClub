@@ -6,6 +6,8 @@ use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
 use Database\Factories\BingoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -56,6 +58,17 @@ class Bingo extends Model
             get: fn (string $value): string => mb_strtoupper($value),
             set: fn (string $value): string => mb_strtolower(trim($value)),
         );
+    }
+
+    /**
+     * Order by score, highest first, with bingos that have no score last. Callers add their own tie-breaker.
+     *
+     * @param  Builder<Bingo>  $query
+     */
+    #[Scope]
+    protected function highestScoreFirst(Builder $query): void
+    {
+        $query->orderByRaw('score desc nulls last');
     }
 
     /**
