@@ -45,12 +45,13 @@ class PlayerStatistics
         $ratings = LatestRatings::onOrBefore(Game::yearBounds($year)[1]);
 
         /** @var Collection<int, \stdClass> $statistics */
-        $statistics = $players->map(function (object $row) use ($bingos, $ratings): object {
+        $statistics = $players->map(function (Player $player) use ($bingos, $ratings): object {
+            $row = (object) $player->getAttributes();
             $bingo = $bingos->get($row->id);
 
             return (object) [
                 'id'                     => (int) $row->id,
-                'full_name'              => $row->full_name,
+                'full_name'              => $player->full_name,
                 'games_played'           => (int) $row->games_played,
                 'wins'                   => (int) $row->wins,
                 'ties'                   => (int) $row->ties,
