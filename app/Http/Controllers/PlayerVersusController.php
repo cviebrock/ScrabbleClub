@@ -15,27 +15,22 @@ class PlayerVersusController extends Controller
     public function __invoke(Player $player, Player $opponent, StatisticsRequest $request): View
     {
         $games = Game::query()
-            ->with(['player', 'opponent'])
             ->where('player_id', $player->id)
             ->where('opponent_id', $opponent->id)
-            ->when($request->year(), fn ($query, int $year) => $query->inYear($year))
-            ->orderByDesc('date')
-            ->orderByDesc('id')
-            ->get();
+            ->when($request->year(), fn ($query, int $year) => $query->inYear($year));
 
-        $wins = $games->where('spread', '>', 0)->count();
-        $ties = $games->where('spread', 0)->count();
-        $played = $games->count();
+        $record = (clone $games)->withRecordTotals()->toBase()->first();
+        $played = (int) $record->games_played;
 
         return view('players.versus', [
-            'games'          => $games,
+            'games'          => $games->with(['player', 'opponent'])->orderByDesc('date')->orderByDesc('id')->get(),
             'played'         => $played,
-            'wins'           => $wins,
-            'ties'           => $ties,
-            'losses'         => $played - $wins - $ties,
-            'averageScore'   => $played ? round($games->avg('player_score')) : null,
-            'averageAgainst' => $played ? round($games->avg('opponent_score')) : null,
-            'averageSpread'  => $played ? round($games->avg('spread')) : null,
+            'wins'           => (int) $record->wins,
+            'ties'           => (int) $record->ties,
+            'losses'         => (int) $record->losses,
+            'averageScore'   => $played ? (int) $record->average_score : null,
+            'averageAgainst' => $played ? (int) $record->average_opponent_score : null,
+            'averageSpread'  => $played ? (int) $record->average_spread : null,
         ]);
     }
 }

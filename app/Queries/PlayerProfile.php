@@ -21,16 +21,7 @@ class PlayerProfile
      */
     public function summary(): object
     {
-        $row = $this->games()->toBase()->selectRaw('
-            count(*) as games_played,
-            count(distinct date) as dates_played,
-            count(*) filter (where spread > 0) as wins,
-            count(*) filter (where spread = 0) as ties,
-            count(*) filter (where spread < 0) as losses,
-            round(avg(player_score)) as average_score,
-            round(avg(opponent_score)) as average_opponent_score,
-            round(avg(spread)) as average_spread
-        ')->first();
+        $row = $this->games()->withRecordTotals()->selectRaw('count(distinct date) as dates_played')->toBase()->first();
 
         return (object) array_map('intval', (array) $row);
     }

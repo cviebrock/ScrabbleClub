@@ -6,7 +6,6 @@ use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * The per-player table on the Players page, for one year.
@@ -18,25 +17,15 @@ class PlayerStatistics
      */
     public function forYear(int $year): Collection
     {
-        $range = Game::yearBounds($year);
-
-        $players = DB::table('players as p')
-            ->join('games as g', 'g.player_id', '=', 'p.id')
-            ->whereBetween('g.date', $range)
-            ->groupBy('p.id', 'p.firstname', 'p.lastname')
+        $players = Game::query()
+            ->inYear($year)
+            ->withRecordTotals()
+            ->toBase()
+            ->join('players', 'players.id', '=', 'games.player_id')
+            ->groupBy('players.id', 'players.firstname', 'players.lastname')
             ->orderByDesc('games_played')
-            ->orderBy('p.lastname')
-            ->selectRaw('
-                p.id, p.firstname, p.lastname,
-                count(g.id) as games_played,
-                count(*) filter (where g.spread > 0) as wins,
-                count(*) filter (where g.spread = 0) as ties,
-                count(*) filter (where g.spread < 0) as losses,
-                round(avg(g.player_score)) as average_score,
-                round(avg(g.opponent_score)) as average_opponent_score,
-                round(avg(g.spread)) as average_spread,
-                max(g.player_score) as best_score
-            ')
+            ->orderBy('players.lastname')
+            ->selectRaw('players.id, players.firstname, players.lastname, max(player_score) as best_score')
             ->get();
 
         $bingos = Bingo::query()
@@ -47,7 +36,7 @@ class PlayerStatistics
             ->get()
             ->keyBy('player_id');
 
-        $ratings = LatestRatings::onOrBefore($range[1]);
+        $ratings = LatestRatings::onOrBefore(Game::yearBounds($year)[1]);
 
         /** @var Collection<int, \stdClass> $statistics */
         $statistics = $players->map(function (object $row) use ($bingos, $ratings): object {

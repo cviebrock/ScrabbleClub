@@ -89,6 +89,27 @@ class Game extends Model
     }
 
     /**
+     * Add the win, tie and loss counts and the average scores of the games in the query, from each row's
+     * player's point of view. This is the one definition of that tally; group the query to get one per player.
+     * Use it on a base query (`->toBase()`), since the result is not a game.
+     *
+     * @param  Builder<Game>  $query
+     */
+    #[Scope]
+    protected function withRecordTotals(Builder $query): void
+    {
+        $query->selectRaw('
+            count(*) as games_played,
+            count(*) filter (where spread > 0) as wins,
+            count(*) filter (where spread = 0) as ties,
+            count(*) filter (where spread < 0) as losses,
+            round(avg(player_score)) as average_score,
+            round(avg(opponent_score)) as average_opponent_score,
+            round(avg(spread)) as average_spread
+        ');
+    }
+
+    /**
      * Games that have both rows entered (the opponent's perspective exists).
      *
      * @param  Builder<Game>  $query
