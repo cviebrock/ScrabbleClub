@@ -1,5 +1,5 @@
 <x-layouts.app title="Club Statistics">
-    <x-year-picker :year="$year" />
+    <x-year-picker :year="$year" :path="route('club')" />
 
     <x-page-header title="Club Statistics" />
     <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
@@ -10,7 +10,7 @@
         <x-stat-row label="Average Players per Date">
             {{ round($overall['players_per_date']) }}
             @if ($attendance->isNotEmpty())
-                <x-chart type="attendance" class="mt-1 inline-block align-middle" style="width: 220px" height="30px" aria-label="Attendance on each club night"
+                <x-chart type="attendance" class="ml-3 inline-block align-middle" style="width: 220px" height="30px" aria-label="Attendance on each club night"
                          :options="['points' => $attendance->map(fn ($night) => [$night->date, $night->players])->all()]" />
             @endif
         </x-stat-row>
@@ -26,17 +26,17 @@
     </x-stat-table>
 
     <h2 class="mb-2 text-2xl font-semibold">Highest Individual Scores</h2>
-    <x-game-table :games="$records['high_scores']" />
+    <x-game-table :games="$records['high_scores']" :sortable="false" />
 
     <h2 class="mb-2 text-2xl font-semibold">Highest Losses</h2>
-    <x-game-table :games="$records['high_losses']" />
+    <x-game-table :games="$records['high_losses']" :sortable="false" />
 
     <h2 class="mb-2 text-2xl font-semibold">Biggest Spreads</h2>
-    <x-game-table :games="$records['biggest_spreads']" />
+    <x-game-table :games="$records['biggest_spreads']" :sortable="false" />
 
     <h2 class="mb-2 text-2xl font-semibold">Highest Combined Scores</h2>
-    <x-game-table :games="$records['highest_combined']" :combined="true" />
+    <x-game-table :games="$records['highest_combined']" :sortable="false" :combined="true" />
 
     <h2 class="mb-2 text-2xl font-semibold">Best Bingos</h2>
-    <x-bingo-table :bingos="$bingos" />
+    <x-bingo-table :bingos="$bingos" :sortable="false" />
 </x-layouts.app>

@@ -63,7 +63,7 @@ class ClubStatistics
             ->when($where, fn (Builder $query) => $query->whereRaw($where))
             ->orderByRaw($order)
             ->orderByDesc('date')
-            ->limit(5)
+            ->limit(10)
             ->get();
 
         return [
@@ -79,7 +79,7 @@ class ClubStatistics
      */
     public function bestBingos(): Collection
     {
-        return $this->bingos()->with('player')->orderByRaw('score desc nulls last')->orderByDesc('date')->limit(5)->get();
+        return $this->bingos()->with('player')->orderByRaw('score desc nulls last')->orderByDesc('date')->limit(10)->get();
     }
 
     /**

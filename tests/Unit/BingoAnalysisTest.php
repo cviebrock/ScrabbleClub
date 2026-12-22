@@ -49,24 +49,31 @@ class BingoAnalysisTest extends TestCase
         $this->assertSame(90, $aabb->average_score);
     }
 
-    public function test_tails_fold_small_slices_into_an_other_slice(): void
+    public function test_tails_fold_small_slices_into_other_slices_that_continue_outwards(): void
     {
-        $words = [];
-        foreach (range(1, 20) as $i) {
-            $words[] = ['stones', 70];   // ...nes
-        }
-        foreach (range(1, 20) as $i) {
-            $words[] = ['stoners', 70];  // ...ers
-        }
-        $words[] = ['rarely', 60];       // 1 of 41: under 5%, so folded away
+        $words = [...array_fill(0, 20, ['stoned', 70]), ...array_fill(0, 2, ['bared', 60]), ['sound', 50], ['rarely', 40]];
 
         $tails = (new BingoAnalysis($words))->tails();
 
-        $this->assertSame(41, $tails['total']);
-        $names = array_column($tails['tree'], 'name');
-        $this->assertSame(['S', '~'], $names);
-        $this->assertSame(40, collect($tails['tree'][0]['children'])->sum(fn ($child) => $child['value'] ?? collect($child['children'])->sum('value')));
-        $this->assertSame(1, $tails['tree'][1]['value']);
+        $this->assertSame(24, $tails['total']);
+
+        // Ring 1: D is big enough; Y (1 of 24) is folded into ~, which continues as ~~ and ~~~.
+        $this->assertSame(['D', '~'], array_column($tails['tree'], 'name'));
+        $other = $tails['tree'][1];
+        $this->assertSame('~~', $other['children'][0]['name']);
+        $this->assertSame('~~~', $other['children'][0]['children'][0]['name']);
+        $this->assertSame(1, $other['children'][0]['children'][0]['value']);
+
+        // Ring 2 under D: ED is real, the single ND is folded into ~D, which continues as ~~D.
+        $d = $tails['tree'][0];
+        $this->assertSame(['ED', '~D'], array_column($d['children'], 'name'));
+        $this->assertSame(['~~D'], array_column($d['children'][1]['children'], 'name'));
+        $this->assertSame(1, $d['children'][1]['children'][0]['value']);
+
+        // Ring 3 under ED: NED is real, RED (2 of 22) is folded into ~ED.
+        $ed = $d['children'][0];
+        $this->assertSame(['NED', '~ED'], array_column($ed['children'], 'name'));
+        $this->assertSame([20, 2], array_column($ed['children'], 'value'));
     }
 
     public function test_colours_are_lightened_for_outer_rings_and_grey_for_other(): void

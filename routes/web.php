@@ -34,7 +34,7 @@ Route::prefix('players/{player}')->whereNumber('player')->group(function () {
     Route::get('/versus/{opponent}', PlayerVersusController::class)->whereNumber('opponent')->name('players.versus');
 });
 
-Route::get('/club', ClubStatisticsController::class)->name('club');
+Route::get('/club/{year?}', ClubStatisticsController::class)->where('year', '\d{4}')->name('club');
 Route::get('/club/summary/{date}', [GameNightController::class, 'show'])
     ->where('date', '\d{4}-\d{2}-\d{2}')->name('club.summary');
 Route::get('/bingo', BingoStatisticsController::class)->name('bingos.index');

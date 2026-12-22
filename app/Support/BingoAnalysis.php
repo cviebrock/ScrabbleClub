@@ -143,7 +143,8 @@ class BingoAnalysis
 
     /**
      * The endings of all bingos as rings for a sunburst chart: the last letter, the last two
-     * and the last three. Small slices are folded into a "~" (other) slice at each level.
+     * and the last three. Small slices are folded into a "~" (some other letter) slice at each
+     * level, and that slice carries on through the outer rings (`~D`, then `~~D`).
      *
      * @return array{tree: list<array<string, mixed>>, total: int}
      */
@@ -203,21 +204,21 @@ class BingoAnalysis
                 }
 
                 if ($otherThird > 0) {
-                    $leaves[] = $this->node('~', 0, 3, value: $otherThird);
+                    $leaves[] = $this->otherSlice('~'.strtoupper($secondLetter.$last), 3, $otherThird);
                 }
 
                 $children[] = $this->node(strtoupper($secondLetter.$last), $index, 2, children: $leaves);
             }
 
             if ($otherSecond > 0) {
-                $children[] = $this->node('~', 0, 2, value: $otherSecond);
+                $children[] = $this->otherSlice('~'.strtoupper($last), 2, $otherSecond);
             }
 
             $tree[] = $this->node(strtoupper($last), $index, 1, children: $children);
         }
 
         if ($otherTotal > 0) {
-            $tree[] = $this->node('~', 0, 1, value: $otherTotal);
+            $tree[] = $this->otherSlice('~', 1, $otherTotal);
         }
 
         return ['tree' => $tree, 'total' => $total];
@@ -232,6 +233,21 @@ class BingoAnalysis
         $lighten = (($level - 1) * 10) / 100;
 
         return sprintf('#%02x%02x%02x', ...array_map(fn (int $channel): int => (int) ($channel * (1 - $lighten) + 255 * $lighten), $base));
+    }
+
+    /**
+     * A folded-away slice: "some other letter" followed by the known ending. It continues as a
+     * single slice through the remaining rings so the chart stays complete.
+     *
+     * @return array<string, mixed>
+     */
+    private function otherSlice(string $name, int $level, int $value): array
+    {
+        if ($level >= 3) {
+            return $this->node($name, 0, $level, value: $value);
+        }
+
+        return $this->node($name, 0, $level, children: [$this->otherSlice('~'.$name, $level + 1, $value)]);
     }
 
     /**

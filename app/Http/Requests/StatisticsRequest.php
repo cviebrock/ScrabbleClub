@@ -6,13 +6,24 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * The query string shared by the statistics pages: `?year=` (and `?min_games=` on the player table).
+ * The year (`?year=`, or in the path on the club page) shared by the statistics pages, and
+ * `?min_games=` on the player table.
  */
 class StatisticsRequest extends FormRequest
 {
     public function authorize(): bool
     {
         return true;
+    }
+
+    /**
+     * Pages that take the year in the path (`/club/2026`) validate it like the query string value.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ($this->route('year') !== null) {
+            $this->merge(['year' => $this->route('year')]);
+        }
     }
 
     /**

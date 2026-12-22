@@ -92,7 +92,10 @@ class GameNightSummary
      */
     public function ratings(): Collection
     {
-        return Rating::query()->with('player')->where('date', $this->date)->get();
+        return Rating::query()->with('player')->where('date', $this->date)
+            ->orderByRaw('(ending_rating::int - starting_rating::int) desc nulls last')
+            ->orderByRaw('performance_rating desc nulls last')
+            ->get();
     }
 
     /**

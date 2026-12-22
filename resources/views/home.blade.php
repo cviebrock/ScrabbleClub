@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_17rem]">
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_19.5rem]">
         <div>
             @if ($page)
                 <x-page-header :title="$page->title" />
@@ -23,7 +23,7 @@
         </div>
 
         @if ($night)
-            <aside class="space-y-5 text-sm">
+            <aside class="space-y-5 self-start rounded-lg border border-sky-200 bg-sky-50 px-3 py-4 text-sm">
                 <h2 class="text-xl font-semibold">
                     Last Week’s Statistics
                     <span class="block text-sm font-normal text-gray-500">{{ \Illuminate\Support\Carbon::parse($night->date)->format('M j, Y') }}</span>
@@ -39,11 +39,11 @@
                     <div>
                         <h3 class="mb-1 font-semibold">Bingos</h3>
                         <table class="w-full">
-                            <tbody class="divide-y divide-gray-200">
+                            <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBingos as $bingo)
-                                    <tr @class(['text-red-700' => ! $bingo->is_valid])>
-                                        <td class="py-1 pr-2">{{ $bingo->player->full_name }}</td>
-                                        <td class="py-1 pr-2 font-mono">{{ $bingo->is_valid ? '✓' : '✗' }} {{ $bingo->word }}</td>
+                                    <tr @class(['bg-red-100' => ! $bingo->is_valid])>
+                                        <td class="whitespace-nowrap py-1 pr-2">{{ $bingo->player->full_name }}</td>
+                                        <td class="py-1 pr-2 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                                         <td class="py-1 text-right tabular-nums">{{ $bingo->score }}</td>
                                     </tr>
                                 @endforeach
@@ -55,7 +55,7 @@
                 <div>
                     <h3 class="mb-1 font-semibold">High Scores</h3>
                     <table class="w-full">
-                        <tbody class="divide-y divide-gray-200">
+                        <tbody class="divide-y divide-sky-200">
                             @foreach ($nightHighScores as $game)
                                 <tr>
                                     <td class="py-1 pr-2">{{ $game->player->full_name }}</td>
@@ -70,11 +70,11 @@
                     <div>
                         <h3 class="mb-1 font-semibold">Best Performances</h3>
                         <table class="w-full">
-                            <tbody class="divide-y divide-gray-200">
+                            <tbody class="divide-y divide-sky-200">
                                 @foreach ($nightBestPerformances as $rating)
                                     <tr>
-                                        <td class="py-1 pr-2">{{ $rating->player->full_name }}</td>
-                                        <td class="py-1 pr-2 tabular-nums">{{ number_format($rating->games_won, 1) }}-{{ number_format($rating->games_played - $rating->games_won, 1) }}</td>
+                                        <td class="whitespace-nowrap py-1 pr-2">{{ $rating->player->full_name }}</td>
+                                        <td class="whitespace-nowrap py-1 pr-2 tabular-nums">{{ number_format($rating->games_won, 1) }}-{{ number_format($rating->games_played - $rating->games_won, 1) }}</td>
                                         <td class="py-1 pr-2 text-right tabular-nums">{{ sprintf('%+d', $rating->delta) }}</td>
                                         <td class="py-1 text-right tabular-nums text-gray-500">{{ $rating->performance_rating }}</td>
                                     </tr>

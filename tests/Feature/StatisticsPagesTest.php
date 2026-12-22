@@ -54,7 +54,7 @@ class StatisticsPagesTest extends TestCase
     {
         $this->get(route('players.index', ['year' => 1900]))->assertSessionHasErrors('year');
         $this->get(route('players.show', [$this->ann, 'year' => 'abc']))->assertSessionHasErrors('year');
-        $this->get(route('club', ['year' => 3000]))->assertSessionHasErrors('year');
+        $this->get(route('club', 3000))->assertSessionHasErrors('year');
     }
 
     public function test_a_player_page_shows_their_record_bingos_and_best_games(): void
@@ -116,6 +116,31 @@ class StatisticsPagesTest extends TestCase
             ->assertSee('data-chart="attendance"', false)
             ->assertSee('Highest Individual Scores')
             ->assertSee('STONED');
+    }
+
+    public function test_the_club_year_is_part_of_the_path_and_the_old_query_string_redirects(): void
+    {
+        $this->assertSame(url('/club/2024'), route('club', 2024));
+
+        $this->get('/club/2024')->assertOk()->assertSee('For 2024');
+        $this->get('/club?year=2024')->assertRedirect('/club/2024')->assertStatus(301);
+        $this->get('/club?year=1900')->assertSessionHasErrors('year');
+    }
+
+    public function test_the_club_record_tables_shade_winners_and_are_not_sortable(): void
+    {
+        $page = $this->get(route('club'))->assertOk();
+
+        $page->assertSee('bg-green-100', false)->assertSee('bg-red-100', false)->assertDontSee('text-green-800', false);
+        $this->assertStringNotContainsString('x-data="sortableTable"', $page->getContent());
+    }
+
+    public function test_phoney_bingos_get_a_red_row_and_grey_marks(): void
+    {
+        $page = $this->get(route('bingos.index'))->assertOk();
+
+        $page->assertSee('<tr class="bg-red-100">', false)->assertSee('text-gray-400', false);
+        $this->assertStringNotContainsString('sortableTable', $page->getContent());
     }
 
     public function test_the_game_night_summary_lists_each_game_once(): void

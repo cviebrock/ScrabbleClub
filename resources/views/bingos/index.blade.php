@@ -15,23 +15,23 @@
         </x-stat-table>
 
         <h2 class="mb-2 text-2xl font-semibold">Best Bingos</h2>
-        <x-bingo-table :bingos="$best" class="mb-8" />
+        <x-bingo-table :bingos="$best" :sortable="false" class="mb-8" />
 
         <div class="mb-8 grid gap-8 md:grid-cols-2">
             <div>
                 <h2 class="mb-2 text-2xl font-semibold">Common Bingos</h2>
-                <table x-data="sortableTable" class="w-full border border-gray-300 text-sm">
+                <table class="w-full border border-gray-300 text-sm">
                     <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
                         <tr>
-                            <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Bingo</th>
-                            <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">Times Played</th>
-                            <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">Avg. Score</th>
+                            <x-sortable-th :sortable="false">Bingo</x-sortable-th>
+                            <x-sortable-th :sortable="false" class="text-right">Times Played</x-sortable-th>
+                            <x-sortable-th :sortable="false" class="text-right">Avg. Score</x-sortable-th>
                         </tr>
                     </thead>
-                    <tbody data-sortable>
+                    <tbody>
                         @foreach ($commonest as $bingo)
-                            <tr @class(['odd:bg-white even:bg-gray-50', 'text-red-700' => ! $bingo->is_valid])>
-                                <td class="px-3 py-1 font-mono"><span class="mr-1 {{ $bingo->is_valid ? 'text-green-700' : 'text-red-700' }}">{{ $bingo->is_valid ? '✓' : '✗' }}</span>{{ $bingo->word }}</td>
+                            <tr @class(['bg-red-100' => ! $bingo->is_valid, 'odd:bg-white even:bg-gray-50' => $bingo->is_valid])>
+                                <td class="px-3 py-1 font-mono"><x-bingo-mark :valid="$bingo->is_valid" />{{ $bingo->word }}</td>
                                 <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->times_played }}</td>
                                 <td class="px-3 py-1 text-right tabular-nums">{{ $bingo->average_score ?: '—' }}</td>
                             </tr>

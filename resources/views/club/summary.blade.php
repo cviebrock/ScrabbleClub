@@ -20,11 +20,11 @@
     </x-stat-table>
 
     <h2 class="mb-2 text-2xl font-semibold">Performance</h2>
-    <x-ratings-table :ratings="$ratings" :show-player="true" :show-date="false" />
+    <x-ratings-table :ratings="$ratings" :show-player="true" :show-date="false" :sorted-column="8" :sorted-descending="true" class="mb-8" />
 
     <h2 class="mb-2 text-2xl font-semibold">Best Bingos</h2>
-    <x-bingo-table :bingos="$bingos" :show-date="false" />
+    <x-bingo-table :bingos="$bingos" :show-date="false" class="mb-8" />
 
     <h2 class="mb-2 text-2xl font-semibold">All Games</h2>
-    <x-game-table :games="$games" :mark-winners="false" :hide-date="true" />
+    <x-game-table :games="$games" :mark-winners="false" :hide-date="true" :sorted-column="4" :sorted-descending="true" />
 </x-layouts.app>

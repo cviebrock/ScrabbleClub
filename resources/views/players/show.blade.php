@@ -58,7 +58,7 @@
         'best_combined' => ['Best Combined', 'highest combined score'],
     ] as $key => [$heading, $note])
         <h2 class="mb-2 text-2xl font-semibold">{{ $heading }} @if ($note)<span class="text-base font-normal text-gray-500">{{ $note }}</span>@endif</h2>
-        <x-game-table :games="collect([$highlights[$key]])->filter()" :combined="$key === 'best_combined'" />
+        <x-game-table :games="collect([$highlights[$key]])->filter()" :combined="$key === 'best_combined'" :sortable="false" />
     @endforeach
 
     <h2 class="mb-2 text-2xl font-semibold">One-on-One History</h2>

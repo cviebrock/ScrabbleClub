@@ -1,4 +1,4 @@
-@props(['year' => null, 'all' => true, 'label' => 'Show stats for'])
+@props(['year' => null, 'all' => true, 'label' => 'Show stats for', 'path' => null])
 
 @php
     $years = range(config('scrabble.current_year'), config('scrabble.first_year'));
@@ -11,7 +11,8 @@
         @endif
     @endforeach
     <label for="year" class="text-gray-600">{{ $label }}</label>
-    <select name="year" id="year" onchange="this.form.submit()" class="rounded border border-gray-300 px-2 py-1">
+    {{-- With `path` the year goes in the URL (/club/2026) instead of the query string. --}}
+    <select name="year" id="year" @if ($path) onchange="window.location = '{{ $path }}' + (this.value ? '/' + this.value : '')" @else onchange="this.form.submit()" @endif class="rounded border border-gray-300 px-2 py-1">
         @if ($all)
             <option value="">All time</option>
         @endif

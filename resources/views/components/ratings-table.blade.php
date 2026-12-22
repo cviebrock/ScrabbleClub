@@ -1,20 +1,17 @@
-@props(['ratings', 'showPlayer' => false, 'showDate' => true])
+@props(['ratings', 'showPlayer' => false, 'showDate' => true, 'sortedColumn' => null, 'sortedDescending' => false])
 
 @if ($ratings->isEmpty())
     <p class="mb-6 text-sm text-gray-500">No ratings.</p>
 @else
     <div class="overflow-x-auto">
-        <table {{ $attributes->merge(['x-data' => 'sortableTable'])->class('w-full border border-gray-300 text-sm') }}>
+        <table {{ $attributes->merge(['x-data' => 'sortableTable'.($sortedColumn === null ? '' : '('.json_encode(['column' => $sortedColumn, 'descending' => $sortedDescending]).')')])->class('w-full border border-gray-300 text-sm') }}>
             <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
                 <tr>
-                    @if ($showPlayer)
-                        <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Player</th>
-                    @endif
-                    @if ($showDate)
-                        <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">Date</th>
-                    @endif
-                    @foreach (['Initial Rating', 'Games Played', 'Avg. Opp. Rating', 'Expected Wins', 'Wins', 'K', 'Perf. Rating', 'Change', 'Final Rating'] as $heading)
-                        <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">{{ $heading }}</th>
+                    @php
+                        $headings = array_merge($showPlayer ? ['Player' => ''] : [], $showDate ? ['Date' => ''] : [], array_fill_keys(['Initial Rating', 'Games Played', 'Avg. Opp. Rating', 'Expected Wins', 'Wins', 'K', 'Perf. Rating', 'Change', 'Final Rating'], 'text-right'));
+                    @endphp
+                    @foreach ($headings as $heading => $align)
+                        <x-sortable-th :sorted="$sortedColumn === $loop->index ? ($sortedDescending ? 'descending' : 'ascending') : null" :class="$align.($heading === 'Player' ? ' whitespace-nowrap' : '')">{{ $heading }}</x-sortable-th>
                     @endforeach
                 </tr>
             </thead>
@@ -22,7 +19,7 @@
                 @foreach ($ratings as $rating)
                     <tr class="odd:bg-white even:bg-gray-50">
                         @if ($showPlayer)
-                            <td class="px-3 py-1"><a href="{{ route('players.show', $rating->player_id) }}">{{ $rating->player->full_name }}</a></td>
+                            <td class="whitespace-nowrap px-3 py-1"><a href="{{ route('players.show', $rating->player_id) }}">{{ $rating->player->full_name }}</a></td>
                         @endif
                         @if ($showDate)
                             <td class="whitespace-nowrap px-3 py-1" data-sort="{{ $rating->date?->toDateString() }}">{{ $rating->date?->format('d-M-Y') }}</td>

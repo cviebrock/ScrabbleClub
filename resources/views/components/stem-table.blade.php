@@ -1,14 +1,14 @@
-@props(['rows', 'heading'])
+@props(['rows', 'heading', 'sortable' => false])
 
-<table x-data="sortableTable" class="w-full border border-gray-300 text-sm">
+<table @if ($sortable) x-data="sortableTable" @endif class="w-full border border-gray-300 text-sm">
     <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
         <tr>
-            <th class="sortable border-b border-gray-300 px-3 py-2" @click="sort($el.cellIndex)">{{ $heading }}</th>
-            <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">Times Played</th>
-            <th class="sortable border-b border-gray-300 px-3 py-2 text-right" @click="sort($el.cellIndex)">Avg. Score</th>
+            <x-sortable-th :sortable="$sortable">{{ $heading }}</x-sortable-th>
+            <x-sortable-th :sortable="$sortable" class="text-right">Times Played</x-sortable-th>
+            <x-sortable-th :sortable="$sortable" class="text-right">Avg. Score</x-sortable-th>
         </tr>
     </thead>
-    <tbody data-sortable>
+    <tbody @if ($sortable) data-sortable @endif>
         @foreach ($rows as $row)
             <tr class="odd:bg-white even:bg-gray-50">
                 <td class="px-3 py-1 font-mono">{{ strtoupper($row->word) }}</td>

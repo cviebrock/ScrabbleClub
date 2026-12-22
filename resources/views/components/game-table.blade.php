@@ -1,19 +1,22 @@
-@props(['games', 'markWinners' => true, 'hideDate' => false, 'combined' => false, 'sortedColumn' => null, 'sortedDescending' => false])
+@props(['games', 'markWinners' => true, 'hideDate' => false, 'combined' => false, 'sortable' => true, 'sortedColumn' => null, 'sortedDescending' => false])
 
 @if ($games->isEmpty())
     <p class="mb-6 text-sm text-gray-500">No games to display.</p>
 @else
-    <table {{ $attributes->merge(['x-data' => $sortedColumn === null ? 'sortableTable' : 'sortableTable('.json_encode(['column' => $sortedColumn, 'descending' => $sortedDescending]).')']) }} class="mb-6 w-full border border-gray-300 text-sm">
+    @php
+        $initial = $sortedColumn === null ? '' : '('.json_encode(['column' => $sortedColumn, 'descending' => $sortedDescending]).')';
+        $headings = array_merge($hideDate ? [] : ['Date' => ''], ['Player' => '', 'Score' => 'text-right', 'Opponent' => '', 'O. Score' => 'text-right', ($combined ? 'Combined' : 'Spread') => 'text-right']);
+    @endphp
+
+    <table {{ $attributes->merge(['x-data' => $sortable ? 'sortableTable'.$initial : null]) }} class="mb-6 w-full border border-gray-300 text-sm">
         <thead class="bg-gray-100 text-left text-xs uppercase tracking-wide text-gray-600">
             <tr>
-                @foreach (array_merge($hideDate ? [] : ['Date' => ''], ['Player' => '', 'Score' => 'text-right', 'Opponent' => '', 'O. Score' => 'text-right', ($combined ? 'Combined' : 'Spread') => 'text-right']) as $heading => $align)
-                    <th class="sortable border-b border-gray-300 px-3 py-2 {{ $align }}"
-                        @if ($sortedColumn === $loop->index) aria-sort="{{ $sortedDescending ? 'descending' : 'ascending' }}" @endif
-                        @click="sort($el.cellIndex)">{{ $heading }}</th>
+                @foreach ($headings as $heading => $align)
+                    <x-sortable-th :sortable="$sortable" :sorted="$sortedColumn === $loop->index ? ($sortedDescending ? 'descending' : 'ascending') : null" :class="$align">{{ $heading }}</x-sortable-th>
                 @endforeach
             </tr>
         </thead>
-        <tbody data-sortable>
+        <tbody @if ($sortable) data-sortable @endif>
             @foreach ($games as $game)
                 @php
                     $playerClass = $opponentClass = '';
