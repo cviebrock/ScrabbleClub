@@ -81,11 +81,7 @@ class GameNightSummary
      */
     public function bestPerformances(int $limit = 5): Collection
     {
-        return Rating::query()->with('player')->where('date', $this->date)
-            ->orderByRaw('(ending_rating::int - starting_rating::int) desc nulls last')
-            ->orderByRaw('performance_rating desc nulls last')
-            ->limit($limit)
-            ->get();
+        return Rating::query()->with('player')->where('date', $this->date)->biggestGainFirst()->limit($limit)->get();
     }
 
     /**
@@ -95,10 +91,7 @@ class GameNightSummary
      */
     public function ratings(): Collection
     {
-        return Rating::query()->with('player')->where('date', $this->date)
-            ->orderByRaw('(ending_rating::int - starting_rating::int) desc nulls last')
-            ->orderByRaw('performance_rating desc nulls last')
-            ->get();
+        return Rating::query()->with('player')->where('date', $this->date)->biggestGainFirst()->get();
     }
 
     /**

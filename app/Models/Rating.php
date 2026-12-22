@@ -6,6 +6,8 @@ use App\Models\Concerns\FiltersByYear;
 use Carbon\CarbonInterface;
 use Database\Factories\RatingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -46,6 +48,20 @@ class Rating extends Model
     public function player(): BelongsTo
     {
         return $this->belongsTo(Player::class);
+    }
+
+    /**
+     * Order by the biggest rating gain, then the best performance rating. Rows with no rating come last. This is
+     * the SQL form of the `delta` attribute, and the one ordering for a night's ratings.
+     *
+     * @param  Builder<Rating>  $query
+     */
+    #[Scope]
+    protected function biggestGainFirst(Builder $query): void
+    {
+        $query
+            ->orderByRaw('(ending_rating::int - starting_rating::int) desc nulls last')
+            ->orderByRaw('performance_rating desc nulls last');
     }
 
     /**
