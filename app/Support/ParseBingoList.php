@@ -4,7 +4,7 @@ namespace App\Support;
 
 /**
  * Reads the bingo box on the game entry form: one bingo per line or comma-separated, each a word
- * and (optionally) its score, e.g. "stoned 72, shelter-68".
+ * and (optionally) its score after a space, e.g. "stoned 72, shelter, jumping 110".
  */
 class ParseBingoList
 {
@@ -22,7 +22,7 @@ class ParseBingoList
                 continue;
             }
 
-            if (preg_match('/^([A-Za-z]+)(?:[\s\-]+(\d+))?$/', $text, $matches) === 1) {
+            if (preg_match('/^([A-Za-z]+)(?:\s+(\d+))?$/', $text, $matches) === 1) {
                 $entries[] = [
                     'text' => $text,
                     'word' => mb_strtolower($matches[1]),

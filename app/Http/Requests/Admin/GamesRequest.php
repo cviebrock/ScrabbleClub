@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Bingo;
 use App\Models\Player;
 use App\Models\WordList;
 use App\Support\ParseBingoList;
@@ -85,7 +86,9 @@ class GamesRequest extends FormRequest
 
             foreach ($entries as $entry) {
                 if ($entry['word'] === null || strlen($entry['word']) < 2 || strlen($entry['word']) > 15) {
-                    $validator->errors()->add('bingos', "“{$entry['text']}” is not a bingo. Enter a word and optionally its score, for example “stoned 72”.");
+                    $validator->errors()->add('bingos', "“{$entry['text']}” is not a bingo. Enter a word and optionally its score after a space, for example “stoned 72”.");
+                } elseif ($entry['score'] !== null && ($entry['score'] < Bingo::MINIMUM_SCORE || $entry['score'] > 1000)) {
+                    $validator->errors()->add('bingos', "“{$entry['text']}” has an impossible score: a bingo scores at least ".Bingo::MINIMUM_SCORE.' and at most 1000.');
                 }
             }
 

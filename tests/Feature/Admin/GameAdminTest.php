@@ -175,7 +175,7 @@ class GameAdminTest extends TestCase
     {
         $this->wordList();
 
-        $this->post(route('admin.games.store'), $this->entry(['bingos' => "stoned 72\nzzzzzzz-80, qqqqqq"]))
+        $this->post(route('admin.games.store'), $this->entry(['bingos' => "stoned 72\nzzzzzzz 80, qqqqqq"]))
             ->assertSessionHas('success');
 
         $this->assertSame(3, Bingo::count());
@@ -189,6 +189,65 @@ class GameAdminTest extends TestCase
         $this->assertFalse(Bingo::where('word', 'zzzzzzz')->firstOrFail()->is_valid);
         $this->assertSame(80, Bingo::where('word', 'zzzzzzz')->firstOrFail()->score);
         $this->assertNull(Bingo::where('word', 'qqqqqq')->firstOrFail()->score);
+    }
+
+    public function test_a_list_of_words_with_and_without_scores_is_accepted(): void
+    {
+        $this->wordList();
+
+        $this->post(route('admin.games.store'), $this->entry(['bingos' => 'stoned 72, shelter, jumping 110']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(3, Bingo::count());
+        $this->assertSame(110, Bingo::where('word', 'jumping')->firstOrFail()->score);
+    }
+
+    public function test_a_dash_does_not_separate_a_word_from_its_score(): void
+    {
+        $this->wordList();
+
+        $this->post(route('admin.games.store'), $this->entry(['bingos' => 'shelter-68']))
+            ->assertSessionHasErrors('bingos');
+
+        $this->assertSame(0, Game::count());
+    }
+
+    public function test_a_bingo_cannot_score_less_than_55_or_more_than_1000(): void
+    {
+        $this->wordList();
+
+        foreach (['stoned 52', 'stoned 0', 'stoned 1001'] as $bingos) {
+            $this->post(route('admin.games.store'), $this->entry(['bingos' => $bingos]))->assertSessionHasErrors('bingos');
+        }
+
+        $this->post(route('admin.games.store'), $this->entry(['bingos' => 'stoned 55']))->assertSessionHasNoErrors();
+        $this->assertSame(55, Bingo::firstOrFail()->score);
+    }
+
+    public function test_the_bingo_box_suggests_random_words_from_the_current_word_list(): void
+    {
+        $list = WordList::factory()->effective('2020-01-01')->create(['id' => 'wow24']);
+        foreach (['stoners', 'shelters', 'jumpings', 'planters'] as $word) {
+            Word::factory()->for($list, 'wordList')->spelling($word)->create();
+        }
+        Word::factory()->for($list, 'wordList')->spelling('cat')->create();
+
+        $placeholder = $this->get(route('admin.games.create'))->assertOk()->viewData('bingoPlaceholder');
+
+        $entries = explode(', ', $placeholder);
+        $this->assertCount(3, $entries);
+
+        foreach ($entries as $entry) {
+            [$word, $score] = explode(' ', $entry);
+            $this->assertContains($word, ['stoners', 'shelters', 'jumpings', 'planters']);
+            $this->assertGreaterThanOrEqual(60, (int) $score);
+            $this->assertLessThanOrEqual(100, (int) $score);
+        }
+    }
+
+    public function test_the_bingo_box_has_a_fixed_example_when_there_is_no_word_list(): void
+    {
+        $this->get(route('admin.games.create'))->assertOk()->assertSee('placeholder="stoned 72, shelter, jumping 110"', false);
     }
 
     public function test_an_unreadable_bingo_list_saves_nothing(): void

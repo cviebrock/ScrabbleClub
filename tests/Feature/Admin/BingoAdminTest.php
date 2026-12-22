@@ -102,7 +102,7 @@ class BingoAdminTest extends TestCase
         $bingo = Bingo::factory()->create(['is_valid' => true]);
 
         $this->put(route('admin.bingos.update', $bingo), [
-            'date' => $bingo->date->toDateString(), 'player_id' => $bingo->player_id, 'word' => 'anything', 'score' => '50',
+            'date' => $bingo->date->toDateString(), 'player_id' => $bingo->player_id, 'word' => 'anything', 'score' => '60',
         ])->assertSessionHas('success');
 
         $this->assertTrue($bingo->fresh()->is_valid);
@@ -117,6 +117,14 @@ class BingoAdminTest extends TestCase
             ->assertSessionHasErrors(['date', 'player_id', 'word', 'score']);
 
         $this->get(route('admin.bingos.edit', $bingo))->assertOk()->assertSee('Ann Anderson');
+    }
+
+    public function test_a_bingo_cannot_score_less_than_55(): void
+    {
+        $bingo = Bingo::factory()->create();
+
+        $this->put(route('admin.bingos.update', $bingo), ['date' => '2024-05-02', 'player_id' => $bingo->player_id, 'word' => 'stoned', 'score' => '52'])
+            ->assertSessionHasErrors('score');
     }
 
     public function test_a_bingo_can_be_deleted(): void

@@ -62,8 +62,8 @@
             </fieldset>
 
             <x-form.textarea name="bingos" label="Bingos" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
-                             placeholder="stoned 72, shelter-68"
-                             hint="Optional. A word and, if known, its score, separated by a space or a dash. Put each on its own line or separate them with commas." />
+                             placeholder="{{ $bingoPlaceholder }}"
+                             hint="Optional. A word and, if known, its score, separated by a space. Put each on its own line or separate them with commas. Scores are at least 55." />
 
             <div class="flex items-center gap-4">
                 <x-form.button>Save Games</x-form.button>

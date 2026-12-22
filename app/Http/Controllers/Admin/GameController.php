@@ -10,6 +10,8 @@ use App\Http\Requests\Admin\GamesRequest;
 use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\Player;
+use App\Models\Word;
+use App\Models\WordList;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
@@ -19,6 +21,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class GameController extends Controller
 {
@@ -83,6 +86,7 @@ class GameController extends Controller
             'date' => $date,
             'players' => $this->players(),
             'rows' => 8,
+            'bingoPlaceholder' => $this->bingoPlaceholder(),
         ]);
     }
 
@@ -176,6 +180,27 @@ class GameController extends Controller
             : redirect()->route('admin.games.index');
 
         return $route->with('success', $message.' Ratings from this night on may need recalculating.');
+    }
+
+    /**
+     * An example for the bingo box: three random bingo-length words from the word list in effect
+     * currently in effect, with plausible scores.
+     */
+    private function bingoPlaceholder(): string
+    {
+        try {
+            $list = WordList::current();
+        } catch (RuntimeException) {
+            return 'stoned 72, shelter, jumping 110';
+        }
+
+        return Word::query()->inList($list)
+            ->whereRaw('char_length(word) between 7 and 8')
+            ->inRandomOrder()
+            ->limit(3)
+            ->pluck('word')
+            ->map(fn (string $word): string => $word.' '.random_int(60, 100))
+            ->implode(', ');
     }
 
     /**
