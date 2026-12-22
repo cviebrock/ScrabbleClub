@@ -13,6 +13,7 @@ use App\Models\Player;
 use App\Models\Word;
 use App\Models\WordList;
 use App\Queries\GameNightSummary;
+use App\Support\IsoDate;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
@@ -211,9 +212,7 @@ class GameController extends Controller
 
     private function date(string $date): CarbonImmutable
     {
-        $night = CarbonImmutable::createFromFormat('!Y-m-d', $date);
-
-        return $night instanceof CarbonImmutable ? $night : abort(404);
+        return IsoDate::parse($date) ?? abort(404);
     }
 
     /**

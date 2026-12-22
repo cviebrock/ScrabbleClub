@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Actions\ImportWordList;
 use App\Models\WordList;
+use App\Support\IsoDate;
 use App\Support\WordListFile;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -28,7 +29,7 @@ class ImportWords extends Command
             return self::FAILURE;
         }
 
-        if ($effective !== null && ! $this->isDate((string) $effective)) {
+        if ($effective !== null && IsoDate::parse((string) $effective) === null) {
             $this->error('--effective must be a date in the form YYYY-MM-DD.');
 
             return self::FAILURE;
@@ -65,10 +66,5 @@ class ImportWords extends Command
         if ($this->option('replace')) {
             $this->info("{$result['removed']} words that were not in the file were removed.");
         }
-    }
-
-    private function isDate(string $value): bool
-    {
-        return (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) && checkdate((int) substr($value, 5, 2), (int) substr($value, 8, 2), (int) substr($value, 0, 4));
     }
 }

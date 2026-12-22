@@ -312,6 +312,15 @@ class GameAdminTest extends TestCase
         $this->assertSame(max($this->alice->id, $this->bob->id), $matched->first()->player_id);
     }
 
+    public function test_a_date_that_does_not_exist_is_not_found_rather_than_rolled_into_the_next_month(): void
+    {
+        Game::factory()->matched()->create(['date' => '2026-03-02']);
+
+        $this->get(route('admin.games.night', '2026-02-31'))->assertNotFound();
+        $this->get(route('admin.games.ratings', '2026-02-31'))->assertNotFound();
+        $this->get(route('admin.games.night', '2026-03-02'))->assertOk();
+    }
+
     public function test_a_night_with_no_games_is_not_found(): void
     {
         $this->get(route('admin.games.night', '2026-03-05'))->assertNotFound();

@@ -6,6 +6,7 @@ use App\Actions\UpdateRatingsForDate;
 use App\Http\Controllers\Controller;
 use App\Models\Game;
 use App\Models\Rating;
+use App\Support\IsoDate;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -39,8 +40,6 @@ class GameRatingController extends Controller
 
     private function night(string $date): CarbonImmutable
     {
-        $night = CarbonImmutable::createFromFormat('!Y-m-d', $date);
-
-        return $night instanceof CarbonImmutable ? $night : abort(404);
+        return IsoDate::parse($date) ?? abort(404);
     }
 }

@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Queries\GameNightSummary;
+use App\Support\IsoDate;
 use Illuminate\Contracts\View\View;
 
 class GameNightController extends Controller
 {
     public function show(string $date): View
     {
-        abort_unless(checkdate((int) substr($date, 5, 2), (int) substr($date, 8, 2), (int) substr($date, 0, 4)), 404);
+        abort_unless(IsoDate::parse($date) !== null, 404);
 
         $summary = new GameNightSummary($date);
         $overall = $summary->overall();
