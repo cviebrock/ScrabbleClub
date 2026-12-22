@@ -28,6 +28,22 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_the_navigation_groups_account_and_log_out_under_the_users_name(): void
+    {
+        $user = User::factory()->create(['name' => 'Bob Smith']);
+
+        $response = $this->actingAs($user)->get(route('home'))
+            ->assertSeeInOrder(['Bob Smith', 'My Account', 'Log out'])
+            ->assertSee(route('account.edit'), false)
+            ->assertDontSee('>Account<', false);
+
+        // Once in the desktop menu and once in the mobile menu.
+        $this->assertSame(2, substr_count($response->getContent(), 'My Account'));
+
+        $this->post(route('logout'));
+        $this->get(route('home'))->assertDontSee('Bob Smith')->assertDontSee('My Account');
+    }
+
     public function test_wrong_credentials_are_rejected(): void
     {
         $user = User::factory()->create();

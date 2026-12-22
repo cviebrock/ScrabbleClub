@@ -14,17 +14,45 @@
         </ul>
 
         @auth
-            <div class="ml-auto hidden items-center gap-1 md:flex">
-                @if (Route::has('account.edit'))
-                    <a href="{{ route('account.edit') }}" class="nav-link rounded px-3 py-2 text-sm font-medium"
-                        >Account</a>
-                @endif
-                @if (Route::has('logout'))
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="nav-link rounded px-3 py-2 text-sm font-medium">Log out</button>
-                    </form>
-                @endif
+            <div
+                class="relative ml-auto hidden md:block"
+                x-data="{ open: false }"
+                @click.outside="open = false"
+                @keydown.escape.window="open = false"
+            >
+                <button
+                    type="button"
+                    @click="open = ! open"
+                    :aria-expanded="open"
+                    aria-haspopup="true"
+                    class="nav-link inline-flex items-center gap-1 rounded px-3 py-2 text-sm font-medium"
+                >
+                    <span class="max-w-[12rem] truncate">{{ auth()->user()->name }}</span>
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+                </button>
+                <ul
+                    x-show="open"
+                    x-cloak
+                    x-transition.origin.top.right
+                    class="absolute top-full right-0 z-20 mt-1 w-48 rounded-md border border-gray-200 bg-gray-100 py-1 shadow-lg"
+                >
+                    @if (Route::has('account.edit'))
+                        <li>
+                            <a href="{{ route('account.edit') }}" class="sub-nav-link block px-4 py-2 text-sm"
+                                >My Account</a>
+                        </li>
+                    @endif
+                    @if (Route::has('logout'))
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="sub-nav-link block w-full px-4 py-2 text-left text-sm">
+                                    Log out
+                                </button>
+                            </form>
+                        </li>
+                    @endif
+                </ul>
             </div>
         @else
             @if (Route::has('login'))
@@ -86,23 +114,32 @@
         @endforeach
         <div>
             @auth
-                @if (Route::has('account.edit'))
-                    <a
-                        href="{{ route('account.edit') }}"
-                        class="block rounded px-2 py-2 text-sm font-semibold text-gray-50 no-underline hover:bg-sky-600 hover:text-sky-50"
-                    >Account</a>
-                @endif
-                @if (Route::has('logout'))
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button
-                            type="submit"
-                            class="block w-full rounded px-2 py-2 text-left text-sm font-semibold text-gray-50 hover:bg-sky-600 hover:text-sky-50"
-                        >
-                            Log out
-                        </button>
-                    </form>
-                @endif
+                <p class="px-2 py-1 text-sm font-semibold tracking-wide text-gray-50 uppercase">
+                    {{ auth()->user()->name }}
+                </p>
+                <ul class="py-1">
+                    @if (Route::has('account.edit'))
+                        <li>
+                            <a
+                                href="{{ route('account.edit') }}"
+                                class="block rounded px-4 py-2 text-sm text-gray-300 no-underline hover:bg-sky-600 hover:text-sky-50"
+                            >My Account</a>
+                        </li>
+                    @endif
+                    @if (Route::has('logout'))
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button
+                                    type="submit"
+                                    class="block w-full rounded px-4 py-2 text-left text-sm text-gray-300 hover:bg-sky-600 hover:text-sky-50"
+                                >
+                                    Log out
+                                </button>
+                            </form>
+                        </li>
+                    @endif
+                </ul>
             @else
                 @if (Route::has('login'))
                     <a
