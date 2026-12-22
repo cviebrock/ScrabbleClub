@@ -88,8 +88,8 @@ export function matchesInitials(name, query) {
 
 /**
  * The items whose `name` matches what was typed, best match first: names whose initials spell
- * the query, or that simply start with it, come first, then everything else; each group is ordered
- * by Quicksilver score (ties keep their original order).
+ * the query come first, then names that simply start with it, then everything else; each group is
+ * ordered by Quicksilver score (ties keep their original order).
  */
 export function rank(items, query, limit = 0) {
     const needle = query.trim().toLowerCase();
@@ -98,10 +98,10 @@ export function rank(items, query, limit = 0) {
         .map((item) => {
             const name = item.name.toLowerCase();
 
-            return { item, score: score(name, needle), initials: matchesInitials(name, needle) || name.startsWith(needle) };
+            return { item, score: score(name, needle), tier: matchesInitials(name, needle) ? 2 : (name.startsWith(needle) ? 1 : 0) };
         })
         .filter((match) => match.score > 0.1)
-        .sort((a, b) => Number(b.initials) - Number(a.initials) || b.score - a.score)
+        .sort((a, b) => b.tier - a.tier || b.score - a.score)
         .map((match) => match.item);
 
     return limit > 0 ? matches.slice(0, limit) : matches;
