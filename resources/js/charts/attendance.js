@@ -12,5 +12,5 @@ export default ({ points }) => ({
     },
     xAxis: { type: 'time', show: false },
     yAxis: { type: 'value', show: false, min: 0 },
-    series: [{ type: 'line', smooth: true, symbolSize: 3, areaStyle: { opacity: 0.25 }, data: points }],
+    series: [{ type: 'line', smooth: 0.8, smoothMonotone: 'x', symbol: 'none', lineStyle: { width: 1.5 }, areaStyle: { opacity: 0.25 }, data: points }],
 });
