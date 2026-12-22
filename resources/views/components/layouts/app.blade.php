@@ -50,14 +50,14 @@
 <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 antialiased">
     <x-navigation :menus="$menus" />
 
-    <main class="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:px-6">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
         <x-flash />
 
         {{ $slot }}
     </main>
 
-    <footer class="border-t border-t-gray-500 bg-gray-200 text-gray-500">
-        <div class="flex w-full flex-col gap-4 px-4 py-4 text-gray-600 sm:px-6 md:flex-row-reverse md:gap-8">
+    <footer class="border-t border-t-gray-300 bg-gray-200 text-gray-500">
+        <div class="flex w-full flex-col gap-4 px-4 py-4 sm:px-6 md:flex-row-reverse md:gap-8">
             <div class="shrink-0 text-xs">
                 <p class="md:text-right">
                     <a href="https://github.com/cviebrock/scrabbleclub" target="_blank"
