@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\BingoStatisticsController;
+use App\Http\Controllers\ClubStatisticsController;
+use App\Http\Controllers\GameNightController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\LoginController;
@@ -9,6 +12,11 @@ use App\Http\Controllers\NewPasswordController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PasswordResetLinkController;
+use App\Http\Controllers\PlayerBingoController;
+use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\PlayerGameController;
+use App\Http\Controllers\PlayerRatingController;
+use App\Http\Controllers\PlayerVersusController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ResourceDownloadController;
 use App\Http\Controllers\WordListController;
@@ -16,6 +24,20 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+
+Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
+Route::prefix('players/{player}')->whereNumber('player')->group(function () {
+    Route::get('/', [PlayerController::class, 'show'])->name('players.show');
+    Route::get('/games', PlayerGameController::class)->name('players.games');
+    Route::get('/bingos', PlayerBingoController::class)->name('players.bingos');
+    Route::get('/ratings', PlayerRatingController::class)->name('players.ratings');
+    Route::get('/versus/{opponent}', PlayerVersusController::class)->whereNumber('opponent')->name('players.versus');
+});
+
+Route::get('/club', ClubStatisticsController::class)->name('club');
+Route::get('/club/summary/{date}', [GameNightController::class, 'show'])
+    ->where('date', '\d{4}-\d{2}-\d{2}')->name('club.summary');
+Route::get('/bingo', BingoStatisticsController::class)->name('bingos.index');
 
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news}/{slug?}', [NewsController::class, 'show'])->whereNumber('news')->name('news.show');

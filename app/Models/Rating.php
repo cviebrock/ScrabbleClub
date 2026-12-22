@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Database\Factories\RatingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * One row per player per rated night. The Elo calculation itself lives in an action.
  *
  * @property-read int $delta
+ * @property CarbonInterface|null $date
  */
 #[Fillable([
     'player_id', 'date', 'starting_rating', 'games_played', 'games_won', 'total_opponents_ratings',

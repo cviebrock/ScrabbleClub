@@ -70,7 +70,7 @@ class Game extends Model
     #[Scope]
     protected function inYear(Builder $query, int $year): void
     {
-        $query->whereYear('date', $year);
+        $query->whereBetween('date', ["{$year}-01-01", "{$year}-12-31"]);
     }
 
     /**
