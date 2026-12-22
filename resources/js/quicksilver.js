@@ -57,15 +57,51 @@ export function score(string, abbreviation, offset = 0) {
 }
 
 /**
- * The items whose `name` matches what was typed, best match first (ties keep their original order).
+ * Whether the typed letters are the initials of the name's words, in order, starting with the
+ * first word (middle names may be skipped): `ac` is Anne Cousins and Anne Barbara Cousins but not
+ * Mary Ann Cole; `cv` is Colin Viebrock. Needs at least two letters, since one letter is just the
+ * start of a name.
+ */
+export function matchesInitials(name, query) {
+    const letters = query.replace(/\s+/g, '');
+
+    if (letters.length < 2) {
+        return false;
+    }
+
+    const initials = name.split(/\s+/).filter(Boolean).map((word) => word[0]);
+
+    if (initials[0] !== letters[0]) {
+        return false;
+    }
+
+    let next = 1;
+
+    for (const initial of initials.slice(1)) {
+        if (initial === letters[next]) {
+            next++;
+        }
+    }
+
+    return next === letters.length;
+}
+
+/**
+ * The items whose `name` matches what was typed, best match first: names whose initials spell
+ * the query, or that simply start with it, come first, then everything else; each group is ordered
+ * by Quicksilver score (ties keep their original order).
  */
 export function rank(items, query, limit = 0) {
     const needle = query.trim().toLowerCase();
 
     const matches = items
-        .map((item) => ({ item, score: score(item.name.toLowerCase(), needle) }))
+        .map((item) => {
+            const name = item.name.toLowerCase();
+
+            return { item, score: score(name, needle), initials: matchesInitials(name, needle) || name.startsWith(needle) };
+        })
         .filter((match) => match.score > 0.1)
-        .sort((a, b) => b.score - a.score)
+        .sort((a, b) => Number(b.initials) - Number(a.initials) || b.score - a.score)
         .map((match) => match.item);
 
     return limit > 0 ? matches.slice(0, limit) : matches;
