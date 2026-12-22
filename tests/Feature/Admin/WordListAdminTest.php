@@ -151,7 +151,9 @@ class WordListAdminTest extends TestCase
         Bingo::factory()->count(2)->create(['date' => '2028-03-01']);
         Bingo::factory()->create(['date' => '2027-03-01']);
 
-        $this->get($this->upload("aa\n")->headers->get('Location'))->assertSee('2 bingos already entered on or after 01-Jan-2028');
+        $content = $this->get($this->upload("aa\n")->headers->get('Location'))->getContent();
+
+        $this->assertStringContainsString('2 bingos already entered on or after 01-Jan-2028', preg_replace('/\s+/', ' ', $content));
     }
 
     public function test_lines_that_are_not_words_are_rejected_with_their_line_numbers(): void
