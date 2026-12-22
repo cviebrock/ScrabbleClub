@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Bingo;
 use App\Models\Page;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -29,25 +30,20 @@ class HousekeepingController extends Controller
     {
         abort_if($year !== null && ($year < config('scrabble.first_year') || $year > config('scrabble.current_year')), 404);
 
-        $bingos = fn () => DB::table('bingos')
-            ->join('players', 'players.id', '=', 'bingos.player_id')
-            ->when($year, fn ($query) => $query->whereBetween('bingos.date', Bingo::yearBounds($year)));
+        $bingos = fn (): Builder => Bingo::query()->when($year, fn (Builder $query) => $query->inYear($year));
 
-        $latest = $bingos()->max('bingos.date');
+        $latest = $bingos()->max('date');
         $filename = 'bingos-' . ($year !== null ? "{$year}." : '') . date('Ymd', strtotime((string) ($latest ?? 'now'))) . '.csv';
 
         return response()->streamDownload(function () use ($bingos): void {
             $out = fopen('php://output', 'w');
             fputcsv($out, ['date', 'player', 'bingo', 'phoney', 'score'], escape: '');
 
-            foreach ($bingos()
-                ->orderBy('bingos.date')->orderBy('bingos.id')
-                ->select(['bingos.date', 'players.firstname', 'players.lastname', 'bingos.word', 'bingos.is_valid', 'bingos.score'])
-                ->cursor() as $bingo) {
+            foreach ($bingos()->with('player:id,firstname,lastname')->orderBy('date')->orderBy('id')->lazy() as $bingo) {
                 fputcsv($out, [
-                    substr((string) $bingo->date, 0, 10),
-                    "{$bingo->firstname} {$bingo->lastname}",
-                    strtoupper($bingo->word),
+                    $bingo->date->toDateString(),
+                    $bingo->player->full_name,
+                    $bingo->word,
                     $bingo->is_valid ? '' : 'x',
                     $bingo->score ?? '',
                 ], escape: '');

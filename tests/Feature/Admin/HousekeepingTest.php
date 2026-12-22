@@ -65,6 +65,16 @@ class HousekeepingTest extends TestCase
         ], $this->csv($response->streamedContent()));
     }
 
+    public function test_the_exported_player_name_is_the_players_full_name(): void
+    {
+        $cher = Player::factory()->create(['firstname' => '', 'lastname' => 'Cher']);
+        Bingo::factory()->for($cher)->create(['date' => '2025-01-09', 'word' => 'planets', 'score' => 80]);
+
+        $rows = $this->csv($this->get(route('admin.housekeeping.bingos'))->streamedContent());
+
+        $this->assertSame('Cher', $rows[1][1]);
+    }
+
     public function test_the_export_can_be_limited_to_one_year(): void
     {
         Bingo::factory()->create(['date' => '2024-05-02', 'word' => 'oldword']);
