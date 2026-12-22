@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StatisticsRequest;
 use App\Models\Game;
 use App\Models\Player;
+use App\Support\WinRecord;
 use Illuminate\Contracts\View\View;
 
 class PlayerVersusController extends Controller
@@ -28,6 +29,8 @@ class PlayerVersusController extends Controller
             'wins'           => (int) $record->wins,
             'ties'           => (int) $record->ties,
             'losses'         => (int) $record->losses,
+            'points'         => WinRecord::points((int) $record->wins, (int) $record->ties),
+            'winPercentage'  => WinRecord::percentage((int) $record->wins, (int) $record->ties, $played),
             'averageScore'   => $played ? (int) $record->average_score : null,
             'averageAgainst' => $played ? (int) $record->average_opponent_score : null,
             'averageSpread'  => $played ? (int) $record->average_spread : null,

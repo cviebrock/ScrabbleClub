@@ -41,8 +41,6 @@
                     >
                         @foreach ($group as $player)
                             @php
-                                $points = $player->wins + $player->ties / 2;
-                                $percentage = $player->games_played ? 100 * $points / $player->games_played : 0;
                                 $isRanked = $loop->parent->first;
                             @endphp
                             <tr class="odd:bg-white even:bg-gray-50">
@@ -58,11 +56,11 @@
                                 <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
                                     {{ $player->games_played }}
                                 </td>
-                                <td class="px-1 py-1 whitespace-nowrap tabular-nums" data-sort="{{ $points }}">
-                                    {{ number_format($points, 1) }}-{{ number_format($player->losses, 1) }}
+                                <td class="px-1 py-1 whitespace-nowrap tabular-nums" data-sort="{{ $player->points }}">
+                                    {{ number_format($player->points, 1) }}-{{ number_format($player->losses, 1) }}
                                 </td>
                                 <td class="px-1 py-1 text-right whitespace-nowrap tabular-nums">
-                                    {{ number_format($percentage, 1) }}%
+                                    {{ number_format($player->win_percentage, 1) }}%
                                     @if ($isRanked)
                                         <x-rank-badge :rank="$badges['win_percentage'][$player->id] ?? null" />
                                     @endif

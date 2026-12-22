@@ -27,7 +27,7 @@ class PlayerController extends Controller
 
         $rankings = [
             'rating'         => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $p->rating ?? 0]),
-            'win_percentage' => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $this->winPercentage($p)]),
+            'win_percentage' => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $p->win_percentage]),
             'average_score'  => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $p->average_score]),
             'best_score'     => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $p->best_score]),
             'bingos'         => $qualified->mapWithKeys(fn (object $p): array => [$p->id => $p->games_played ? $p->bingos / $p->games_played : 0]),
@@ -40,7 +40,7 @@ class PlayerController extends Controller
             'year'         => $year,
             'lastGame'     => $statistics->lastGameDate($year),
             'minimumGames' => $minimumGames,
-            'qualified'    => $qualified->sortByDesc(fn (object $p): array => [$this->winPercentage($p), $p->games_played])->values(),
+            'qualified'    => $qualified->sortByDesc(fn (object $p): array => [$p->win_percentage, $p->games_played])->values(),
             'others'       => $others->values(),
             'badges'       => $badges,
         ]);
@@ -66,10 +66,5 @@ class PlayerController extends Controller
             'currentRating' => $player->currentRating(),
             'opponents'     => Player::query()->whereKeyNot($player->id)->alphabetical()->get(['id', 'firstname', 'lastname']),
         ]);
-    }
-
-    private function winPercentage(object $player): float
-    {
-        return $player->games_played === 0 ? 0 : 100 * ($player->wins + $player->ties / 2) / $player->games_played;
     }
 }

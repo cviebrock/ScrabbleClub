@@ -5,6 +5,7 @@ namespace App\Queries;
 use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\GameResult;
+use App\Support\WinRecord;
 use Illuminate\Support\Collection;
 
 /**
@@ -49,6 +50,8 @@ class PlayerStatistics
                 'wins'                   => (int) $row->wins,
                 'ties'                   => (int) $row->ties,
                 'losses'                 => (int) $row->losses,
+                'points'                 => WinRecord::points((int) $row->wins, (int) $row->ties),
+                'win_percentage'         => WinRecord::percentage((int) $row->wins, (int) $row->ties, (int) $row->games_played),
                 'average_score'          => (int) $row->average_score,
                 'average_opponent_score' => (int) $row->average_opponent_score,
                 'average_spread'         => (int) $row->average_spread,

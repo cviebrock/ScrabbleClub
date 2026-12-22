@@ -6,7 +6,6 @@
     <p class="-mt-4 mb-6 text-sm text-gray-500">{{ $year ? "For {$year}" : 'All games' }}</p>
 
     @php
-        $points = $summary->wins + $summary->ties / 2;
         $query = $year ? ['year' => $year] : [];
     @endphp
 
@@ -21,8 +20,8 @@
             {{ $summary->games_played }}
             <a href="{{ route('players.games', [$player] + $query) }}" class="ml-3 text-sm">all games →</a>
         </x-stat-row>
-        <x-stat-row label="Record">{{ number_format($points, 1) }}-{{ number_format($summary->losses, 1) }}</x-stat-row>
-        <x-stat-row label="Winning Percentage">{{ $summary->games_played ? number_format(100 * $points / $summary->games_played, 1).'%' : '—' }}</x-stat-row>
+        <x-stat-row label="Record">{{ number_format($summary->points, 1) }}-{{ number_format($summary->losses, 1) }}</x-stat-row>
+        <x-stat-row label="Winning Percentage">{{ $summary->games_played ? number_format($summary->win_percentage, 1).'%' : '—' }}</x-stat-row>
         <x-stat-row label="Wins">{{ $summary->wins }}</x-stat-row>
         <x-stat-row label="Losses">{{ $summary->losses }}</x-stat-row>
         <x-stat-row label="Ties">{{ $summary->ties }}</x-stat-row>

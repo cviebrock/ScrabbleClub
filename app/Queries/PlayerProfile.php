@@ -6,6 +6,7 @@ use App\Models\Bingo;
 use App\Models\Game;
 use App\Models\Player;
 use App\Models\Rating;
+use App\Support\WinRecord;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -17,13 +18,18 @@ class PlayerProfile
     public function __construct(private readonly Player $player, private readonly ?int $year = null) {}
 
     /**
-     * @return object{games_played: int, dates_played: int, wins: int, ties: int, losses: int, average_score: int, average_opponent_score: int, average_spread: int}
+     * @return object{games_played: int, dates_played: int, wins: int, ties: int, losses: int, average_score: int, average_opponent_score: int, average_spread: int, points: float, win_percentage: float}
      */
     public function summary(): object
     {
         $row = $this->games()->withRecordTotals()->selectRaw('count(distinct date) as dates_played')->toBase()->first();
 
-        return (object) array_map('intval', (array) $row);
+        $summary = array_map('intval', (array) $row);
+
+        return (object) ($summary + [
+            'points'         => WinRecord::points($summary['wins'], $summary['ties']),
+            'win_percentage' => WinRecord::percentage($summary['wins'], $summary['ties'], $summary['games_played']),
+        ]);
     }
 
     /**
