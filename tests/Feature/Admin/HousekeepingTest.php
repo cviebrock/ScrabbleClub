@@ -78,6 +78,13 @@ class HousekeepingTest extends TestCase
         $this->assertStringNotContainsString('NEWWORD', $content);
     }
 
+    public function test_the_export_year_must_be_within_the_years_the_club_has_used_the_site(): void
+    {
+        $this->get(route('admin.housekeeping.bingos', config('scrabble.first_year') - 1))->assertNotFound();
+        $this->get(route('admin.housekeeping.bingos', config('scrabble.current_year') + 1))->assertNotFound();
+        $this->get(route('admin.housekeeping.bingos', config('scrabble.first_year')))->assertOk();
+    }
+
     public function test_an_export_with_no_bingos_is_just_the_header(): void
     {
         $this->assertSame([['date', 'player', 'bingo', 'phoney', 'score']], $this->csv($this->get(route('admin.housekeeping.bingos', 2020))->streamedContent()));

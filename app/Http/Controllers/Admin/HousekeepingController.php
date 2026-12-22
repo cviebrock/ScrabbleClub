@@ -27,7 +27,7 @@ class HousekeepingController extends Controller
      */
     public function exportBingos(?int $year = null): StreamedResponse
     {
-        abort_if($year !== null && ($year < 1900 || $year > 2200), 404);
+        abort_if($year !== null && ($year < config('scrabble.first_year') || $year > config('scrabble.current_year')), 404);
 
         $bingos = fn () => DB::table('bingos')
             ->join('players', 'players.id', '=', 'bingos.player_id')
