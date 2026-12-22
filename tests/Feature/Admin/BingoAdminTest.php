@@ -111,12 +111,12 @@ class BingoAdminTest extends TestCase
 
     public function test_the_edit_rules(): void
     {
-        $bingo = Bingo::factory()->create();
+        $bingo = Bingo::factory()->for(Player::factory()->create(['firstname' => 'Ann', 'lastname' => 'Anderson']))->create();
 
         $this->put(route('admin.bingos.update', $bingo), ['date' => 'nope', 'player_id' => 99999, 'word' => 'a b1', 'score' => '5000'])
             ->assertSessionHasErrors(['date', 'player_id', 'word', 'score']);
 
-        $this->get(route('admin.bingos.edit', $bingo))->assertOk()->assertSee($bingo->player->full_name);
+        $this->get(route('admin.bingos.edit', $bingo))->assertOk()->assertSee('Ann Anderson');
     }
 
     public function test_a_bingo_can_be_deleted(): void
