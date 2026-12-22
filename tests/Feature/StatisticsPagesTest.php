@@ -138,7 +138,7 @@ class StatisticsPagesTest extends TestCase
     {
         $page = $this->get(route('bingos.index'))->assertOk();
 
-        $page->assertSee('<tr class="bg-red-100">', false)->assertSee('text-sky-200', false);
+        $page->assertSee('<tr class="bg-red-100">', false)->assertSee('opacity-25', false);
         $this->assertStringNotContainsString('sortableTable', $page->getContent());
     }
 
