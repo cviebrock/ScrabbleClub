@@ -22,7 +22,7 @@ class Resource extends Model
     /** @use HasFactory<ResourceFactory> */
     use HasFactory, HasSortOrder;
 
-    private const FILE_PREFIX = 'file://';
+    private const string FILE_PREFIX = 'file://';
 
     protected static function booted(): void
     {

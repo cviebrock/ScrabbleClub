@@ -61,7 +61,7 @@ class GameController extends Controller
 
         $games = fn (): Builder => Game::query()->with(['player', 'opponent'])->whereDate('date', $night);
 
-        $matched = (new GameNightSummary($night->toDateString()))->games();
+        $matched = new GameNightSummary($night->toDateString())->games();
 
         $unmatched = $games()->incomplete()->orderBy('id')->get();
 

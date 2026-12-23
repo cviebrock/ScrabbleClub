@@ -9,7 +9,7 @@ class BingoAnalysisTest extends TestCase
 {
     public function test_letter_frequency_is_a_percentage_of_all_letters(): void
     {
-        $frequency = (new BingoAnalysis([['aaab', 60], ['AB', null]]))->letterFrequency();
+        $frequency = new BingoAnalysis([['aaab', 60], ['AB', null]])->letterFrequency();
 
         $this->assertSame(26, count($frequency));
         $this->assertSame(66.67, $frequency['a']);
@@ -41,7 +41,7 @@ class BingoAnalysisTest extends TestCase
 
     public function test_stems_count_each_distinct_subset_once_per_alphagram(): void
     {
-        $stems = (new BingoAnalysis([['aabbcc', 100], ['aabbcc', 80]]))->stems(min: 4, max: 4, alphagrams: 5);
+        $stems = new BingoAnalysis([['aabbcc', 100], ['aabbcc', 80]])->stems(min: 4, max: 4, alphagrams: 5);
 
         $aabb = collect($stems[4])->firstWhere('word', 'aabb');
 
@@ -53,7 +53,7 @@ class BingoAnalysisTest extends TestCase
     {
         $words = [...array_fill(0, 20, ['stoned', 70]), ...array_fill(0, 2, ['bared', 60]), ['sound', 50], ['rarely', 40]];
 
-        $tails = (new BingoAnalysis($words))->tails();
+        $tails = new BingoAnalysis($words)->tails();
 
         $this->assertSame(24, $tails['total']);
 

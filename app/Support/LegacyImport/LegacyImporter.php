@@ -11,14 +11,14 @@ use Illuminate\Support\Facades\DB;
 class LegacyImporter
 {
     /** The old ratings table holds a row for a player that never existed; skipping it is expected. */
-    private const EXPECTED_MISSING_RATING_PLAYERS = [146];
+    private const array EXPECTED_MISSING_RATING_PLAYERS = [146];
 
-    private const CHUNK = 500;
+    private const int CHUNK = 500;
 
     /** Tables owned by the legacy import, in the order they are wiped (CASCADE handles the rest). */
-    private const PLACEHOLDER_RATING_DATE = '1970-01-01';
+    private const string PLACEHOLDER_RATING_DATE = '1970-01-01';
 
-    private const OWNED_TABLES = ['ratings', 'bingos', 'games', 'news', 'resources', 'resource_groups', 'pages', 'players'];
+    private const array OWNED_TABLES = ['ratings', 'bingos', 'games', 'news', 'resources', 'resource_groups', 'pages', 'players'];
 
     public const SOURCE_TABLES = ['players', 'games', 'bingos', 'news', 'pages', 'ratings', 'resourcegroups', 'resources'];
 
@@ -284,7 +284,7 @@ class LegacyImporter
             }
 
             if ($bingo['is_valid'] === null) {
-                $bingo['is_valid'] = (new Bingo(['date' => $bingo['date'], 'word' => $bingo['word']]))->determineValidity();
+                $bingo['is_valid'] = new Bingo(['date' => $bingo['date'], 'word' => $bingo['word']])->determineValidity();
                 $this->report->repaired('bingos', "Bingo {$bingo['id']} had no validity; worked out from the word list as " . ($bingo['is_valid'] ? 'valid' : 'invalid') . '.');
             }
 
@@ -465,7 +465,7 @@ class LegacyImporter
                     }
                 }
 
-                $query = DB::table($table)->where(function ($query) use ($columns, $character) {
+                $query = DB::table($table)->where(function ($query) use ($columns, $character): void {
                     foreach ($columns as $column) {
                         $query->orWhere($column, 'like', "%{$character}%");
                     }

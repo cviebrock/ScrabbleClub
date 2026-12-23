@@ -13,7 +13,7 @@ class BingoAnalysis
     /** The share of each letter in a standard 100-tile English bag, A to Z. */
     public const TILE_DISTRIBUTION = [9, 2, 2, 4, 12, 2, 3, 2, 9, 1, 1, 4, 2, 6, 8, 2, 1, 6, 4, 6, 4, 2, 2, 1, 2, 1];
 
-    private const COLORS = [
+    private const array COLORS = [
         [69, 114, 167], [170, 70, 67], [137, 165, 78], [128, 105, 155], [61, 150, 174],
         [219, 132, 61], [146, 168, 205], [164, 125, 124], [181, 202, 146],
     ];
@@ -168,7 +168,7 @@ class BingoAnalysis
 
         foreach ($counts as $last => $second) {
             $index++;
-            $firstSum = array_sum(array_map('array_sum', $second));
+            $firstSum = array_sum(array_map(array_sum(...), $second));
 
             if ($firstSum / $total < 0.05) {
                 $otherTotal += $firstSum;

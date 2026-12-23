@@ -30,7 +30,7 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
-Route::prefix('players/{player}')->whereNumber('player')->group(function () {
+Route::prefix('players/{player}')->whereNumber('player')->group(function (): void {
     Route::get('/', [PlayerController::class, 'show'])->name('players.show');
     Route::get('/games', PlayerGameController::class)->name('players.games');
     Route::get('/bingos', PlayerBingoController::class)->name('players.bingos');
@@ -73,7 +73,7 @@ Route::get('/news/index', [LegacyRedirectController::class, 'to'])->defaults('to
 Route::get('/wordlists/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'word-lists.index');
 Route::get('/about/index', [LegacyRedirectController::class, 'to'])->defaults('to', 'about');
 
-Route::middleware('guest')->group(function () {
+Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
 
@@ -83,13 +83,13 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('/account', [AccountController::class, 'update'])->name('account.update');
 
-    Route::prefix('admin')->name('admin.')->group(function () {
+    Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
 
         Route::resource('players', Admin\PlayerController::class)->except('show');

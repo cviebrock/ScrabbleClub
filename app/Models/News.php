@@ -33,6 +33,7 @@ class News extends Model
     /** @use HasFactory<NewsFactory> */
     use HasFactory;
 
+    #[\Override]
     protected $table = 'news';
 
     /**
@@ -136,7 +137,7 @@ class News extends Model
 
     private static function parseMarkdown(string $markdown): Document
     {
-        return (new MarkdownParser(self::environment()))->parse($markdown);
+        return new MarkdownParser(self::environment())->parse($markdown);
     }
 
     private static function htmlRenderer(): HtmlRenderer
@@ -146,7 +147,7 @@ class News extends Model
 
     private static function environment(): Environment
     {
-        return (new Environment(['html_input' => 'allow']))->addExtension(new CommonMarkCoreExtension);
+        return new Environment(['html_input' => 'allow'])->addExtension(new CommonMarkCoreExtension);
     }
 
     private static function renderMarkdown(string $markdown): HtmlString

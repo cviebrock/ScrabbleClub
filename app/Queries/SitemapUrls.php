@@ -18,7 +18,7 @@ class SitemapUrls
     /**
      * The pages of a player, each also available for one year with `?year=`.
      */
-    private const PLAYER_ROUTES = ['players.show', 'players.games', 'players.bingos', 'players.ratings'];
+    private const array PLAYER_ROUTES = ['players.show', 'players.games', 'players.bingos', 'players.ratings'];
 
     /**
      * @return list<SitemapUrl>

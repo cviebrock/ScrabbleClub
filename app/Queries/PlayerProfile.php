@@ -25,7 +25,7 @@ class PlayerProfile
     {
         $row = $this->games()->withRecordTotals()->selectRaw('count(distinct date) as dates_played')->toBase()->first();
 
-        $summary = array_map('intval', (array) $row);
+        $summary = array_map(intval(...), (array) $row);
 
         return (object) [
             ...$summary,

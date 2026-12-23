@@ -19,7 +19,7 @@ final class IsoDate
             return null;
         }
 
-        [, $year, $month, $day] = array_map('intval', $parts);
+        [, $year, $month, $day] = array_map(intval(...), $parts);
 
         return checkdate($month, $day, $year) ? CarbonImmutable::create($year, $month, $day, 0, 0, 0) : null;
     }

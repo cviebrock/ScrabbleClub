@@ -31,7 +31,7 @@ class Word extends Model
         $letters = mb_str_split(mb_strtolower($word));
         sort($letters);
 
-        return implode($letters);
+        return implode('', $letters);
     }
 
     /**

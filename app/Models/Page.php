@@ -26,7 +26,7 @@ class Page extends Model
     /** The pages administrators can edit, in the order they are listed. */
     public const EDITABLE = ['home', 'about', 'privacy'];
 
-    private const HOME_CACHE_KEY = 'page.home';
+    private const string HOME_CACHE_KEY = 'page.home';
 
     protected static function booted(): void
     {

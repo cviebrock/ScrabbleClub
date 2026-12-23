@@ -30,7 +30,7 @@ class BingoStatisticsController extends Controller
             'alphagrams' => $stems[7] ?? [],
             'stems'      => [4 => $stems[4] ?? [], 5 => $stems[5] ?? [], 6 => $stems[6] ?? []],
             'letters'    => [
-                'letters'   => array_map('strtoupper', array_keys($frequency)),
+                'letters'   => array_map(strtoupper(...), array_keys($frequency)),
                 'frequency' => array_values($frequency),
                 'tiles'     => BingoAnalysis::TILE_DISTRIBUTION,
             ],

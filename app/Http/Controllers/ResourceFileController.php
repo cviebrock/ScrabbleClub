@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ResourceFileController extends Controller
 {
     /** Image types that are safe to show in the browser. Anything else is sent as a download. */
-    private const DISPLAYABLE = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    private const array DISPLAYABLE = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 
     public function __invoke(Resource $resource, string $token, string $name): StreamedResponse
     {

@@ -22,6 +22,7 @@ class GameResult extends Model
 {
     use FiltersByYear;
 
+    #[\Override]
     public $timestamps = false;
 
     protected static function booted(): void

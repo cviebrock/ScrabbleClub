@@ -25,7 +25,7 @@ use Illuminate\Support\Str;
  */
 class WordListController extends Controller
 {
-    private const PENDING_MINUTES = 60;
+    private const int PENDING_MINUTES = 60;
 
     public function index(): View
     {

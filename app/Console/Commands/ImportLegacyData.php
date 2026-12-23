@@ -80,7 +80,7 @@ class ImportLegacyData extends Command
         $option = $this->option('admins');
 
         $ids = $option !== null
-            ? array_map('intval', array_filter(explode(',', (string) $option), fn (string $id): bool => $id !== ''))
+            ? array_map(intval(...), array_filter(explode(',', (string) $option), fn (string $id): bool => $id !== ''))
             : config('scrabble.legacy_admin_player_ids');
 
         return array_values($ids);
@@ -90,7 +90,7 @@ class ImportLegacyData extends Command
     {
         $this->table(
             ['Table', 'Read', 'Imported', 'Skipped'],
-            collect($report->tables())->map(fn (array $counts, string $table) => [$table, $counts['source'], $counts['imported'], $counts['skipped']])->values()->all(),
+            collect($report->tables())->map(fn (array $counts, string $table): array => [$table, $counts['source'], $counts['imported'], $counts['skipped']])->values()->all(),
         );
 
         foreach ($report->notes() as $note) {

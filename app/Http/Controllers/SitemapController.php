@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\Cache;
 
 class SitemapController extends Controller
 {
-    private const CACHE_KEY = 'page.sitemap';
+    private const string CACHE_KEY = 'page.sitemap';
 
     /** How long a built sitemap is reused. It lists every player and game night, so it is not built on each request. */
-    private const CACHE_MINUTES = 1440;
+    private const int CACHE_MINUTES = 1440;
 
     public function __invoke(SitemapUrls $urls): Response
     {

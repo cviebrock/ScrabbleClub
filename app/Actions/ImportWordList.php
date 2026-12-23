@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
  */
 class ImportWordList
 {
-    private const CHUNK = 2000;
+    private const int CHUNK = 2000;
 
     /**
      * What loading the words would change, compared with the list they replace (the list itself if
@@ -104,6 +104,6 @@ class ImportWordList
         $letters = str_split($word);
         sort($letters);
 
-        return implode($letters);
+        return implode('', $letters);
     }
 }

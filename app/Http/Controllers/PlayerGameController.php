@@ -14,7 +14,7 @@ class PlayerGameController extends Controller
         return view('players.games', [
             'player' => $player,
             'year'   => $request->year(),
-            'games'  => (new PlayerProfile($player, $request->year()))->gameList(),
+            'games'  => new PlayerProfile($player, $request->year())->gameList(),
         ]);
     }
 }

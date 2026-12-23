@@ -43,7 +43,7 @@ class SitemapTest extends TestCase
         $entries = [];
 
         foreach ($xml->url as $url) {
-            $entries[(string) $url->loc] = array_map('strval', (array) $url);
+            $entries[(string) $url->loc] = array_map(strval(...), (array) $url);
         }
 
         return $entries;

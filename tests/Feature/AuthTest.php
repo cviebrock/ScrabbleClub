@@ -98,7 +98,7 @@ class AuthTest extends TestCase
 
         $this->post(route('password.email'), ['email' => $user->email])->assertSessionHas('success');
 
-        Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
+        Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user): true {
             $this->get(route('password.reset', ['token' => $notification->token, 'email' => $user->email]))->assertOk();
 
             $this->post(route('password.store'), [

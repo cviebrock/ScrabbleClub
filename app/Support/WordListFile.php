@@ -66,7 +66,7 @@ class WordListFile
         fclose($handle);
 
         return [
-            'words'        => array_map('strval', array_keys($words)),
+            'words'        => array_map(strval(...), array_keys($words)),
             'invalid'      => $invalid,
             'invalidCount' => $invalidCount,
             'duplicates'   => $duplicates,

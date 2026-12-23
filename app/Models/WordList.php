@@ -21,10 +21,13 @@ class WordList extends Model
     /** @use HasFactory<WordListFactory> */
     use HasFactory;
 
+    #[\Override]
     public $incrementing = false;
 
+    #[\Override]
     protected $keyType = 'string';
 
+    #[\Override]
     public $timestamps = false;
 
     /**

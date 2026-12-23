@@ -30,7 +30,7 @@ new class extends Component
     #[Computed]
     public function preview(): HtmlString
     {
-        return $this->isPage ? (new Page(['body' => $this->body]))->body_html : (new News(['body' => $this->body]))->body_html;
+        return $this->isPage ? new Page(['body' => $this->body])->body_html : new News(['body' => $this->body])->body_html;
     }
 };
 ?>

@@ -25,7 +25,7 @@ class ImportLegacyTest extends TestCase
     private function source(array $overrides = []): ArrayLegacySource
     {
         $stamps = ['created_at' => '2024-01-01 10:00:00', 'updated_at' => '2024-01-01 10:00:00'];
-        $game = fn (int $id, int $player, int $opponent, int $score, int $against, int $partner) => [
+        $game = fn (int $id, int $player, int $opponent, int $score, int $against, int $partner): array => [
             'id'            => $id, 'date' => '2024-04-25', 'player_id' => $player, 'opponent_id' => $opponent,
             'player_score'  => $score, 'opponent_score' => $against, 'spread' => $score - $against,
             'matching_game' => $partner, ...$stamps,
@@ -118,7 +118,7 @@ class ImportLegacyTest extends TestCase
 
     private function expectedSkips(ImportReport $report): int
     {
-        return count(array_filter($report->notes(), fn ($note) => $note['expected']));
+        return count(array_filter($report->notes(), fn (array $note): bool => $note['expected']));
     }
 
     public function test_a_dry_run_changes_nothing(): void

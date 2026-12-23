@@ -14,7 +14,7 @@ class PlayerRatingController extends Controller
         return view('players.ratings', [
             'player'  => $player,
             'year'    => $request->year(),
-            'ratings' => (new PlayerProfile($player, $request->year()))->ratings(),
+            'ratings' => new PlayerProfile($player, $request->year())->ratings(),
         ]);
     }
 }

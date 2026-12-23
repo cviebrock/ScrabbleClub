@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
  */
 final class DisplayDate
 {
-    public const FORMAT = 'd-M-Y';
+    public const string FORMAT = 'd-M-Y';
 
     /**
      * The date as shown to people. A string is read as a date, and null stays null so callers can supply a fallback.
