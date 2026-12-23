@@ -24,7 +24,7 @@ class ImportWordsTest extends TestCase
     {
         $file = $this->wordFile("AA\r\nQi\r\n\r\nstoned\nnot a word\nwaytoolongforalistword\n");
 
-        $this->artisan('app:import-words', ['list' => 'wow24', 'file' => $file, '--effective' => '2024-01-01'])
+        $this->artisanCommand('app:import-words', ['list' => 'wow24', 'file' => $file, '--effective' => '2024-01-01'])
             ->assertSuccessful();
 
         $list = WordList::find('wow24');
@@ -35,19 +35,19 @@ class ImportWordsTest extends TestCase
 
     public function test_loading_again_does_not_duplicate_and_replace_removes_missing_words(): void
     {
-        $this->artisan('app:import-words', ['list' => 'nwl2018', 'file' => $this->wordFile("aa\nqi\n")])->assertSuccessful();
+        $this->artisanCommand('app:import-words', ['list' => 'nwl2018', 'file' => $this->wordFile("aa\nqi\n")])->assertSuccessful();
         $this->travel(2)->seconds();
-        $this->artisan('app:import-words', ['list' => 'nwl2018', 'file' => $this->wordFile("aa\nza\n"), '--replace' => true])->assertSuccessful();
+        $this->artisanCommand('app:import-words', ['list' => 'nwl2018', 'file' => $this->wordFile("aa\nza\n"), '--replace' => true])->assertSuccessful();
 
         $this->assertEqualsCanonicalizing(['aa', 'za'], DB::table('words')->pluck('word')->all());
     }
 
     public function test_it_can_just_set_a_date_and_rejects_a_bad_one(): void
     {
-        $this->artisan('app:import-words', ['list' => 'nwl2020', '--effective' => '2021-01-06'])->assertSuccessful();
+        $this->artisanCommand('app:import-words', ['list' => 'nwl2020', '--effective' => '2021-01-06'])->assertSuccessful();
         $this->assertSame('2021-01-06', WordList::find('nwl2020')->effective_date->toDateString());
 
-        $this->artisan('app:import-words', ['list' => 'nwl2020', '--effective' => '2021-13-45'])->assertFailed();
-        $this->artisan('app:import-words', ['list' => 'nwl2020'])->assertFailed();
+        $this->artisanCommand('app:import-words', ['list' => 'nwl2020', '--effective' => '2021-13-45'])->assertFailed();
+        $this->artisanCommand('app:import-words', ['list' => 'nwl2020'])->assertFailed();
     }
 }

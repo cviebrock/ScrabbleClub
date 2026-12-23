@@ -16,7 +16,7 @@ class RecalculateRatingsCommandTest extends TestCase
         Game::factory()->matched()->create(['date' => '2026-03-05']);
         Game::factory()->matched()->create(['date' => '2026-03-12']);
 
-        $this->artisan('ratings:recalculate')
+        $this->artisanCommand('ratings:recalculate')
             ->expectsOutputToContain('Recalculated ratings for 2 nights')
             ->assertSuccessful();
 
@@ -28,7 +28,7 @@ class RecalculateRatingsCommandTest extends TestCase
         Game::factory()->matched()->create(['date' => '2026-03-05']);
         Game::factory()->matched()->create(['date' => '2026-03-12']);
 
-        $this->artisan('ratings:recalculate', ['--from' => '2026-03-12'])
+        $this->artisanCommand('ratings:recalculate', ['--from' => '2026-03-12'])
             ->expectsOutputToContain('Recalculated ratings for 1 nights')
             ->assertSuccessful();
 
@@ -37,11 +37,11 @@ class RecalculateRatingsCommandTest extends TestCase
 
     public function test_it_rejects_a_badly_written_date(): void
     {
-        $this->artisan('ratings:recalculate', ['--from' => 'March'])->assertFailed();
+        $this->artisanCommand('ratings:recalculate', ['--from' => 'March'])->assertFailed();
     }
 
     public function test_it_has_nothing_to_do_without_games(): void
     {
-        $this->artisan('ratings:recalculate')->expectsOutputToContain('nothing to rate')->assertSuccessful();
+        $this->artisanCommand('ratings:recalculate')->expectsOutputToContain('nothing to rate')->assertSuccessful();
     }
 }

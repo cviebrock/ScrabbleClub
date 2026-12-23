@@ -61,21 +61,28 @@ class PlayerProfile
      */
     public function highlights(): array
     {
-        $pick = fn (string $order, ?string $where = null): ?Game => $this->games()
+        return [
+            'high_score'    => $this->pickGame('player_score desc'),
+            'high_loss'     => $this->pickGame('player_score desc', 'spread < 0'),
+            'low_score'     => $this->pickGame('player_score asc'),
+            'best_win'      => $this->pickGame('spread desc'),
+            'worst_loss'    => $this->pickGame('spread asc'),
+            'best_combined' => $this->pickGame('player_score + opponent_score desc'),
+        ];
+    }
+
+    /**
+     * @param  literal-string  $order  A raw ORDER BY expression.
+     * @param  literal-string  $where  A raw WHERE expression.
+     */
+    private function pickGame(string $order, string $where = 'true'): ?Game
+    {
+        return $this->games()
             ->with(['player', 'opponent'])
-            ->when($where, fn (Builder $query) => $query->whereRaw($where))
+            ->whereRaw($where)
             ->orderByRaw($order)
             ->orderByDesc('date')
             ->first();
-
-        return [
-            'high_score'    => $pick('player_score desc'),
-            'high_loss'     => $pick('player_score desc', 'spread < 0'),
-            'low_score'     => $pick('player_score asc'),
-            'best_win'      => $pick('spread desc'),
-            'worst_loss'    => $pick('spread asc'),
-            'best_combined' => $pick('player_score + opponent_score desc'),
-        ];
     }
 
     /**

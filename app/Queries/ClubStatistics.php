@@ -25,7 +25,10 @@ class ClubStatistics
             ->toBase()
             ->selectRaw('count(*) as total_games, count(distinct date) as total_dates, avg(winner_score + loser_score) / 2 as average_score')
             ->first();
-        $bingos = $this->bingos()->toBase()->selectRaw('count(*) as total_bingos, count(*) filter (where is_valid) as valid_bingos')->first();
+        $bingos = $this->bingos()
+            ->toBase()
+            ->selectRaw('count(*) as total_bingos, count(*) filter (where is_valid) as valid_bingos')
+            ->first();
         $attendance = $this->attendance();
 
         return [
@@ -46,7 +49,9 @@ class ClubStatistics
     public function attendance(): \Illuminate\Support\Collection
     {
         /** @var \Illuminate\Support\Collection<int, \stdClass> $attendance */
-        $attendance = $this->games()->complete()->toBase()
+        $attendance = $this->games()
+            ->complete()
+            ->toBase()
             ->groupBy('date')
             ->orderBy('date')
             ->selectRaw('date, count(distinct player_id) as players')
@@ -61,19 +66,11 @@ class ClubStatistics
      */
     public function records(): array
     {
-        $top = fn (string $order, ?string $where = null): Collection => $this->games()
-            ->with(['player', 'opponent'])
-            ->when($where, fn (Builder $query) => $query->whereRaw($where))
-            ->orderByRaw($order)
-            ->orderByDesc('date')
-            ->limit(10)
-            ->get();
-
         return [
-            'high_scores'      => $top('player_score desc, opponent_score desc'),
-            'high_losses'      => $top('opponent_score desc', 'spread > 0'),
-            'biggest_spreads'  => $top('spread desc'),
-            'highest_combined' => $top('player_score + opponent_score desc', 'spread >= 0'),
+            'high_scores'      => $this->topGames('player_score desc, opponent_score desc'),
+            'high_losses'      => $this->topGames('opponent_score desc', 'spread > 0'),
+            'biggest_spreads'  => $this->topGames('spread desc'),
+            'highest_combined' => $this->topGames('player_score + opponent_score desc', 'spread >= 0'),
         ];
     }
 
@@ -83,6 +80,22 @@ class ClubStatistics
     public function bestBingos(): Collection
     {
         return $this->bingos()->with('player')->highestScoreFirst()->orderByDesc('date')->limit(10)->get();
+    }
+
+    /**
+     * @param  literal-string  $order  A raw ORDER BY expression.
+     * @param  literal-string  $where  A raw WHERE expression.
+     * @return Collection<int, Game>
+     */
+    private function topGames(string $order, string $where = 'true'): Collection
+    {
+        return $this->games()
+            ->with(['player', 'opponent'])
+            ->whereRaw($where)
+            ->orderByRaw($order)
+            ->orderByDesc('date')
+            ->limit(10)
+            ->get();
     }
 
     /**

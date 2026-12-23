@@ -13,7 +13,7 @@ class CreateAdminCommandTest extends TestCase
 
     public function test_it_creates_an_administrator(): void
     {
-        $this->artisan('app:create-admin', ['email' => 'new@example.com', '--name' => 'New Admin', '--password' => 'a-long-password'])
+        $this->artisanCommand('app:create-admin', ['email' => 'new@example.com', '--name' => 'New Admin', '--password' => 'a-long-password'])
             ->assertSuccessful();
 
         $user = User::where('email', 'new@example.com')->firstOrFail();
@@ -25,7 +25,7 @@ class CreateAdminCommandTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->artisan('app:create-admin', ['email' => $user->email, '--password' => 'a-long-password'])->assertSuccessful();
+        $this->artisanCommand('app:create-admin', ['email' => $user->email, '--password' => 'a-long-password'])->assertSuccessful();
 
         $this->assertSame(1, User::count());
         $this->assertTrue(Hash::check('a-long-password', $user->fresh()->password));
@@ -33,7 +33,7 @@ class CreateAdminCommandTest extends TestCase
 
     public function test_it_refuses_a_weak_password(): void
     {
-        $this->artisan('app:create-admin', ['email' => 'new@example.com', '--name' => 'X', '--password' => 'short'])->assertFailed();
+        $this->artisanCommand('app:create-admin', ['email' => 'new@example.com', '--name' => 'X', '--password' => 'short'])->assertFailed();
 
         $this->assertSame(0, User::count());
     }
