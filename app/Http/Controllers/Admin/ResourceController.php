@@ -58,7 +58,7 @@ class ResourceController extends Controller
         }
 
         if ($resource->resource_group_id !== (int) $request->validated('resource_group_id')) {
-            $resource->resource_group_id = (int) $request->validated('resource_group_id');
+            $resource->resourceGroup()->associate((int) $request->validated('resource_group_id'));
             $resource->sort_order = $resource->nextSortOrder();
         }
 
