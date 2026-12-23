@@ -4,8 +4,18 @@ includes:
 parameters:
     paths:
         - app
+        - config
         - database
+        - resources/views
         - routes
 
     # Start here for the new codebase; raise toward 8 as the migration lands.
     level: 6
+
+    # exclude Livewire components instantiating anonymous classes
+    ignoreErrors:
+        -
+            identifier: expr.resultUnused
+            message: '#^Expression "new class extends \\Livewire\\Component.*" on a separate line does not do anything\.$#'
+            paths:
+                - resources/views/livewire/*
