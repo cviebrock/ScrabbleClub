@@ -36,7 +36,7 @@ class SitemapTest extends TestCase
      */
     private function entries(): array
     {
-        $xml = simplexml_load_string($this->get(route('sitemap'))->assertOk()->getContent());
+        $xml = simplexml_load_string((string) $this->get(route('sitemap'))->assertOk()->getContent());
 
         $this->assertNotFalse($xml);
 
@@ -53,8 +53,8 @@ class SitemapTest extends TestCase
     {
         $response = $this->get(route('sitemap'))->assertOk();
 
-        $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', $response->getContent());
-        $this->assertStringContainsString('application/xml', $response->headers->get('Content-Type'));
+        $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', (string) $response->getContent());
+        $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
 
         $entries = $this->entries();
 
@@ -97,7 +97,7 @@ class SitemapTest extends TestCase
         foreach ($expected as $key => [$frequency, $priority]) {
             $entry = $byLoc[route('news.show', [$items[$key], $items[$key]->slug])];
 
-            $this->assertSame([$frequency, $priority], [$entry['changefreq'], $entry['priority']], $key);
+            $this->assertSame([$frequency, $priority], [$entry['changefreq'] ?? null, $entry['priority'] ?? null], $key);
         }
     }
 

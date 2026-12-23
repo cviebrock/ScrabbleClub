@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use RuntimeException;
+
 /**
  * Reads a word list file: one word per line, letters only, any case, any line endings.
  */
@@ -22,6 +24,10 @@ class WordListFile
         $line = 0;
 
         $handle = fopen($path, 'r');
+
+        if ($handle === false) {
+            throw new RuntimeException("Unable to read the word list at {$path}.");
+        }
 
         while (($text = fgets($handle)) !== false) {
             $line++;

@@ -1,5 +1,6 @@
 includes:
     - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
     paths:
@@ -11,7 +12,7 @@ parameters:
         - tests
 
     # Start here for the new codebase; raise toward 8 as the migration lands.
-    level: 6
+    level: 7
 
     # exclude Livewire components instantiating anonymous classes
     ignoreErrors:

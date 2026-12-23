@@ -46,9 +46,7 @@ class BingoAnalysis
         $counts = array_fill_keys(range('a', 'z'), 0);
 
         foreach ($this->bingos as [$word]) {
-            foreach (count_chars($word, 1) as $byte => $times) {
-                $letter = chr($byte);
-
+            foreach (array_count_values(str_split($word)) as $letter => $times) {
                 if (isset($counts[$letter])) {
                     $counts[$letter] += $times;
                 }
@@ -267,18 +265,21 @@ class BingoAnalysis
     /**
      * Most played first, then highest average score, then alphabetical so the order is stable.
      *
-     * @param  array<string, object>  $groups
+     * @param  array<string, object{word: string, count: int, score: int, scored: int}>  $groups
      * @return list<object{word: string, count: int, score: int, scored: int, average_score: int}>
      */
     private function ranked(array $groups): array
     {
-        foreach ($groups as $group) {
-            $group->average_score = $group->scored === 0 ? 0 : (int) round($group->score / $group->scored);
-        }
+        $ranked = array_map(fn (object $group): object => (object) [
+            'word'          => $group->word,
+            'count'         => $group->count,
+            'score'         => $group->score,
+            'scored'        => $group->scored,
+            'average_score' => $group->scored === 0 ? 0 : (int) round($group->score / $group->scored),
+        ], array_values($groups));
 
-        $groups = array_values($groups);
-        usort($groups, fn (object $a, object $b): int => [$b->count, $b->average_score, $a->word] <=> [$a->count, $a->average_score, $b->word]);
+        usort($ranked, fn (object $a, object $b): int => [$b->count, $b->average_score, $a->word] <=> [$a->count, $a->average_score, $b->word]);
 
-        return $groups;
+        return $ranked;
     }
 }

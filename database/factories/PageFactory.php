@@ -18,7 +18,7 @@ class PageFactory extends Factory
         return [
             'uri'   => fake()->unique()->slug(2),
             'title' => rtrim(fake()->sentence(3), '.'),
-            'body'  => implode("\n\n", fake()->paragraphs(2)),
+            'body'  => fake()->paragraphs(2, true),
         ];
     }
 

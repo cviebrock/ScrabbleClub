@@ -38,7 +38,7 @@ class AuthTest extends TestCase
             ->assertDontSee('>Account<', false);
 
         // Once in the desktop menu and once in the mobile menu.
-        $this->assertSame(2, substr_count($response->getContent(), 'My Account'));
+        $this->assertSame(2, substr_count((string) $response->getContent(), 'My Account'));
 
         $this->post(route('logout'));
         $this->get(route('home'))->assertDontSee('Bob Smith')->assertDontSee('My Account');

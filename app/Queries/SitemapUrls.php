@@ -58,14 +58,29 @@ class SitemapUrls
         $urls = [['loc' => route('news.index'), 'changefreq' => 'weekly', 'priority' => '0.6']];
 
         foreach (News::query()->active()->get(['id', 'title', 'date', 'updated_at']) as $news) {
-            $urls[] = [
-                'loc'     => route('news.show', [$news, $news->slug]),
-                'lastmod' => $news->updated_at?->toDateString(),
+            $urls[] = $this->url(
+                route('news.show', [$news, $news->slug]),
                 ...$this->newsFrequency($news->date),
-            ];
+                lastmod: $news->updated_at?->toDateString(),
+            );
         }
 
-        return array_map(fn (array $url): array => array_filter($url), $urls);
+        return $urls;
+    }
+
+    /**
+     * A sitemap entry, leaving out whichever of its optional parts are null.
+     *
+     * @return SitemapUrl
+     */
+    private function url(string $loc, ?string $lastmod = null, ?string $changefreq = null, ?string $priority = null): array
+    {
+        return [
+            'loc' => $loc,
+            ...($lastmod !== null ? ['lastmod' => $lastmod] : []),
+            ...($changefreq !== null ? ['changefreq' => $changefreq] : []),
+            ...($priority !== null ? ['priority' => $priority] : []),
+        ];
     }
 
     /**
@@ -114,16 +129,17 @@ class SitemapUrls
         $lastGames = Game::query()->toBase()
             ->selectRaw('extract(year from date)::int as year, max(date) as last_game')
             ->groupBy('year')
-            ->pluck('last_game', 'year');
+            ->pluck('last_game', 'year')
+            ->map(fn (mixed $date): string => (string) $date);
 
         $urls = [];
 
         foreach ($this->years() as $year) {
-            $urls[] = array_filter([
-                'loc'      => route('players.index', ['year' => $year]),
-                'lastmod'  => $lastGames->get($year),
-                'priority' => $year === config('scrabble.current_year') ? '0.8' : null,
-            ]);
+            $urls[] = $this->url(
+                route('players.index', ['year' => $year]),
+                lastmod: $lastGames->get($year),
+                priority: $year === config('scrabble.current_year') ? '0.8' : null,
+            );
         }
 
         foreach ($this->yearsPlayed() as $playerId => $years) {

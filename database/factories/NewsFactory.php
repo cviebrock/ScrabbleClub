@@ -19,7 +19,7 @@ class NewsFactory extends Factory
         return [
             'date'      => fake()->dateTimeBetween('-2 years')->format('Y-m-d'),
             'title'     => rtrim(fake()->sentence(5), '.'),
-            'body'      => implode("\n\n", fake()->paragraphs(3)),
+            'body'      => fake()->paragraphs(3, true),
             'author_id' => User::factory(),
             'is_active' => true,
             'fb_album'  => null,

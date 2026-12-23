@@ -94,7 +94,7 @@ class UpdateRatingsForDate
     /**
      * Rate one night and carry the results into the players' running ratings.
      *
-     * @param  iterable<object>  $games  The night's game rows.
+     * @param  iterable<\stdClass>  $games  The night's game rows.
      * @param  array<int, int>  $ratings
      * @param  array<int, int>  $completeGames
      * @return list<array<string, float|int>>

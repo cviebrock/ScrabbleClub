@@ -153,7 +153,16 @@ class WordListController extends Controller
     {
         $pending = Cache::get("word-list-upload.{$token}");
 
-        return is_array($pending) && Storage::exists($pending['path']) ? $pending : null;
+        if (! is_array($pending) || ! is_string($pending['path'] ?? null) || ! Storage::exists($pending['path'])) {
+            return null;
+        }
+
+        return [
+            'list'           => (string) $pending['list'],
+            'effective_date' => (string) $pending['effective_date'],
+            'path'           => $pending['path'],
+            'name'           => (string) $pending['name'],
+        ];
     }
 
     /**

@@ -40,11 +40,11 @@ class HousekeepingTest extends TestCase
     }
 
     /**
-     * @return list<list<string>>
+     * @return list<list<string|null>>
      */
     private function csv(string $content): array
     {
-        return array_map(fn (string $line): array => str_getcsv($line, escape: ''), array_filter(explode("\n", $content)));
+        return array_map(fn (string $line): array => str_getcsv($line, escape: ''), array_values(array_filter(explode("\n", $content))));
     }
 
     public function test_all_bingos_are_exported_oldest_first_with_phonies_marked(): void

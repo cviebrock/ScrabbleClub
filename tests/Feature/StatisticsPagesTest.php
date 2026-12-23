@@ -131,7 +131,7 @@ class StatisticsPagesTest extends TestCase
         $page = $this->get(route('club'))->assertOk();
 
         $page->assertSee('bg-green-100', false)->assertSee('bg-red-100', false)->assertDontSee('text-green-800', false);
-        $this->assertStringNotContainsString('x-data="sortableTable"', $page->getContent());
+        $this->assertStringNotContainsString('x-data="sortableTable"', (string) $page->getContent());
     }
 
     public function test_phoney_bingos_get_a_red_row_and_a_mark(): void
@@ -139,7 +139,7 @@ class StatisticsPagesTest extends TestCase
         $page = $this->get(route('bingos.index'))->assertOk();
 
         $page->assertSee('<tr class="bg-red-100">', false)->assertSee('opacity-25', false);
-        $this->assertStringNotContainsString('sortableTable', $page->getContent());
+        $this->assertStringNotContainsString('sortableTable', (string) $page->getContent());
     }
 
     public function test_the_game_night_summary_lists_each_game_once(): void

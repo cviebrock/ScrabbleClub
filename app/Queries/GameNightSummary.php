@@ -34,9 +34,9 @@ class GameNightSummary
      */
     public static function dates(): array
     {
-        return Game::query()->complete()->toBase()->distinct()->orderByDesc('date')->pluck('date')
+        return array_values(Game::query()->complete()->toBase()->distinct()->orderByDesc('date')->pluck('date')
             ->map(fn ($date): string => (string) $date)
-            ->all();
+            ->all());
     }
 
     /**

@@ -158,7 +158,7 @@ class WordListAdminTest extends TestCase
 
         $content = $this->get($this->upload("aa\n")->headers->get('Location'))->getContent();
 
-        $this->assertStringContainsString('2 bingos already entered on or after 01-Jan-2028', preg_replace('/\s+/', ' ', $content));
+        $this->assertStringContainsString('2 bingos already entered on or after 01-Jan-2028', preg_replace('/\s+/', ' ', (string) $content));
     }
 
     public function test_lines_that_are_not_words_are_rejected_with_their_line_numbers(): void
