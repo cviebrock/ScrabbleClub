@@ -8,6 +8,7 @@ parameters:
         - database
         - resources/views
         - routes
+        - tests
 
     # Start here for the new codebase; raise toward 8 as the migration lands.
     level: 6

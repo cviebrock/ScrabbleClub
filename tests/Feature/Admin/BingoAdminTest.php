@@ -34,7 +34,7 @@ class BingoAdminTest extends TestCase
             ->assertSee('STONERS')
             ->assertDontSee('UNRELATED');
 
-        $this->assertCount(25, $search->instance()->results);
+        $this->assertSame(25, substr_count($search->html(), 'wire:key="bingo-'));
     }
 
     public function test_search_treats_wildcards_literally_and_reports_no_matches(): void
@@ -91,10 +91,7 @@ class BingoAdminTest extends TestCase
 
         $search = Livewire::test('bingo-search')->set('search', 'stoners');
 
-        $this->assertSame(
-            ['2024-01-01', '2022-01-01', '2020-01-01'],
-            $search->instance()->results->map(fn (Bingo $bingo) => $bingo->date->toDateString())->all(),
-        );
+        $search->assertSeeInOrder(['01-Jan-2024', '01-Jan-2022', '01-Jan-2020']);
     }
 
     public function test_without_a_word_list_validity_is_left_alone(): void

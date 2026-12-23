@@ -209,6 +209,6 @@ class ResourceAdminTest extends TestCase
 
         $this->assertSame($other->id, $a->fresh()->resource_group_id);
         $this->assertSame($elsewhere->id, $other->resources()->first()->id);
-        $this->assertSame($a->id, $other->resources()->get()->last()->id);
+        $this->assertSame($a->id, $other->resources()->reorder('sort_order', 'desc')->value('id'));
     }
 }

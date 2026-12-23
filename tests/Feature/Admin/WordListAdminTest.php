@@ -11,6 +11,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 class WordListAdminTest extends TestCase
@@ -41,6 +42,7 @@ class WordListAdminTest extends TestCase
 
     /**
      * @param  array<string, mixed>  $overrides
+     * @return TestResponse<Response>
      */
     private function upload(string $contents, array $overrides = []): TestResponse
     {
@@ -52,6 +54,9 @@ class WordListAdminTest extends TestCase
         ]);
     }
 
+    /**
+     * @param  TestResponse<Response>  $response
+     */
     private function token(TestResponse $response): string
     {
         return basename((string) $response->headers->get('Location'));

@@ -173,7 +173,13 @@ class UpdateRatingsTest extends TestCase
     {
         $nights = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/historical_ratings.json'), true, flags: JSON_THROW_ON_ERROR);
 
-        return collect($nights)->mapWithKeys(fn (array $night): array => [$night['date'] => [$night]])->all();
+        $cases = [];
+
+        foreach ($nights as $night) {
+            $cases[$night['date']] = [$night];
+        }
+
+        return $cases;
     }
 
     /**
