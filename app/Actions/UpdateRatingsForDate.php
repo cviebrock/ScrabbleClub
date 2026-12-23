@@ -35,7 +35,8 @@ class UpdateRatingsForDate
 
             foreach ($nights as $date => $rows) {
                 foreach (array_chunk($rows, 500) as $chunk) {
-                    Rating::query()->insert(array_map(fn (array $row): array => $row + [
+                    Rating::query()->insert(array_map(fn (array $row): array => [
+                        ...$row,
                         'date'       => $date,
                         'created_at' => $now,
                         'updated_at' => $now,
@@ -128,14 +129,14 @@ class UpdateRatingsForDate
         foreach ($tallies as $playerId => $tally) {
             $starting = $ratings[$playerId];
 
-            $rows[] = ['player_id' => $playerId] + RatingCalculator::calculate(
+            $rows[] = ['player_id' => $playerId, ...RatingCalculator::calculate(
                 $starting,
                 RatingCalculator::kFactor($completeGames[$playerId] ?? 0, $starting),
                 $tally['played'],
                 $tally['won'],
                 $tally['plusMinus'],
                 $tally['opponents'],
-            );
+            )];
             $endings[$playerId] = end($rows)['ending_rating'];
         }
 

@@ -33,7 +33,7 @@ class ResourceFileController extends Controller
         $mimeType = $disk->mimeType($resource->filePath());
 
         if (in_array($mimeType, self::DISPLAYABLE, true)) {
-            return $disk->response($resource->filePath(), $resource->fileName(), $headers + ['Content-Type' => $mimeType]);
+            return $disk->response($resource->filePath(), $resource->fileName(), [...$headers, 'Content-Type' => $mimeType]);
         }
 
         return $disk->download($resource->filePath(), $resource->fileName(), $headers);

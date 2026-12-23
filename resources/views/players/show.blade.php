@@ -14,12 +14,12 @@
     <x-stat-table class="mb-8">
         <x-stat-row label="Current Club Rating">
             {{ $currentRating }}
-            <a href="{{ route('players.ratings', [$player] + $query) }}" class="ml-3 text-sm">calculations →</a>
+            <a href="{{ route('players.ratings', [$player, ...$query]) }}" class="ml-3 text-sm">calculations →</a>
         </x-stat-row>
         <x-stat-row label="Dates Played">{{ $summary->dates_played }}</x-stat-row>
         <x-stat-row label="Games Played">
             {{ $summary->games_played }}
-            <a href="{{ route('players.games', [$player] + $query) }}" class="ml-3 text-sm">all games →</a>
+            <a href="{{ route('players.games', [$player, ...$query]) }}" class="ml-3 text-sm">all games →</a>
         </x-stat-row>
         <x-stat-row label="Record">{{ number_format($summary->points, 1) }}-{{ number_format($summary->losses, 1) }}</x-stat-row>
         <x-stat-row label="Winning Percentage">{{ $summary->games_played ? number_format($summary->win_percentage, 1).'%' : '—' }}</x-stat-row>
@@ -46,7 +46,7 @@
     <x-stat-table class="mb-8">
         <x-stat-row label="Bingos Played">
             {{ $bingos['count'] }}
-            <a href="{{ route('players.bingos', [$player] + $query) }}" class="ml-3 text-sm">all bingos →</a>
+            <a href="{{ route('players.bingos', [$player, ...$query]) }}" class="ml-3 text-sm">all bingos →</a>
         </x-stat-row>
         <x-stat-row label="Average Bingos / Game">{{ $summary->games_played ? number_format($bingos['count'] / $summary->games_played, 2) : '—' }}</x-stat-row>
         <x-stat-row label="Phoney Frequency">{{ $bingos['phoniness'] !== null ? number_format($bingos['phoniness'], 1).'%' : '—' }}</x-stat-row>
@@ -85,7 +85,7 @@
                 this.html = '';
                 if (id === '') { return; }
                 this.loading = true;
-                const response = await fetch(`{{ route('players.versus', [$player, 'OPPONENT'] + $query) }}`.replace('OPPONENT', id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const response = await fetch(`{{ route('players.versus', [$player, 'OPPONENT', ...$query]) }}`.replace('OPPONENT', id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
                 this.html = await response.text();
                 this.loading = false;
             },

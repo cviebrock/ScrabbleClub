@@ -38,6 +38,6 @@ class LegacyRedirectController extends Controller
     {
         $route ??= (string) $request->route()?->defaults['to'];
 
-        return redirect()->to(route($route, array_filter($parameters, fn (mixed $value): bool => $value !== null) + $request->query()), 301);
+        return redirect()->to(route($route, [...$request->query(), ...array_filter($parameters, fn (mixed $value): bool => $value !== null)]), 301);
     }
 }

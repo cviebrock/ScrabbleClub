@@ -30,7 +30,7 @@ class RecordGames
             $phonies = 0;
 
             foreach ($games as $row) {
-                $game = Game::create($row + ['player_id' => $player->id, 'date' => $date]);
+                $game = Game::create([...$row, 'player_id' => $player->id, 'date' => $date]);
 
                 if ($this->matchGame->handle($game)) {
                     $matched++;
@@ -38,7 +38,7 @@ class RecordGames
             }
 
             foreach ($bingos as $row) {
-                $bingo = new Bingo($row + ['player_id' => $player->id, 'date' => $date]);
+                $bingo = new Bingo([...$row, 'player_id' => $player->id, 'date' => $date]);
                 $bingo->is_valid = $bingo->determineValidity($list);
                 $bingo->save();
 

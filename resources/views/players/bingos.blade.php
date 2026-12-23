@@ -8,5 +8,5 @@
 
     <x-bingo-table :bingos="$bingos" :show-player="false" class="mb-6" />
 
-    <a href="{{ route('players.show', [$player] + ($year ? ['year' => $year] : [])) }}">← Back to player details</a>
+    <a href="{{ route('players.show', [$player, ...($year ? ['year' => $year] : [])]) }}">← Back to player details</a>
 </x-layouts.app>

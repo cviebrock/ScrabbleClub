@@ -27,10 +27,11 @@ class PlayerProfile
 
         $summary = array_map('intval', (array) $row);
 
-        return (object) ($summary + [
+        return (object) [
+            ...$summary,
             'points'         => WinRecord::points($summary['wins'], $summary['ties']),
             'win_percentage' => WinRecord::percentage($summary['wins'], $summary['ties'], $summary['games_played']),
-        ]);
+        ];
     }
 
     /**

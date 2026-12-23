@@ -8,5 +8,5 @@
 
     <x-game-table :games="$games" :sorted-column="0" :sorted-descending="true" />
 
-    <a href="{{ route('players.show', [$player] + ($year ? ['year' => $year] : [])) }}">← Back to player details</a>
+    <a href="{{ route('players.show', [$player, ...($year ? ['year' => $year] : [])]) }}">← Back to player details</a>
 </x-layouts.app>
